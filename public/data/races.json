@@ -57913,90 +57913,6 @@
     }
   },
   {
-    "id": "2026-us-g1-88",
-    "organization": "equibase",
-    "country_code": "US",
-    "name": {
-      "ja": "メイトリアークステークス",
-      "en": "Matriarch Stakes"
-    },
-    "grade": "G1",
-    "date": "2026-11-29",
-    "start_time": "2026-11-29T00:30:00.000Z",
-    "is_time_confirmed": false,
-    "is_rescheduled": false,
-    "original_date": "2026-11-29",
-    "course": {
-      "ja": "デルマー",
-      "en": "Del Mar"
-    },
-    "distance": 1609,
-    "track_type": "turf",
-    "sex_constraint": "filly_and_mare",
-    "age_constraint": "3yo_and_up",
-    "handicap": {
-      "code": "special_weight",
-      "ja": "別定",
-      "en": "Special Weight"
-    }
-  },
-  {
-    "id": "2026-us-g3-173",
-    "organization": "equibase",
-    "country_code": "US",
-    "name": {
-      "ja": "BayakoaステークスロスAlamitos)",
-      "en": "Bayakoa Stakes (Los Alamitos)"
-    },
-    "grade": "G3",
-    "date": "2026-11-29",
-    "start_time": "2026-11-29T00:30:00.000Z",
-    "is_time_confirmed": false,
-    "is_rescheduled": false,
-    "original_date": "2026-11-29",
-    "course": {
-      "ja": "デルマー",
-      "en": "Del Mar"
-    },
-    "distance": 1609,
-    "track_type": "dirt",
-    "sex_constraint": "filly_and_mare",
-    "age_constraint": "3yo_and_up",
-    "handicap": {
-      "code": "special_weight",
-      "ja": "別定",
-      "en": "Special Weight"
-    }
-  },
-  {
-    "id": "2026-us-g3-174",
-    "organization": "equibase",
-    "country_code": "US",
-    "name": {
-      "ja": "CecilB.DeMilleステークス",
-      "en": "Cecil B. DeMille Stakes"
-    },
-    "grade": "G3",
-    "date": "2026-11-29",
-    "start_time": "2026-11-29T00:30:00.000Z",
-    "is_time_confirmed": false,
-    "is_rescheduled": false,
-    "original_date": "2026-11-29",
-    "course": {
-      "ja": "デルマー",
-      "en": "Del Mar"
-    },
-    "distance": 1609,
-    "track_type": "turf",
-    "sex_constraint": "none",
-    "age_constraint": "2yo",
-    "handicap": {
-      "code": "weight_for_age",
-      "ja": "定量",
-      "en": "Weight for Age"
-    }
-  },
-  {
     "id": "2026-jra-g1-19",
     "organization": "jra",
     "country_code": "JP",
@@ -58243,6 +58159,90 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2026-us-g3-174",
+    "organization": "equibase",
+    "country_code": "US",
+    "name": {
+      "ja": "CecilB.DeMilleステークス",
+      "en": "Cecil B. DeMille Stakes"
+    },
+    "grade": "G3",
+    "date": "2026-11-29",
+    "start_time": "2026-11-29T21:32:00.000Z",
+    "is_time_confirmed": true,
+    "is_rescheduled": false,
+    "original_date": "2026-11-29",
+    "course": {
+      "ja": "デルマー",
+      "en": "Del Mar"
+    },
+    "distance": 1609,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2026-us-g1-88",
+    "organization": "equibase",
+    "country_code": "US",
+    "name": {
+      "ja": "メイトリアークステークス",
+      "en": "Matriarch Stakes"
+    },
+    "grade": "G1",
+    "date": "2026-11-29",
+    "start_time": "2026-11-29T23:35:00.000Z",
+    "is_time_confirmed": true,
+    "is_rescheduled": false,
+    "original_date": "2026-11-29",
+    "course": {
+      "ja": "デルマー",
+      "en": "Del Mar"
+    },
+    "distance": 1609,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2026-us-g3-173",
+    "organization": "equibase",
+    "country_code": "US",
+    "name": {
+      "ja": "BayakoaステークスロスAlamitos)",
+      "en": "Bayakoa Stakes (Los Alamitos)"
+    },
+    "grade": "G3",
+    "date": "2026-11-29",
+    "start_time": "2026-11-30T00:05:00.000Z",
+    "is_time_confirmed": true,
+    "is_rescheduled": false,
+    "original_date": "2026-11-29",
+    "course": {
+      "ja": "デルマー",
+      "en": "Del Mar"
+    },
+    "distance": 1609,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
     }
   },
   {
@@ -58535,8 +58535,8 @@
     },
     "grade": "G1",
     "date": "2026-12-05",
-    "start_time": "2026-12-05T15:00:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-05T14:20:00.000Z",
+    "is_time_confirmed": true,
     "is_rescheduled": false,
     "original_date": "2026-12-05",
     "course": {
