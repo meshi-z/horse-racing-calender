@@ -57847,6 +57847,13 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    },
+    "winner": {
+      "name": {
+        "ja": "Alexei",
+        "en": "Alexei"
+      },
+      "time": "4m 4.65s"
     }
   },
   {
