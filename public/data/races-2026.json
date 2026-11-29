@@ -57938,7 +57938,18 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
-    }
+    },
+    "winner": {
+      "name": {
+        "ja": "オンブズマン"
+      },
+      "jockey": {
+        "ja": "W.ビュイック"
+      },
+      "horse_number": 8,
+      "time": "2:22.7"
+    },
+    "official_url": "https://www.jra.go.jp/datafile/seiseki/g1/jc/result/jc2026.html"
   },
   {
     "id": "2026-jra-g3-64",
@@ -57965,6 +57976,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "レイピア"
+      },
+      "jockey": {
+        "ja": "佐々木 大輔"
+      },
+      "horse_number": 5,
+      "time": "1:08.2"
     }
   },
   {
@@ -57991,6 +58012,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "リケアサンバ"
+      },
+      "jockey": {
+        "ja": "山本聡哉"
+      },
+      "horse_number": 3,
+      "time": "1:28.4"
     }
   },
   {
@@ -58017,6 +58048,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "シンメデージー"
+      },
+      "jockey": {
+        "ja": "吉原寛人"
+      },
+      "horse_number": 7,
+      "time": "2:09.7"
     }
   },
   {
@@ -58069,6 +58110,16 @@
       "code": "special_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "プリンセスミミ"
+      },
+      "jockey": {
+        "ja": "今井千"
+      },
+      "horse_number": 5,
+      "time": "2:01.2"
     }
   },
   {
