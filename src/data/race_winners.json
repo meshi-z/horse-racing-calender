@@ -12524,5 +12524,12 @@
     },
     "horse_number": 5,
     "time": "2:01.2"
+  },
+  "2026-us-g3-174": {
+    "name": {
+      "ja": "Magic Time",
+      "en": "Magic Time"
+    },
+    "time": null
   }
 }
