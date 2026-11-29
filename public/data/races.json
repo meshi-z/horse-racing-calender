@@ -58306,8 +58306,8 @@
     },
     "grade": "S2",
     "date": "2026-12-02",
-    "start_time": "2026-12-02T11:05:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-02T11:10:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "大井",
       "en": "Oi"
