@@ -57772,8 +57772,8 @@
     },
     "grade": "G3",
     "date": "2026-11-28",
-    "start_time": "2026-11-28T06:45:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-11-28T06:40:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "京都",
       "en": "Kyoto",
@@ -58339,8 +58339,8 @@
     },
     "grade": "S3",
     "date": "2026-12-03",
-    "start_time": "2026-12-03T11:05:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-03T11:10:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "大井",
       "en": "Oi"
