@@ -58273,6 +58273,13 @@
       "code": "special_weight",
       "ja": "別定",
       "en": "Special Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "Segesta",
+        "en": "Segesta"
+      },
+      "time": null
     }
   },
   {
@@ -58301,6 +58308,13 @@
       "code": "special_weight",
       "ja": "別定",
       "en": "Special Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "Our Moonlight",
+        "en": "Our Moonlight"
+      },
+      "time": null
     }
   },
   {
