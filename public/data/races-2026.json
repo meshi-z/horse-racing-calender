@@ -58341,6 +58341,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "サントノーレ"
+      },
+      "jockey": {
+        "ja": "矢野貴"
+      },
+      "horse_number": 7,
+      "time": "1:52.6"
     }
   },
   {

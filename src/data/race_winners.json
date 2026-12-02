@@ -12545,5 +12545,15 @@
       "en": "Our Moonlight"
     },
     "time": null
+  },
+  "2026-nar-s2-12": {
+    "name": {
+      "ja": "サントノーレ"
+    },
+    "jockey": {
+      "ja": "矢野貴"
+    },
+    "horse_number": 7,
+    "time": "1:52.6"
   }
 }
