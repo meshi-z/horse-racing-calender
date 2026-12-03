@@ -58522,23 +58522,23 @@
     }
   },
   {
-    "id": "2026-jra-g2-37",
+    "id": "2026-jra-g3-65",
     "organization": "jra",
     "country_code": "JP",
     "name": {
-      "ja": "スポーツニッポン賞ステイヤーズステークス",
-      "en": "Sports Nippon Sho Stayers Stakes"
+      "ja": "鳴尾記念",
+      "en": "Naruo Kinen"
     },
-    "grade": "G2",
+    "grade": "G3",
     "date": "2026-12-05",
-    "start_time": "2026-12-05T06:40:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-05T06:30:00.000Z",
+    "is_time_confirmed": true,
     "course": {
-      "ja": "中山",
-      "en": "Nakayama",
-      "fr": "Nakayama"
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
     },
-    "distance": 3600,
+    "distance": 1800,
     "track_type": "turf",
     "sex_constraint": "none",
     "age_constraint": "3yo_and_up",
@@ -58549,23 +58549,23 @@
     }
   },
   {
-    "id": "2026-jra-g3-65",
+    "id": "2026-jra-g2-37",
     "organization": "jra",
     "country_code": "JP",
     "name": {
-      "ja": "鳴尾記念",
-      "en": "Naruo Kinen"
+      "ja": "スポーツニッポン賞ステイヤーズステークス",
+      "en": "Sports Nippon Sho Stayers Stakes"
     },
-    "grade": "G3",
+    "grade": "G2",
     "date": "2026-12-05",
     "start_time": "2026-12-05T06:45:00.000Z",
-    "is_time_confirmed": false,
+    "is_time_confirmed": true,
     "course": {
-      "ja": "阪神",
-      "en": "Hanshin",
-      "fr": "Hanshin"
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
     },
-    "distance": 1800,
+    "distance": 3600,
     "track_type": "turf",
     "sex_constraint": "none",
     "age_constraint": "3yo_and_up",
@@ -58730,8 +58730,8 @@
     },
     "grade": "G1",
     "date": "2026-12-06",
-    "start_time": "2026-12-06T06:45:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-06T06:40:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "中京",
       "en": "Chukyo",
@@ -58757,8 +58757,8 @@
     },
     "grade": "local_grade",
     "date": "2026-12-06",
-    "start_time": "2026-12-06T11:05:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-06T09:05:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "佐賀",
       "en": "Saga"
