@@ -58413,6 +58413,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "タロ"
+      },
+      "jockey": {
+        "ja": "望月洵"
+      },
+      "horse_number": 12,
+      "time": "2:02.8"
     }
   },
   {

@@ -12565,5 +12565,15 @@
     },
     "horse_number": 9,
     "time": "1:13.2"
+  },
+  "2026-nar-local-236": {
+    "name": {
+      "ja": "タロ"
+    },
+    "jockey": {
+      "ja": "望月洵"
+    },
+    "horse_number": 12,
+    "time": "2:02.8"
   }
 }
