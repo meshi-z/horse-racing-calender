@@ -58566,6 +58566,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "レディネス"
+      },
+      "jockey": {
+        "ja": "横山 典弘"
+      },
+      "horse_number": 5,
+      "time": "1:44.1"
     }
   },
   {
@@ -58593,6 +58603,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "ローシャムパーク"
+      },
+      "jockey": {
+        "ja": "C.ルメール"
+      },
+      "horse_number": 9,
+      "time": "3:43.2"
     }
   },
   {
@@ -58653,6 +58673,13 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    },
+    "winner": {
+      "name": {
+        "ja": "Il Etait Temps",
+        "en": "Il Etait Temps"
+      },
+      "time": "4m 2.57s"
     }
   },
   {
