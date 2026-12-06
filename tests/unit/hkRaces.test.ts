@@ -67,7 +67,7 @@ describe('HK Races Pipeline and Master Data (Issue #110)', () => {
     expect(hkCup?.name.zh).toBe('浪琴香港盃');
     expect(hkCup?.grade).toBe('G1');
     expect(hkCup?.date).toBe('2026-12-13');
-    expect(hkCup?.start_time).toBe('2026-12-13T08:40:00.000Z'); // HKT 16:40 -> UTC 08:40
+    expect(hkCup?.start_time).toBe('2026-12-13T08:50:00.000Z'); // HKT 16:50 -> UTC 08:50
     expect(hkCup?.course.ja).toBe('シャティン');
     expect(hkCup?.distance).toBe(2000);
     expect(hkCup?.track_type).toBe('turf');
