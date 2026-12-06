@@ -58895,8 +58895,8 @@
     },
     "grade": "local_grade",
     "date": "2026-12-09",
-    "start_time": "2026-12-09T11:05:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-09T07:05:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "園田",
       "en": "Sonoda"
