@@ -26,13 +26,14 @@ export async function fetchWithRetry(
   init?: RequestInit,
   maxRetries = 3,
   baseDelayMs = 1000,
-  timeoutMs = 15000
+  timeoutMs = 15000,
+  fetchImpl: typeof fetch = fetch
 ): Promise<Response> {
   let lastError: unknown;
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
       const signal = init?.signal || (AbortSignal.timeout ? AbortSignal.timeout(timeoutMs) : undefined);
-      const res = await fetch(url, { ...init, signal });
+      const res = await fetchImpl(url, { ...init, signal });
       if (res.ok) {
         return res;
       }

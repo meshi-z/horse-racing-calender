@@ -5,6 +5,7 @@ import {
   hkRaceMatches,
   hkCourseMatches,
   parseHkjcHtml,
+  extractHkjcLocalRaceLinks,
   parseHkjcRacecards,
   fetchHkConfirmedRaceTimes,
   HkjcRaceItem,
@@ -49,6 +50,10 @@ describe('HK Syutsuba utility', () => {
       expect(normalizeHkRaceName('BMW Hong Kong Derby')).toBe('HONG KONG DERBY');
       expect(normalizeHkRaceName('BOCHK Private Wealth Jockey Club Sprint')).toBe('JOCKEY CLUB SPRINT');
       expect(normalizeHkRaceName("Queen's Silver Jubilee Cup")).toBe('QUEEN S SILVER JUBILEE CUP');
+      expect(
+        normalizeHkRaceName("THE HONG KONG SPECIAL ADMINISTRATIVE REGION CHIEF EXECUTIVE'S CUP")
+      ).toBe('THE CHIEF EXECUTIVE CUP');
+      expect(normalizeHkRaceName('Citizens Cup')).toBe('CITIZENS CUP');
     });
   });
 
@@ -82,6 +87,25 @@ describe('HK Syutsuba utility', () => {
         hkRaceMatches('Hong Kong Cup', 'Class 3 Handicap', '香港盃')
       ).toBe(false);
     });
+
+    it('同日複数重賞や類似名の競走に誤マッチしないこと (Issue #326)', () => {
+      // 香港国際競走 4重賞間の識別
+      expect(hkRaceMatches('LONGINES Hong Kong Vase', 'THE LONGINES HONG KONG VASE')).toBe(true);
+      expect(hkRaceMatches('LONGINES Hong Kong Sprint', 'THE LONGINES HONG KONG VASE')).toBe(false);
+      expect(hkRaceMatches('LONGINES Hong Kong Mile', 'THE LONGINES HONG KONG VASE')).toBe(false);
+      expect(hkRaceMatches('LONGINES Hong Kong Cup', 'THE LONGINES HONG KONG VASE')).toBe(false);
+
+      // 前哨戦デー 3重賞間の識別
+      expect(hkRaceMatches('BOCHK Private Wealth Jockey Club Sprint', 'THE BOCHK JOCKEY CLUB CUP')).toBe(false);
+      expect(hkRaceMatches('BOCHK Private Banking Jockey Club Mile', 'THE BOCHK JOCKEY CLUB CUP')).toBe(false);
+      expect(hkRaceMatches('BOCHK Jockey Club Cup', 'THE BOCHK JOCKEY CLUB CUP')).toBe(true);
+
+      // Premier 系・Hong Kong Gold/Classic 系・類似名一般杯の識別
+      expect(hkRaceMatches('Premier Cup', 'THE PREMIER PLATE (HANDICAP)')).toBe(false);
+      expect(hkRaceMatches('Citi Hong Kong Gold Cup', 'HONG KONG CLASSIC CUP')).toBe(false);
+      expect(hkRaceMatches('LONGINES Hong Kong Cup', 'THE HONG KONG CLUB CHALLENGE CUP (HANDICAP)')).toBe(false);
+      expect(hkRaceMatches('Sprint Cup', 'THE CENTENARY SPRINT CUP')).toBe(false);
+    });
   });
 
   describe('hkCourseMatches', () => {
@@ -104,22 +128,12 @@ describe('HK Syutsuba utility', () => {
   });
 
   describe('parseHkjcHtml', () => {
-    it('HKJC出馬表HTMLからレース一覧を抽出できること', () => {
+    it('HKJC出馬表HTMLからレース一覧を抽出し、無関係なテーブル行は誤抽出しないこと', () => {
       const mockHtml = `
         <html>
           <body>
-            <table class="font13">
-              <tr>
-                <td>Race 1</td>
-                <td>13:00</td>
-                <td>Chinese Club Challenge Cup</td>
-              </tr>
-              <tr>
-                <td>Race 7</td>
-                <td>16:05</td>
-                <td>Bauhinia Sprint Trophy</td>
-              </tr>
-            </table>
+            <div class="f_fs13"><span class="font_wb" />Race 1 - CHINESE CLUB CHALLENGE CUP</span><br>Thursday, January 01, 2026, Sha Tin, 13:00<br>Turf, 1400M, Good<br>Group Three</div>
+            <div class="f_fs13"><span class="font_wb" />Race 7 - BAUHINIA SPRINT TROPHY</span><br>Sunday, January 04, 2026, Sha Tin, 16:05<br>Turf, 1000M, Good<br>Group Three</div>
           </body>
         </html>
       `;
@@ -128,14 +142,79 @@ describe('HK Syutsuba utility', () => {
       expect(items).toHaveLength(2);
       expect(items[0]).toEqual({
         raceNo: 1,
-        raceName: 'Chinese Club Challenge Cup',
+        raceName: 'CHINESE CLUB CHALLENGE CUP',
         time: '13:00',
+        course: 'Sha Tin',
+        distance: 1400,
+        date: '2026-01-01',
       });
       expect(items[1]).toEqual({
         raceNo: 7,
-        raceName: 'Bauhinia Sprint Trophy',
+        raceName: 'BAUHINIA SPRINT TROPHY',
         time: '16:05',
+        course: 'Sha Tin',
+        distance: 1000,
+        date: '2026-01-04',
       });
+
+      // 未公開ページや案内ページに無関係な <tr> テーブルがあっても誤抽出しないこと
+      const unrelatedTableHtml = `
+        <html><body><table><tr><td>1</td><td>13:00</td><td>Event Info</td></tr></table></body></html>
+      `;
+      expect(parseHkjcHtml(unrelatedTableHtml, '2026-12-13')).toEqual([]);
+    });
+
+    it('現行 HKJC RaceCard の f_fs13 ヘッダブロック（英語・中文・レコードタイム混在）から正確に抽出し、日付不一致は除外すること (Issue #326)', () => {
+      // 2行目にグレード・走破レコード (1:58.8) があっても発走時刻 (16:50) を正しく抽出すること
+      const realFormatEn = `
+        <div class="f_fs13" style="line-height: 20px;"><span class="font_wb" />Race 8 - THE LONGINES HONG KONG CUP</span><br>Group One (Course Record: 1:58.8)<br>Sunday, December 13, 2026, Sha Tin, 16:50<br>Turf, "A" Course, 2000M, Good<br>Prize Money: $40,000,000</div>
+      `;
+      const enItems = parseHkjcHtml(realFormatEn, '2026-12-13');
+      expect(enItems).toEqual([
+        {
+          raceNo: 8,
+          raceName: 'THE LONGINES HONG KONG CUP',
+          time: '16:50',
+          course: 'Sha Tin',
+          distance: 2000,
+          date: '2026-12-13',
+        },
+      ]);
+
+      // 別日のフォールバックHTMLだった場合は除外されること
+      expect(parseHkjcHtml(realFormatEn, '2026-12-20')).toEqual([]);
+
+      // 下級クラスハンデ戦の判定と中文フォーマット対応
+      const realFormatZh = `
+        <div class="f_fs13" style="line-height: 20px;"><span class="font_wb" />第 2 場 - 金馬倫讓賽</span><br>2026年12月6日, 星期日, 沙田, 13:15<br>全天候跑道, 1650米, 好地<br>獎金: $875,000, 評分: 40-0, 第五班</div>
+      `;
+      const zhItems = parseHkjcHtml(realFormatZh, '2026-12-06');
+      expect(zhItems).toEqual([
+        {
+          raceNo: 2,
+          raceName: '金馬倫讓賽',
+          raceNameZh: '金馬倫讓賽',
+          time: '13:15',
+          course: 'Sha Tin',
+          distance: 1650,
+          date: '2026-12-06',
+          isLowerClass: true,
+        },
+      ]);
+    });
+
+    it('extractHkjcLocalRaceLinks がローカル開催 (ST/HV) のみを抽出しサイマルキャスト (S1) 等を除外すること (Issue #326)', () => {
+      const htmlWithLinks = `
+        <a href="?racedate=2026/12/13&Racecourse=ST&RaceNo=4">R4</a>
+        <a href="?racedate=2026/12/13&amp;Racecourse=ST&amp;RaceNo=8">R8</a>
+        <a href="?racedate=2026/12/13&Racecourse=S1&RaceNo=1">Simulcast</a>
+        <a href="/en-us/local/information/localtrackwork?racedate=2026/12/13&Racecourse=ST&RaceNo=2">Trackwork</a>
+        <a href="?racedate=2026/12/06&Racecourse=ST&RaceNo=1">OtherDate</a>
+      `;
+      expect(extractHkjcLocalRaceLinks(htmlWithLinks, '2026-12-13')).toEqual([
+        { courseCode: 'ST', raceNo: 4 },
+        { courseCode: 'ST', raceNo: 8 },
+      ]);
     });
   });
 
@@ -224,6 +303,166 @@ describe('HK Syutsuba utility', () => {
       expect(results[0].raceId).toBe('2026-hk-g1-sample-derby');
       expect(results[0].utcIso).toBe('2026-03-22T08:40:00.000Z');
       expect(results[0].timeJst).toBe('17:40');
+    });
+
+    it('全ローカル RaceNo を巡回し、香港国際競走の同日4重賞を誤マッチせず個別に確定取得すること (Issue #326)', async () => {
+      const hkirTargets: RaceOutput[] = [
+        {
+          id: '2026-hk-g1-12',
+          organization: 'hkjc',
+          country_code: 'HK',
+          name: { ja: '香港ヴァーズ', en: 'LONGINES Hong Kong Vase', zh: '浪琴香港瓶' },
+          grade: 'G1',
+          date: '2026-12-13',
+          start_time: '2026-12-13T06:10:00.000Z',
+          is_time_confirmed: false,
+          course: { ja: 'シャティン', en: 'Sha Tin' },
+          distance: 2400,
+          track_type: 'turf',
+          sex_constraint: 'none',
+          age_constraint: '3yo_and_up',
+          handicap: { code: 'weight_for_age', ja: '定量', en: 'Weight for Age' },
+        },
+        {
+          id: '2026-hk-g1-13',
+          organization: 'hkjc',
+          country_code: 'HK',
+          name: { ja: '香港スプリント', en: 'LONGINES Hong Kong Sprint', zh: '浪琴香港短途錦標' },
+          grade: 'G1',
+          date: '2026-12-13',
+          start_time: '2026-12-13T06:50:00.000Z',
+          is_time_confirmed: false,
+          course: { ja: 'シャティン', en: 'Sha Tin' },
+          distance: 1200,
+          track_type: 'turf',
+          sex_constraint: 'none',
+          age_constraint: '3yo_and_up',
+          handicap: { code: 'weight_for_age', ja: '定量', en: 'Weight for Age' },
+        },
+        {
+          id: '2026-hk-g1-14',
+          organization: 'hkjc',
+          country_code: 'HK',
+          name: { ja: '香港マイル', en: 'LONGINES Hong Kong Mile', zh: '浪琴香港一哩錦標' },
+          grade: 'G1',
+          date: '2026-12-13',
+          start_time: '2026-12-13T08:00:00.000Z',
+          is_time_confirmed: false,
+          course: { ja: 'シャティン', en: 'Sha Tin' },
+          distance: 1600,
+          track_type: 'turf',
+          sex_constraint: 'none',
+          age_constraint: '3yo_and_up',
+          handicap: { code: 'weight_for_age', ja: '定量', en: 'Weight for Age' },
+        },
+        {
+          id: '2026-hk-g1-15',
+          organization: 'hkjc',
+          country_code: 'HK',
+          name: { ja: '香港カップ', en: 'LONGINES Hong Kong Cup', zh: '浪琴香港盃' },
+          grade: 'G1',
+          date: '2026-12-13',
+          start_time: '2026-12-13T08:40:00.000Z',
+          is_time_confirmed: false,
+          course: { ja: 'シャティン', en: 'Sha Tin' },
+          distance: 2000,
+          track_type: 'turf',
+          sex_constraint: 'none',
+          age_constraint: '3yo_and_up',
+          handicap: { code: 'weight_for_age', ja: '定量', en: 'Weight for Age' },
+        },
+      ];
+
+      const navLinks = `
+        <a href="?racedate=2026/12/13&Racecourse=ST&RaceNo=4">R4</a>
+        <a href="?racedate=2026/12/13&Racecourse=ST&RaceNo=5">R5</a>
+        <a href="?racedate=2026/12/13&Racecourse=ST&RaceNo=6">R6</a>
+        <a href="?racedate=2026/12/13&Racecourse=ST&RaceNo=7">R7</a>
+        <a href="?racedate=2026/12/13&Racecourse=ST&RaceNo=8">R8</a>
+        <a href="?racedate=2026/12/13&Racecourse=S1&RaceNo=1">Simulcast</a>
+      `;
+
+      const pageByUrl: Record<string, string> = {
+        'https://racing.hkjc.com/racing/information/English/Racing/RaceCard.aspx?RaceDate=2026/12/13': `
+          ${navLinks}
+          <div class="f_fs13"><span class="font_wb" />Race 1 - STARTER HANDICAP</span><br>Sunday, December 13, 2026, Sha Tin, 12:25<br>Turf, 1400M, Good<br>Class 4</div>
+        `,
+        'https://racing.hkjc.com/racing/information/English/Racing/RaceCard.aspx?RaceDate=2026/12/13&Racecourse=ST&RaceNo=4': `
+          <div class="f_fs13"><span class="font_wb" />Race 4 - THE LONGINES HONG KONG VASE</span><br>Sunday, December 13, 2026, Sha Tin, 14:10<br>Turf, 2400M, Good<br>Group One</div>
+        `,
+        'https://racing.hkjc.com/racing/information/English/Racing/RaceCard.aspx?RaceDate=2026/12/13&Racecourse=ST&RaceNo=5': `
+          <div class="f_fs13"><span class="font_wb" />Race 5 - THE LONGINES HONG KONG SPRINT</span><br>Sunday, December 13, 2026, Sha Tin, 14:50<br>Turf, 1200M, Good<br>Group One</div>
+        `,
+        'https://racing.hkjc.com/racing/information/English/Racing/RaceCard.aspx?RaceDate=2026/12/13&Racecourse=ST&RaceNo=6': `
+          <div class="f_fs13"><span class="font_wb" />Race 6 - THE HONG KONG CLUB CHALLENGE CUP (HANDICAP)</span><br>Sunday, December 13, 2026, Sha Tin, 15:25<br>Turf, 2000M, Good<br>Class 3</div>
+        `,
+        'https://racing.hkjc.com/racing/information/English/Racing/RaceCard.aspx?RaceDate=2026/12/13&Racecourse=ST&RaceNo=7': `
+          <div class="f_fs13"><span class="font_wb" />Race 7 - THE LONGINES HONG KONG MILE</span><br>Sunday, December 13, 2026, Sha Tin, 16:00<br>Turf, 1600M, Good<br>Group One</div>
+        `,
+        'https://racing.hkjc.com/racing/information/English/Racing/RaceCard.aspx?RaceDate=2026/12/13&Racecourse=ST&RaceNo=8': `
+          <div class="f_fs13"><span class="font_wb" />Race 8 - THE LONGINES HONG KONG CUP</span><br>Sunday, December 13, 2026, Sha Tin, 16:50<br>Turf, 2000M, Good<br>Group One</div>
+        `,
+      };
+
+      const requestedUrls: string[] = [];
+      const mockFetch = (async (input: RequestInfo | URL) => {
+        const url = String(input);
+        requestedUrls.push(url);
+        const body = pageByUrl[url] || '<html></html>';
+        return new Response(body, { status: 200 });
+      }) as typeof fetch;
+
+      const confirmed = await fetchHkConfirmedRaceTimes({
+        targetRaces: hkirTargets,
+        delayMs: 0,
+        fetchImpl: mockFetch,
+      });
+
+      // Simulcast (S1) にはリクエストを送信しないこと
+      expect(requestedUrls.some((u) => u.includes('Racecourse=S1'))).toBe(false);
+      expect(requestedUrls).toHaveLength(6); // 初回 + R4, R5, R6, R7, R8
+
+      expect(confirmed).toHaveLength(4);
+      expect(confirmed.map((c) => ({ id: c.raceId, utc: c.utcIso, jst: c.timeJst }))).toEqual([
+        { id: '2026-hk-g1-12', utc: '2026-12-13T06:10:00.000Z', jst: '15:10' },
+        { id: '2026-hk-g1-13', utc: '2026-12-13T06:50:00.000Z', jst: '15:50' },
+        { id: '2026-hk-g1-14', utc: '2026-12-13T08:00:00.000Z', jst: '17:00' },
+        { id: '2026-hk-g1-15', utc: '2026-12-13T08:50:00.000Z', jst: '17:50' },
+      ]);
+    });
+
+    it('出馬表未公開日の場合は初回1リクエストのみで空配列を返すこと (Issue #326)', async () => {
+      const target: RaceOutput = {
+        id: '2026-hk-g1-15',
+        organization: 'hkjc',
+        country_code: 'HK',
+        name: { ja: '香港カップ', en: 'LONGINES Hong Kong Cup', zh: '浪琴香港盃' },
+        grade: 'G1',
+        date: '2026-12-13',
+        start_time: '2026-12-13T08:50:00.000Z',
+        is_time_confirmed: false,
+        course: { ja: 'シャティン', en: 'Sha Tin' },
+        distance: 2000,
+        track_type: 'turf',
+        sex_constraint: 'none',
+        age_constraint: '3yo_and_up',
+        handicap: { code: 'weight_for_age', ja: '定量', en: 'Weight for Age' },
+      };
+
+      let callCount = 0;
+      const mockFetch = (async () => {
+        callCount++;
+        return new Response('<html><body>No racecard published yet</body></html>', { status: 200 });
+      }) as typeof fetch;
+
+      const confirmed = await fetchHkConfirmedRaceTimes({
+        targetRaces: [target],
+        delayMs: 0,
+        fetchImpl: mockFetch,
+      });
+
+      expect(callCount).toBe(1);
+      expect(confirmed).toEqual([]);
     });
   });
 

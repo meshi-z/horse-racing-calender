@@ -68,5 +68,6 @@
   - 毎日 07:30 JST（香港現地早朝・当日出馬表確定枠）
   - 毎日 21:30 JST（香港ナイター開催監視枠）
 - **名寄せ・照合アルゴリズム**:
-  - `hkRaceMatches` / `hkCourseMatches` により、英語名、中文名（繁体字）、スポンサー名、エイリアスを複合突合。
+  - `parseHkjcHtml` / `extractHkjcLocalRaceLinks` により、HKJC `RaceCard.aspx` のレースヘッダ（`<div class="f_fs13">`）からレース番号・競走名・開催日・競馬場・現地発走時刻（HKT）・距離・クラス区分を抽出し、同日ローカル開催（`Racecourse=ST|HV`、海外中継 `S1` 等を除外）の全 `RaceNo` ページを自動巡回。
+  - `hkRaceMatches` / `hkCourseMatches` により、スポンサー冠や付帯語を除いたコアフレーズ境界一致・繁体字中文名・距離・下級クラス除外（Class 2〜5 除外）を複合突合し、香港国際競走など同日複数重賞開催時の誤マッチを防止。
   - 香港時間（HKT: UTC+8）から正確に ISO 8601 UTC 文字列および JST 表記を算出。
