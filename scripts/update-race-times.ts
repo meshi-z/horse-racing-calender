@@ -129,13 +129,46 @@ export function getNarUpcomingWindowRange(refDateStr: string, windowDays = 7): {
 }
 
 /**
+ * 基準日 (YYYY-MM-DD) からJRAの開催ウィンドウ（木曜〜翌火曜：年末12/28火曜変則開催等を含む）の範囲を算出
+ */
+export function getJraTargetWindowRange(refDateStr: string): { startDate: string; endDate: string } {
+  const [y, m, d] = refDateStr.split('-').map(Number);
+  const ref = new Date(Date.UTC(y, m - 1, d));
+  const dayOfWeek = ref.getUTCDay(); // 0: 日, 1: 月, 2: 火, 3: 水, 4: 木, 5: 金, 6: 土
+
+  let daysToThursday = 0;
+  if (dayOfWeek === 0) daysToThursday = -3; // 日曜 -> 直前の木曜
+  else if (dayOfWeek === 1) daysToThursday = -4; // 月曜 -> 直前の木曜
+  else if (dayOfWeek === 2) daysToThursday = -5; // 火曜 -> 直前の木曜（火曜変則開催の当日確認に対応）
+  else if (dayOfWeek === 3) daysToThursday = 1; // 水曜 -> 次の木曜
+  else if (dayOfWeek === 4) daysToThursday = 0; // 木曜
+  else if (dayOfWeek === 5) daysToThursday = -1; // 金曜 -> 木曜
+  else if (dayOfWeek === 6) daysToThursday = -2; // 土曜 -> 木曜
+
+  const thursday = new Date(ref.getTime() + daysToThursday * 86400000);
+  const nextTuesday = new Date(thursday.getTime() + 5 * 86400000);
+
+  const formatYmd = (dt: Date) => {
+    const yr = dt.getUTCFullYear();
+    const mo = String(dt.getUTCMonth() + 1).padStart(2, '0');
+    const da = String(dt.getUTCDate()).padStart(2, '0');
+    return `${yr}-${mo}-${da}`;
+  };
+
+  return {
+    startDate: formatYmd(thursday),
+    endDate: formatYmd(nextTuesday),
+  };
+}
+
+/**
  * JRA（中央競馬）向けプロバイダー実装
  */
 export class JraRaceTimeFetcher implements RaceTimeFetcher {
   readonly organization = 'jra';
 
   getTargetWindowRaces(races: RaceOutput[], refDate: string): RaceOutput[] {
-    const { startDate, endDate } = getJraUpcomingWeekendRange(refDate);
+    const { startDate, endDate } = getJraTargetWindowRange(refDate);
     return races.filter(
       (r) =>
         r.organization === this.organization &&

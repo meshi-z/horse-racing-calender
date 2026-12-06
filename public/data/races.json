@@ -60773,5 +60773,3809 @@
       "ja": "別定",
       "en": "Set Weight"
     }
+  },
+  {
+    "id": "2027-jra-g3-01",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "日刊スポーツ賞中山金杯",
+      "en": "Nikkan Sports Sho Nakayama Kimpai"
+    },
+    "grade": "G3",
+    "date": "2027-01-04",
+    "start_time": "2027-01-04T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-02",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "スポニチ賞京都金杯",
+      "en": "Sports Nippon Sho Kyoto Kimpai"
+    },
+    "grade": "G3",
+    "date": "2027-01-04",
+    "start_time": "2027-01-04T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-03",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "フェアリーステークス",
+      "en": "Fairy Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-01-10",
+    "start_time": "2027-01-10T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-04",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "日刊スポーツ賞シンザン記念",
+      "en": "Nikkan Sports Sho Shinzan Kinen"
+    },
+    "grade": "G3",
+    "date": "2027-01-11",
+    "start_time": "2027-01-11T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-05",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "京成杯",
+      "en": "Keisei Hai"
+    },
+    "grade": "G3",
+    "date": "2027-01-17",
+    "start_time": "2027-01-17T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-01",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "日経新春杯",
+      "en": "Nikkei Shinshun Hai"
+    },
+    "grade": "G2",
+    "date": "2027-01-17",
+    "start_time": "2027-01-17T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g3-06",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "小倉牝馬ステークス",
+      "en": "Kokura Himba Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-01-23",
+    "start_time": "2027-01-23T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "小倉",
+      "en": "Kokura",
+      "fr": "Kokura"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-02",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "アメリカジョッキークラブカップ",
+      "en": "American Jockey Club Cup"
+    },
+    "grade": "G2",
+    "date": "2027-01-24",
+    "start_time": "2027-01-24T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 2200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-03",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "プロキオンステークス",
+      "en": "Procyon Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-01-24",
+    "start_time": "2027-01-24T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-08",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "根岸ステークス",
+      "en": "Negishi Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-01-31",
+    "start_time": "2027-01-31T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-07",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "シルクロードステークス",
+      "en": "Silk Road Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-01-31",
+    "start_time": "2027-01-31T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-10",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "東京新聞杯",
+      "en": "Tokyo Shimbun Hai"
+    },
+    "grade": "G3",
+    "date": "2027-02-07",
+    "start_time": "2027-02-07T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-09",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "きさらぎ賞",
+      "en": "Kisaragi Sho"
+    },
+    "grade": "G3",
+    "date": "2027-02-07",
+    "start_time": "2027-02-07T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-jg3-01",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "小倉ジャンプステークス",
+      "en": "Kokura Jump Stakes"
+    },
+    "grade": "J.G3",
+    "date": "2027-02-13",
+    "start_time": "2027-02-13T04:50:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "小倉",
+      "en": "Kokura",
+      "fr": "Kokura"
+    },
+    "distance": 3390,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-11",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "デイリー杯クイーンカップ",
+      "en": "Daily Hai Queen Cup"
+    },
+    "grade": "G3",
+    "date": "2027-02-13",
+    "start_time": "2027-02-13T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-12",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "共同通信杯",
+      "en": "Kyodo News Hai"
+    },
+    "grade": "G3",
+    "date": "2027-02-14",
+    "start_time": "2027-02-14T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-04",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "京都記念",
+      "en": "Kyoto Kinen"
+    },
+    "grade": "G2",
+    "date": "2027-02-14",
+    "start_time": "2027-02-14T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 2200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-14",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "ダイヤモンドステークス",
+      "en": "Diamond Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-02-20",
+    "start_time": "2027-02-20T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 3400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-13",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "阪急杯",
+      "en": "Hankyu Hai"
+    },
+    "grade": "G3",
+    "date": "2027-02-20",
+    "start_time": "2027-02-20T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-01",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "フェブラリーステークス",
+      "en": "February Stakes",
+      "fr": "February Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-02-21",
+    "start_time": "2027-02-21T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1600,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g3-15",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "小倉大賞典",
+      "en": "Kokura Daishoten"
+    },
+    "grade": "G3",
+    "date": "2027-02-21",
+    "start_time": "2027-02-21T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "小倉",
+      "en": "Kokura",
+      "fr": "Kokura"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g3-16",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "オーシャンステークス",
+      "en": "Yukan Fuji Sho Ocean Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-02-27",
+    "start_time": "2027-02-27T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-06",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "中山記念",
+      "en": "Nakayama Kinen"
+    },
+    "grade": "G2",
+    "date": "2027-02-28",
+    "start_time": "2027-02-28T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-05",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "チューリップ賞",
+      "en": "Tulip Sho"
+    },
+    "grade": "G2",
+    "date": "2027-02-28",
+    "start_time": "2027-02-28T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-07",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "報知杯フィリーズレビュー",
+      "en": "Hochi Hai Fillies' Revue"
+    },
+    "grade": "G2",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-08",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "報知杯弥生賞ディープインパクト記念",
+      "en": "Hochi Hai Yayoi Sho Deep Impact Kinen"
+    },
+    "grade": "G2",
+    "date": "2027-03-07",
+    "start_time": "2027-03-07T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-17",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "ローレル競馬場賞中山牝馬ステークス",
+      "en": "Laurel R.C. Sho Nakayama Himba Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-08",
+    "start_time": "2027-03-08T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-jg2-01",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "阪神スプリングジャンプ",
+      "en": "Hanshin Spring Jump"
+    },
+    "grade": "J.G2",
+    "date": "2027-03-13",
+    "start_time": "2027-03-13T04:50:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 3900,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-09",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "フジテレビ賞スプリングステークス",
+      "en": "Fuji TV Sho Spring Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-03-14",
+    "start_time": "2027-03-14T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-10",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "東海テレビ杯金鯱賞",
+      "en": "Kinko Sho"
+    },
+    "grade": "G2",
+    "date": "2027-03-14",
+    "start_time": "2027-03-14T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中京",
+      "en": "Chukyo",
+      "fr": "Chukyo"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-18",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "中日スポーツ賞ファルコンステークス",
+      "en": "Chunichi Sports Sho Falcon Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中京",
+      "en": "Chukyo",
+      "fr": "Chukyo"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-19",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "フラワーカップ",
+      "en": "Flower Cup"
+    },
+    "grade": "G3",
+    "date": "2027-03-21",
+    "start_time": "2027-03-21T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-11",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "阪神大賞典",
+      "en": "Hanshin Daishoten"
+    },
+    "grade": "G2",
+    "date": "2027-03-21",
+    "start_time": "2027-03-21T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 3000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-20",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "愛知杯",
+      "en": "Aichi Hai"
+    },
+    "grade": "G3",
+    "date": "2027-03-22",
+    "start_time": "2027-03-22T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中京",
+      "en": "Chukyo",
+      "fr": "Chukyo"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-12",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "日経賞",
+      "en": "Nikkei Sho"
+    },
+    "grade": "G2",
+    "date": "2027-03-27",
+    "start_time": "2027-03-27T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 2500,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-21",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "毎日杯",
+      "en": "Mainichi Hai"
+    },
+    "grade": "G3",
+    "date": "2027-03-27",
+    "start_time": "2027-03-27T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-22",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "マーチステークス",
+      "en": "March Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-28",
+    "start_time": "2027-03-28T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g1-02",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "高松宮記念",
+      "en": "Takamatsunomiya Kinen",
+      "fr": "Takamatsunomiya Kinen"
+    },
+    "grade": "G1",
+    "date": "2027-03-28",
+    "start_time": "2027-03-28T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中京",
+      "en": "Chukyo",
+      "fr": "Chukyo"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g3-24",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "ダービー卿チャレンジトロフィー",
+      "en": "Lord Derby Challenge Trophy"
+    },
+    "grade": "G3",
+    "date": "2027-04-03",
+    "start_time": "2027-04-03T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g3-23",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "チャーチルダウンズカップ",
+      "en": "Churchill Downs Cup"
+    },
+    "grade": "G3",
+    "date": "2027-04-03",
+    "start_time": "2027-04-03T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-03",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "大阪杯",
+      "en": "Osaka Hai",
+      "fr": "Osaka Hai"
+    },
+    "grade": "G1",
+    "date": "2027-04-04",
+    "start_time": "2027-04-04T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g2-14",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "ニュージーランドトロフィー",
+      "en": "New Zealand Trophy"
+    },
+    "grade": "G2",
+    "date": "2027-04-10",
+    "start_time": "2027-04-10T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-13",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "サンケイスポーツ杯阪神牝馬ステークス",
+      "en": "Sankei Sports Hai Hanshin Himba Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-04-10",
+    "start_time": "2027-04-10T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-04",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "桜花賞",
+      "en": "Oka Sho (Japanese 1000 Guineas)",
+      "fr": "Oka Sho (1000 Guinées Japonaises)"
+    },
+    "grade": "G1",
+    "date": "2027-04-11",
+    "start_time": "2027-04-11T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-jg1-01",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "中山グランドジャンプ",
+      "en": "Nakayama Grand Jump",
+      "fr": "Nakayama Grand Jump"
+    },
+    "grade": "J.G1",
+    "date": "2027-04-17",
+    "start_time": "2027-04-17T05:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 4260,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g3-25",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "アンタレスステークス",
+      "en": "Antares Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-04-17",
+    "start_time": "2027-04-17T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-05",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "皐月賞",
+      "en": "Satsuki Sho (Japanese 2000 Guineas)",
+      "fr": "Satsuki Sho (2000 Guinées Japonaises)"
+    },
+    "grade": "G1",
+    "date": "2027-04-18",
+    "start_time": "2027-04-18T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g3-26",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "福島牝馬ステークス",
+      "en": "Fukushima Himba Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-04-18",
+    "start_time": "2027-04-18T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "福島",
+      "en": "Fukushima",
+      "fr": "Fukushima"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g2-15",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "テレビ東京杯青葉賞",
+      "en": "TV Tokyo Hai Aoba Sho"
+    },
+    "grade": "G2",
+    "date": "2027-04-24",
+    "start_time": "2027-04-24T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-16",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "サンケイスポーツ賞フローラステークス",
+      "en": "Sankei Sports Sho Flora Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-04-25",
+    "start_time": "2027-04-25T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-17",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "読売マイラーズカップ",
+      "en": "Yomiuri Milers Cup"
+    },
+    "grade": "G2",
+    "date": "2027-04-25",
+    "start_time": "2027-04-25T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-18",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "京王杯スプリングカップ",
+      "en": "Keio Hai Spring Cup"
+    },
+    "grade": "G2",
+    "date": "2027-05-01",
+    "start_time": "2027-05-01T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-27",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "ユニコーンステークス",
+      "en": "Unicorn Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-05-01",
+    "start_time": "2027-05-01T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 1900,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-06",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "天皇賞(春)",
+      "en": "Tenno Sho (Spring)",
+      "fr": "Tenno Sho (Printemps)"
+    },
+    "grade": "G1",
+    "date": "2027-05-02",
+    "start_time": "2027-05-02T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 3200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g3-28",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "エプソムカップ",
+      "en": "Epsom Cup"
+    },
+    "grade": "G3",
+    "date": "2027-05-08",
+    "start_time": "2027-05-08T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g2-19",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "京都新聞杯",
+      "en": "Kyoto Shimbun Hai"
+    },
+    "grade": "G2",
+    "date": "2027-05-08",
+    "start_time": "2027-05-08T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 2200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-07",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "NHKマイルカップ",
+      "en": "NHK Mile Cup"
+    },
+    "grade": "G1",
+    "date": "2027-05-09",
+    "start_time": "2027-05-09T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-jg3-02",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "京都ジャンプステークス",
+      "en": "Kyoto Jump Stakes"
+    },
+    "grade": "J.G3",
+    "date": "2027-05-15",
+    "start_time": "2027-05-15T04:50:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 3170,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-29",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "新潟大賞典",
+      "en": "Niigata Daishoten"
+    },
+    "grade": "G3",
+    "date": "2027-05-15",
+    "start_time": "2027-05-15T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "新潟",
+      "en": "Niigata",
+      "fr": "Niigata"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g1-08",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "ヴィクトリアマイル",
+      "en": "Victoria Mile"
+    },
+    "grade": "G1",
+    "date": "2027-05-16",
+    "start_time": "2027-05-16T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g3-30",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "平安ステークス",
+      "en": "Heian Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-05-22",
+    "start_time": "2027-05-22T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 1900,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-09",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "オークス",
+      "en": "Yushun Himba (Japanese Oaks)",
+      "fr": "Oaks Japonais"
+    },
+    "grade": "G1",
+    "date": "2027-05-23",
+    "start_time": "2027-05-23T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g3-31",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "葵ステークス",
+      "en": "Aoi Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-05-29",
+    "start_time": "2027-05-29T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-10",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "日本ダービー",
+      "en": "Tokyo Yushun (Japanese Derby)",
+      "fr": "Derby Japonais"
+    },
+    "grade": "G1",
+    "date": "2027-05-30",
+    "start_time": "2027-05-30T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g2-20",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "目黒記念",
+      "en": "Meguro Kinen"
+    },
+    "grade": "G2",
+    "date": "2027-05-30",
+    "start_time": "2027-05-30T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 2500,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g3-32",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "函館スプリントステークス",
+      "en": "Hakodate Sprint Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-06-05",
+    "start_time": "2027-06-05T06:35:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "函館",
+      "en": "Hakodate",
+      "fr": "Hakodate"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-11",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "安田記念",
+      "en": "Yasuda Kinen",
+      "fr": "Yasuda Kinen"
+    },
+    "grade": "G1",
+    "date": "2027-06-06",
+    "start_time": "2027-06-06T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-jg3-03",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "東京ジャンプステークス",
+      "en": "Tokyo Jump Stakes"
+    },
+    "grade": "J.G3",
+    "date": "2027-06-12",
+    "start_time": "2027-06-12T04:50:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 3110,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-12",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "宝塚記念",
+      "en": "Takarazuka Kinen",
+      "fr": "Takarazuka Kinen"
+    },
+    "grade": "G1",
+    "date": "2027-06-13",
+    "start_time": "2027-06-13T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 2200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g3-33",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "府中牝馬ステークス",
+      "en": "Fuchu Himba Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-06-20",
+    "start_time": "2027-06-20T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-34",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "しらさぎステークス",
+      "en": "Shirasagi Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-06-20",
+    "start_time": "2027-06-20T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-35",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "函館記念",
+      "en": "Hakodate Kinen"
+    },
+    "grade": "G3",
+    "date": "2027-06-27",
+    "start_time": "2027-06-27T06:35:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "函館",
+      "en": "Hakodate",
+      "fr": "Hakodate"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g3-36",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "ラジオNIKKEI賞",
+      "en": "Radio NIKKEI Sho"
+    },
+    "grade": "G3",
+    "date": "2027-06-27",
+    "start_time": "2027-06-27T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "福島",
+      "en": "Fukushima",
+      "fr": "Fukushima"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-jg3-04",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "福島ジャンプステークス",
+      "en": "Fukushima Jump Stakes"
+    },
+    "grade": "J.G3",
+    "date": "2027-07-03",
+    "start_time": "2027-07-03T04:50:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "福島",
+      "en": "Fukushima",
+      "fr": "Fukushima"
+    },
+    "distance": 3350,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-37",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "テレビ西日本賞北九州記念",
+      "en": "TV Nishinippon Corp.Sho Kitakyushu Kinen"
+    },
+    "grade": "G3",
+    "date": "2027-07-04",
+    "start_time": "2027-07-04T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "小倉",
+      "en": "Kokura",
+      "fr": "Kokura"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-38",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "七夕賞",
+      "en": "Tanabata Sho"
+    },
+    "grade": "G3",
+    "date": "2027-07-11",
+    "start_time": "2027-07-11T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "福島",
+      "en": "Fukushima",
+      "fr": "Fukushima"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g3-39",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "北海道新聞杯クイーンステークス",
+      "en": "Hokkaido Shimbun Hai Queen Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-07-18",
+    "start_time": "2027-07-18T06:35:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "札幌",
+      "en": "Sapporo",
+      "fr": "Sapporo"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-40",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "小倉記念",
+      "en": "Kokura Kinen"
+    },
+    "grade": "G3",
+    "date": "2027-07-18",
+    "start_time": "2027-07-18T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "小倉",
+      "en": "Kokura",
+      "fr": "Kokura"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g3-41",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "関屋記念",
+      "en": "Sekiya Kinen"
+    },
+    "grade": "G3",
+    "date": "2027-07-25",
+    "start_time": "2027-07-25T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "新潟",
+      "en": "Niigata",
+      "fr": "Niigata"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g3-42",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "東海ステークス",
+      "en": "Tokai TV Hai Tokai Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-07-25",
+    "start_time": "2027-07-25T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中京",
+      "en": "Chukyo",
+      "fr": "Chukyo"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-44",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "エルムステークス",
+      "en": "Elm Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-08-01",
+    "start_time": "2027-08-01T06:35:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "函館",
+      "en": "Hakodate",
+      "fr": "Hakodate"
+    },
+    "distance": 1700,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-43",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "アイビスサマーダッシュ",
+      "en": "Ibis Summer Dash"
+    },
+    "grade": "G3",
+    "date": "2027-08-01",
+    "start_time": "2027-08-01T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "新潟",
+      "en": "Niigata",
+      "fr": "Niigata"
+    },
+    "distance": 1000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-45",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "函館2歳ステークス",
+      "en": "Hakodate Nisai Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-08-07",
+    "start_time": "2027-08-07T06:35:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "函館",
+      "en": "Hakodate",
+      "fr": "Hakodate"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "馬齢",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-46",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "レパードステークス",
+      "en": "Leopard Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-08-08",
+    "start_time": "2027-08-08T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "新潟",
+      "en": "Niigata",
+      "fr": "Niigata"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-47",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "CBC賞",
+      "en": "CBC Sho"
+    },
+    "grade": "G3",
+    "date": "2027-08-08",
+    "start_time": "2027-08-08T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中京",
+      "en": "Chukyo",
+      "fr": "Chukyo"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g2-21",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "札幌記念",
+      "en": "Sapporo Kinen"
+    },
+    "grade": "G2",
+    "date": "2027-08-15",
+    "start_time": "2027-08-15T06:35:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "札幌",
+      "en": "Sapporo",
+      "fr": "Sapporo"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-48",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "中京記念",
+      "en": "Toyota Sho Chukyo Kinen"
+    },
+    "grade": "G3",
+    "date": "2027-08-15",
+    "start_time": "2027-08-15T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中京",
+      "en": "Chukyo",
+      "fr": "Chukyo"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g3-49",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "キーンランドカップ",
+      "en": "Keeneland Cup"
+    },
+    "grade": "G3",
+    "date": "2027-08-22",
+    "start_time": "2027-08-22T06:35:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "札幌",
+      "en": "Sapporo",
+      "fr": "Sapporo"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-50",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "新潟2歳ステークス",
+      "en": "Niigata Nisai Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-08-22",
+    "start_time": "2027-08-22T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "新潟",
+      "en": "Niigata",
+      "fr": "Niigata"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "馬齢",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-52",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "新潟記念",
+      "en": "Niigata Kinen"
+    },
+    "grade": "G3",
+    "date": "2027-08-29",
+    "start_time": "2027-08-29T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "新潟",
+      "en": "Niigata",
+      "fr": "Niigata"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g3-51",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "中京2歳ステークス",
+      "en": "Chukyo Nisai Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-08-29",
+    "start_time": "2027-08-29T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中京",
+      "en": "Chukyo",
+      "fr": "Chukyo"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "馬齢",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-53",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "札幌2歳ステークス",
+      "en": "Sapporo Nisai Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-09-04",
+    "start_time": "2027-09-04T06:35:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "札幌",
+      "en": "Sapporo",
+      "fr": "Sapporo"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "馬齢",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-54",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "京成杯オータムハンデキャップ",
+      "en": "Keisei Hai Autumn Handicap"
+    },
+    "grade": "G3",
+    "date": "2027-09-04",
+    "start_time": "2027-09-04T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g2-22",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "紫苑ステークス",
+      "en": "Shion Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-09-05",
+    "start_time": "2027-09-05T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-23",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "産経賞セントウルステークス",
+      "en": "Sankei Sho Centaur Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-09-05",
+    "start_time": "2027-09-05T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-55",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "チャレンジカップ",
+      "en": "Challenge Cup"
+    },
+    "grade": "G3",
+    "date": "2027-09-11",
+    "start_time": "2027-09-11T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g2-24",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "朝日杯セントライト記念",
+      "en": "Asahi Hai St. Lite Kinen"
+    },
+    "grade": "G2",
+    "date": "2027-09-12",
+    "start_time": "2027-09-12T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 2200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-25",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "関西テレビ放送賞ローズステークス",
+      "en": "Kansai Telecasting Corp.Sho Rose Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-09-12",
+    "start_time": "2027-09-12T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-jg3-05",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "阪神ジャンプステークス",
+      "en": "Hanshin Jump Stakes"
+    },
+    "grade": "J.G3",
+    "date": "2027-09-18",
+    "start_time": "2027-09-18T04:50:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 3140,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-26",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "産経賞オールカマー",
+      "en": "Sankei Sho All Comers"
+    },
+    "grade": "G2",
+    "date": "2027-09-19",
+    "start_time": "2027-09-19T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 2200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-27",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "神戸新聞杯",
+      "en": "Kobe Shimbun Hai"
+    },
+    "grade": "G2",
+    "date": "2027-09-20",
+    "start_time": "2027-09-20T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-56",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "シリウスステークス",
+      "en": "Sirius Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-09-25",
+    "start_time": "2027-09-25T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g1-13",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "スプリンターズステークス",
+      "en": "Sprinters Stakes",
+      "fr": "Sprinters Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-09-26",
+    "start_time": "2027-09-26T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g2-29",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "毎日王冠",
+      "en": "Mainichi Okan"
+    },
+    "grade": "G2",
+    "date": "2027-10-03",
+    "start_time": "2027-10-03T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-28",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "京都大賞典",
+      "en": "Kyoto Daishoten"
+    },
+    "grade": "G2",
+    "date": "2027-10-03",
+    "start_time": "2027-10-03T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-jg2-02",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "東京ハイジャンプ",
+      "en": "Tokyo High-Jump"
+    },
+    "grade": "J.G2",
+    "date": "2027-10-09",
+    "start_time": "2027-10-09T04:50:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 3110,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-57",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "サウジアラビアロイヤルカップ",
+      "en": "Saudi Arabia Royal Cup"
+    },
+    "grade": "G3",
+    "date": "2027-10-09",
+    "start_time": "2027-10-09T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "馬齢",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-30",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "アイルランドトロフィー",
+      "en": "Ireland Trophy"
+    },
+    "grade": "G2",
+    "date": "2027-10-10",
+    "start_time": "2027-10-10T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-31",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "MBS賞スワンステークス",
+      "en": "MBS Sho Swan Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-10-11",
+    "start_time": "2027-10-11T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-32",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "富士ステークス",
+      "en": "Fuji Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-10-16",
+    "start_time": "2027-10-16T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-14",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "秋華賞",
+      "en": "Shuka Sho",
+      "fr": "Shuka Sho"
+    },
+    "grade": "G1",
+    "date": "2027-10-17",
+    "start_time": "2027-10-17T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g3-58",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "アルテミスステークス",
+      "en": "Artemis Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-10-23",
+    "start_time": "2027-10-23T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "馬齢",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-15",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "菊花賞",
+      "en": "Kikuka Sho (Japanese St. Leger)",
+      "fr": "Kikuka Sho (St. Léger Japonais)"
+    },
+    "grade": "G1",
+    "date": "2027-10-24",
+    "start_time": "2027-10-24T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 3000,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g3-59",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "KBS京都賞ファンタジーステークス",
+      "en": "KBS Kyoto Sho Fantasy Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-10-30",
+    "start_time": "2027-10-30T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "馬齢",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-16",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "天皇賞(秋)",
+      "en": "Tenno Sho (Autumn)",
+      "fr": "Tenno Sho (Automne)"
+    },
+    "grade": "G1",
+    "date": "2027-10-31",
+    "start_time": "2027-10-31T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-jg2-03",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "京都ハイジャンプ",
+      "en": "Kyoto High-Jump"
+    },
+    "grade": "J.G2",
+    "date": "2027-11-06",
+    "start_time": "2027-11-06T04:50:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 3930,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-33",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "京王杯2歳ステークス",
+      "en": "Keio Hai Nisai Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-11-06",
+    "start_time": "2027-11-06T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "馬齢",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-34",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "アルゼンチン共和国杯",
+      "en": "Copa Republica Argentina"
+    },
+    "grade": "G2",
+    "date": "2027-11-07",
+    "start_time": "2027-11-07T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 2500,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g3-60",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "みやこステークス",
+      "en": "Miyako Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-11-07",
+    "start_time": "2027-11-07T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-61",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "武蔵野ステークス",
+      "en": "Musashino Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-11-13",
+    "start_time": "2027-11-13T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1600,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-35",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "デイリー杯2歳ステークス",
+      "en": "Daily Hai Nisai Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-11-13",
+    "start_time": "2027-11-13T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "馬齢",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-17",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "エリザベス女王杯",
+      "en": "Queen Elizabeth II Cup",
+      "fr": "Queen Elizabeth II Cup"
+    },
+    "grade": "G1",
+    "date": "2027-11-14",
+    "start_time": "2027-11-14T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 2200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g2-36",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "東京スポーツ杯2歳ステークス",
+      "en": "Tokyo Sports Hai Nisai Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-11-20",
+    "start_time": "2027-11-20T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "馬齢",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-62",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "福島記念",
+      "en": "Fukushima Kinen"
+    },
+    "grade": "G3",
+    "date": "2027-11-20",
+    "start_time": "2027-11-20T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "福島",
+      "en": "Fukushima",
+      "fr": "Fukushima"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g1-18",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "マイルチャンピオンシップ",
+      "en": "Mile Championship",
+      "fr": "Mile Championship"
+    },
+    "grade": "G1",
+    "date": "2027-11-21",
+    "start_time": "2027-11-21T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g3-63",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "ラジオNIKKEI杯京都2歳ステークス",
+      "en": "Radio NIKKEI Hai Kyoto Nisai Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-11-27",
+    "start_time": "2027-11-27T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "馬齢",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-19",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "ジャパンカップ",
+      "en": "Japan Cup",
+      "fr": "Coupe du Japon (Japan Cup)"
+    },
+    "grade": "G1",
+    "date": "2027-11-28",
+    "start_time": "2027-11-28T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "東京",
+      "en": "Tokyo",
+      "fr": "Tokyo"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g3-64",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "京阪杯",
+      "en": "Keihan Hai"
+    },
+    "grade": "G3",
+    "date": "2027-11-28",
+    "start_time": "2027-11-28T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g2-37",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "スポニチ賞ステイヤーズステークス",
+      "en": "Sports Nippon Sho Stayers Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-12-04",
+    "start_time": "2027-12-04T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 3600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g3-65",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "鳴尾記念",
+      "en": "Naruo Kinen"
+    },
+    "grade": "G3",
+    "date": "2027-12-04",
+    "start_time": "2027-12-04T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-20",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "チャンピオンズカップ",
+      "en": "Champions Cup",
+      "fr": "Champions Cup"
+    },
+    "grade": "G1",
+    "date": "2027-12-05",
+    "start_time": "2027-12-05T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中京",
+      "en": "Chukyo",
+      "fr": "Chukyo"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g3-66",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "中日新聞杯",
+      "en": "Chunichi Shimbun Hai"
+    },
+    "grade": "G3",
+    "date": "2027-12-11",
+    "start_time": "2027-12-11T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中京",
+      "en": "Chukyo",
+      "fr": "Chukyo"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-jra-g3-67",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "カペラステークス",
+      "en": "Capella Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-12-12",
+    "start_time": "2027-12-12T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 1200,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-21",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "阪神ジュベナイルフィリーズ",
+      "en": "Hanshin Juvenile Fillies",
+      "fr": "Hanshin Juvenile Fillies"
+    },
+    "grade": "G1",
+    "date": "2027-12-12",
+    "start_time": "2027-12-12T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g3-68",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "ターコイズステークス",
+      "en": "Turquoise Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-12-18",
+    "start_time": "2027-12-18T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-22",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "朝日杯フューチュリティステークス",
+      "en": "Asahi Hai Futurity Stakes",
+      "fr": "Asahi Hai Futurity Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-12-19",
+    "start_time": "2027-12-19T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-jg1-02",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "中山大障害",
+      "en": "Nakayama Daishogai",
+      "fr": "Nakayama Daishogai"
+    },
+    "grade": "J.G1",
+    "date": "2027-12-25",
+    "start_time": "2027-12-25T05:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 4100,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g2-38",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "阪神カップ",
+      "en": "Hanshin Cup"
+    },
+    "grade": "G2",
+    "date": "2027-12-25",
+    "start_time": "2027-12-25T06:45:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "阪神",
+      "en": "Hanshin",
+      "fr": "Hanshin"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-jra-g1-23",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "有馬記念",
+      "en": "Arima Kinen (The Grand Prix)",
+      "fr": "Arima Kinen (Grand Prix)"
+    },
+    "grade": "G1",
+    "date": "2027-12-26",
+    "start_time": "2027-12-26T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 2500,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-jra-g1-24",
+    "organization": "jra",
+    "country_code": "JP",
+    "name": {
+      "ja": "ホープフルステークス",
+      "en": "Hopeful Stakes",
+      "fr": "Hopeful Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-12-28",
+    "start_time": "2027-12-28T06:40:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
   }
 ]

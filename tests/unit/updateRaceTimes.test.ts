@@ -5,6 +5,8 @@ import os from 'node:os';
 import {
   updateRaceTimes,
   getJraUpcomingWeekendRange,
+  getJraTargetWindowRange,
+  JraRaceTimeFetcher,
   getNarUpcomingWindowRange,
   getHkUpcomingWindowRange,
   DEFAULT_FETCHERS,
@@ -32,6 +34,65 @@ describe('update-race-times script (Provider Architecture)', () => {
       const range = getJraUpcomingWeekendRange('2026-09-16'); // 水曜日
       expect(range.startDate).toBe('2026-09-17');
       expect(range.endDate).toBe('2026-09-21');
+    });
+  });
+
+  describe('getJraTargetWindowRange & JraRaceTimeFetcher (2027変則日程対応: Issue #328)', () => {
+    const sample2027JraRaces: RaceOutput[] = [
+      {
+        id: '2027-jra-g3-01',
+        organization: 'jra',
+        name: { ja: '日刊スポーツ賞中山金杯', en: 'Nikkan Sports Sho Nakayama Kimpai' },
+        grade: 'G3',
+        date: '2027-01-04', // 月曜開催
+        start_time: '2027-01-04T06:40:00.000Z',
+        is_time_confirmed: false,
+        course: { ja: '中山', en: 'Nakayama' },
+        distance: 2000,
+        track_type: 'turf',
+        sex_constraint: 'none',
+        age_constraint: '4yo_and_up',
+        handicap: { code: 'set_weight', ja: '別定', en: 'Set Weight' },
+      },
+      {
+        id: '2027-jra-g1-24',
+        organization: 'jra',
+        name: { ja: 'ホープフルステークス', en: 'Hopeful Stakes' },
+        grade: 'G1',
+        date: '2027-12-28', // 火曜開催
+        start_time: '2027-12-28T06:40:00.000Z',
+        is_time_confirmed: false,
+        course: { ja: '中山', en: 'Nakayama' },
+        distance: 2000,
+        track_type: 'turf',
+        sex_constraint: 'colt_and_filly',
+        age_constraint: '2yo',
+        handicap: { code: 'weight_for_age', ja: '定量', en: 'Weight for Age' },
+      },
+    ];
+
+    it('年始1/4（月）開催レースが前年12/31（木）〜当日1/4（月）の基準日で抽出されること', () => {
+      const fetcher = new JraRaceTimeFetcher();
+      for (const refDate of ['2026-12-31', '2027-01-01', '2027-01-04']) {
+        const targets = fetcher.getTargetWindowRaces(sample2027JraRaces, refDate);
+        expect(targets.map((r) => r.id)).toEqual(['2027-jra-g3-01']);
+      }
+    });
+
+    it('年末12/28（火）ホープフルSが12/23（木）〜当日12/28（火）の基準日で抽出されること', () => {
+      const fetcher = new JraRaceTimeFetcher();
+      expect(getJraTargetWindowRange('2027-12-23')).toEqual({
+        startDate: '2027-12-23',
+        endDate: '2027-12-28',
+      });
+      expect(getJraTargetWindowRange('2027-12-28')).toEqual({
+        startDate: '2027-12-23',
+        endDate: '2027-12-28',
+      });
+      for (const refDate of ['2027-12-23', '2027-12-26', '2027-12-27', '2027-12-28']) {
+        const targets = fetcher.getTargetWindowRaces(sample2027JraRaces, refDate);
+        expect(targets.map((r) => r.id)).toEqual(['2027-jra-g1-24']);
+      }
     });
   });
 

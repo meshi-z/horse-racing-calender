@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Horse Racing Calendar PRD v2.0.3 (配布・閲覧用PRDのPDFから構造化HTML `docs/PRD.html` への移行)</title>
+  <title>Horse Racing Calendar PRD v2.1.0 (2027年度JRA重賞カレンダー140競走の統合・変則火曜開催ウィンドウ対応)</title>
   <style>
     :root {
       --primary: #047b5f;
@@ -445,7 +445,7 @@
       <div class="doc-title-group">
         <div class="doc-badge-row">
           <span class="doc-badge">PRD (プロダクト要求仕様書)</span>
-          <span class="doc-badge-secondary">v2.0.3 (配布・閲覧用PRDのPDFから構造化HTML `docs/PRD.html` への移行)</span>
+          <span class="doc-badge-secondary">v2.1.0 (2027年度JRA重賞カレンダー140競走の統合・変則火曜開催ウィンドウ対応)</span>
           <span class="doc-badge-secondary">SPA / PWA</span>
           <span class="doc-badge-secondary">公式テーマ: #047B5F</span>
           <span class="doc-badge-accent">i18n (4言語対応)</span>
@@ -518,11 +518,11 @@
 </tr>
 <tr>
   <td><strong>作成日</strong></td>
-  <td>2026年9月12日 (最終更新: 2026年11月23日)</td>
+  <td>2026年9月12日 (最終更新: 2026年12月6日)</td>
 </tr>
 <tr>
   <td><strong>バージョン</strong></td>
-  <td>v2.0.3 (配布・閲覧用PRDのPDFから構造化HTML <code>docs/PRD.html</code> への移行)</td>
+  <td>v2.1.0 (2027年度JRA重賞カレンダー140競走の統合・変則火曜開催ウィンドウ対応)</td>
 </tr>
 <tr>
   <td><strong>配信形式</strong></td>
@@ -951,8 +951,9 @@
   <li class="nested">レース当日の天候（晴・雨等）および馬場状態（良・稍重・重・不良 / Firm, Good, Soft, Heavy）のリアルタイム取得とバッジ表示。</li>
   <li><strong>Step 73: カレンダー連携（iCalendar / Google Calendar 出力）</strong>:</li>
   <li class="nested">お気に入りレースや特定条件レースをワンクリックで外部カレンダーアプリへ登録できる <code>.ics</code> エクスポート機能。</li>
-  <li><strong>Step 74: 2027年以降の番組スケジュール追加・自動移行 (v1.45.0) <span class="badge-done">完了</span></strong>:</li>
-  <li class="nested">2027年以降の公式番組発表に伴う年度別 shard（<code>races-2027.json</code>）の先行配備、Shadcn UI <code>Select</code> による <code>YearSelector</code>（ヘッダー統合・4言語多言語化）、Zustand オンデマンドフェッチ &amp; キャッシュ、URL双方向同期（<code>?year=...</code>）を配備。</li>
+  <li><strong>Step 74: 2027年以降の番組スケジュール追加・自動移行 (v1.45.0 / v2.1.0) <span class="badge-done">完了</span></strong>:</li>
+  <li class="nested">2027年以降の公式番組発表に伴う年度別 shard（<code>races-2027.json</code>）の先行配備、Shadcn UI <code>Select</code> による <code>YearSelector</code>（カレンダーヘッダー統合・4言語多言語化）、Zustand オンデマンドフェッチ &amp; キャッシュ、URL双方向同期（<code>?year=...</code>）を配備。</li>
+  <li class="nested">JRA公式2027年度重賞カレンダー（<code>jrarace2027.ics</code>）より平地・障害全140重賞（新設の福島ジャンプS、函館移設のエルムS、阪神移設の読売マイラーズC、時期・条件変更の京都ジャンプS/京都ハイジャンプを含む。リステッド <code>L</code> は除外、昇格申請中5競走は現行 <code>G3</code> 維持）を統合し、2026年データ（1,681件）と2027年データ（140件、合計1,821件）のマルチイヤー統合ビルドおよび年末火曜変則開催（12/28ホープフルS）の確定時刻取得ウィンドウ対応を実現（Issue #328）。</li>
   <li class="nested">タイムラインビューでのシームレス・クロスイヤー・インフィニットスクロール（12月末→翌年1月の連続表示）、年度区切りセパレーター（Year Divider）、Scroll Spy 連動（<code>setYearFromScroll</code>）、および末尾センチネルによる翌年自動取得を実装。</li>
   <li class="nested">カレンダー月送り（12月⇄1月）時の <code>selectedYear</code> 自動追従およびサポート年度境界（2026年1月 / 2027年12月）でのボタン非活性化（disabled）ガードを実装。</li>
   <li class="nested">アドレスバーへの未対応年度入力時の自動補正（正規化）および4言語トースト案内（<code>unsupportedYearNotice</code>）を実装。全68テスト・653件テスト全件パス。</li>

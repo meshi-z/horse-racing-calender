@@ -2070,9 +2070,9 @@
     },
     "organization": "jra",
     "course": {
-      "ja": "京都競馬場",
-      "en": "Kyoto Racecourse",
-      "fr": "Kyoto Hippodrome"
+      "ja": "阪神競馬場",
+      "en": "Hanshin Racecourse",
+      "fr": "Hanshin Hippodrome"
     },
     "default_time_jst": "15:45",
     "sex_constraint": {
@@ -2462,10 +2462,10 @@
       }
     },
     "age_constraint": {
-      "code": "4yo_and_up",
+      "code": "3yo_and_up",
       "label": {
-        "ja": "4歳以上",
-        "en": "4yo & Up"
+        "ja": "3歳以上",
+        "en": "3yo & Up"
       }
     },
     "track_type": {
@@ -3419,9 +3419,9 @@
     },
     "organization": "jra",
     "course": {
-      "ja": "札幌競馬場",
-      "en": "Sapporo Racecourse",
-      "fr": "Sapporo Hippodrome"
+      "ja": "函館競馬場",
+      "en": "Hakodate Racecourse",
+      "fr": "Hakodate Hippodrome"
     },
     "default_time_jst": "15:35",
     "sex_constraint": {
@@ -3852,10 +3852,10 @@
       }
     },
     "age_constraint": {
-      "code": "3yo_and_up",
+      "code": "3yo",
       "label": {
-        "ja": "3歳以上",
-        "en": "3yo & Up"
+        "ja": "3歳",
+        "en": "3yo"
       }
     },
     "track_type": {
@@ -3865,7 +3865,7 @@
         "en": "Turf"
       }
     },
-    "distance": 1600,
+    "distance": 2000,
     "handicap": {
       "code": "handicap",
       "label": {
@@ -4906,10 +4906,10 @@
       }
     },
     "age_constraint": {
-      "code": "3yo_and_up",
+      "code": "4yo_and_up",
       "label": {
-        "ja": "3歳以上",
-        "en": "3yo & Up"
+        "ja": "4歳以上",
+        "en": "4yo & Up"
       }
     },
     "track_type": {
@@ -5900,6 +5900,132 @@
       "label": {
         "ja": "定量",
         "en": "Weight for Age"
+      }
+    }
+  },
+  "スポニチ賞京都金杯": {
+    "name": {
+      "ja": "スポニチ賞京都金杯",
+      "en": "Sports Nippon Sho Kyoto Kimpai"
+    },
+    "organization": "jra",
+    "course": {
+      "ja": "京都競馬場",
+      "en": "Kyoto Racecourse",
+      "fr": "Kyoto Hippodrome"
+    },
+    "default_time_jst": "15:45",
+    "sex_constraint": {
+      "code": "none",
+      "label": {
+        "ja": "制限なし",
+        "en": "Open to All"
+      }
+    },
+    "age_constraint": {
+      "code": "4yo_and_up",
+      "label": {
+        "ja": "4歳以上",
+        "en": "4yo & Up"
+      }
+    },
+    "track_type": {
+      "code": "turf",
+      "label": {
+        "ja": "芝",
+        "en": "Turf"
+      }
+    },
+    "distance": 1600,
+    "handicap": {
+      "code": "set_weight",
+      "label": {
+        "ja": "別定",
+        "en": "Set Weight"
+      }
+    }
+  },
+  "福島ジャンプステークス": {
+    "name": {
+      "ja": "福島ジャンプステークス",
+      "en": "Fukushima Jump Stakes"
+    },
+    "organization": "jra",
+    "course": {
+      "ja": "福島競馬場",
+      "en": "Fukushima Racecourse",
+      "fr": "Fukushima Hippodrome"
+    },
+    "default_time_jst": "13:50",
+    "sex_constraint": {
+      "code": "none",
+      "label": {
+        "ja": "制限なし",
+        "en": "Open to All"
+      }
+    },
+    "age_constraint": {
+      "code": "3yo_and_up",
+      "label": {
+        "ja": "3歳以上",
+        "en": "3yo & Up"
+      }
+    },
+    "track_type": {
+      "code": "obstacle",
+      "label": {
+        "ja": "障害",
+        "en": "Jump"
+      }
+    },
+    "distance": 3350,
+    "handicap": {
+      "code": "set_weight",
+      "label": {
+        "ja": "別定",
+        "en": "Set Weight"
+      }
+    }
+  },
+  "スポニチ賞ステイヤーズステークス": {
+    "name": {
+      "ja": "スポニチ賞ステイヤーズステークス",
+      "en": "Sports Nippon Sho Stayers Stakes"
+    },
+    "organization": "jra",
+    "course": {
+      "ja": "中山競馬場",
+      "en": "Nakayama Racecourse",
+      "fr": "Nakayama Hippodrome"
+    },
+    "default_time_jst": "15:40",
+    "sex_constraint": {
+      "code": "none",
+      "label": {
+        "ja": "制限なし",
+        "en": "Open to All"
+      }
+    },
+    "age_constraint": {
+      "code": "3yo_and_up",
+      "label": {
+        "ja": "3歳以上",
+        "en": "3yo & Up"
+      }
+    },
+    "track_type": {
+      "code": "turf",
+      "label": {
+        "ja": "芝",
+        "en": "Turf"
+      }
+    },
+    "distance": 3600,
+    "handicap": {
+      "code": "set_weight",
+      "label": {
+        "ja": "別定",
+        "en": "Set Weight"
       }
     }
   }
