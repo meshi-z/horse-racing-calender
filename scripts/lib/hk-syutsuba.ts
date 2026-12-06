@@ -1,4 +1,4 @@
-import { ConfirmedRaceTime } from './jra-syutsuba';
+import { ConfirmedRaceTime, fetchWithRetry as baseFetchWithRetry } from './jra-syutsuba';
 import type { RaceOutput } from '../update-race-times';
 
 export type { ConfirmedRaceTime };
@@ -48,47 +48,28 @@ const HK_ZH_SPONSORS = [
   '特區',
 ];
 
-/**
- * 指数バックオフ付きfetch
- */
-export async function fetchWithRetry(
+const HK_DEFAULT_HEADERS: Record<string, string> = {
+  'User-Agent':
+    'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
+  Accept: 'application/json, text/html, */*',
+  'Accept-Language': 'en-US,en;q=0.9,zh-HK;q=0.8,zh;q=0.7',
+};
+
+function fetchHkjcWithRetry(
   url: string,
-  init?: RequestInit,
   maxRetries = 3,
   baseDelayMs = 1000,
-  fetchImpl: typeof fetch = fetch
+  fetchImpl: typeof fetch = fetch,
+  timeoutMs = 15000
 ): Promise<Response> {
-  let lastError: unknown;
-  for (let attempt = 1; attempt <= maxRetries; attempt++) {
-    try {
-      const res = await fetchImpl(url, {
-        headers: {
-          'User-Agent':
-            'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/122.0.0.0 Safari/537.36',
-          Accept: 'application/json, text/html, */*',
-          'Accept-Language': 'en-US,en;q=0.9,zh-HK;q=0.8,zh;q=0.7',
-        },
-        ...init,
-      });
-      if (res.ok) {
-        return res;
-      }
-      if (res.status >= 500 && res.status < 600) {
-        throw new Error(`HTTP ${res.status}: ${res.statusText}`);
-      }
-      return res;
-    } catch (err) {
-      lastError = err;
-      if (attempt < maxRetries) {
-        const delay = baseDelayMs * Math.pow(2, attempt - 1);
-        console.warn(
-          `[HK Syutsuba] Fetch error for ${url} (attempt ${attempt}/${maxRetries}): ${(err as Error).message}. Retrying in ${delay}ms...`
-        );
-        await new Promise((resolve) => setTimeout(resolve, delay));
-      }
-    }
-  }
-  throw lastError;
+  return baseFetchWithRetry(
+    url,
+    { headers: HK_DEFAULT_HEADERS },
+    maxRetries,
+    baseDelayMs,
+    timeoutMs,
+    fetchImpl
+  );
 }
 
 /**
@@ -129,19 +110,21 @@ const HK_ALIASES: [RegExp, string][] = [
   [/QE2\b/g, 'QEII'],
   [/CHAMPIONS\s*&\s*CHATER/g, 'CHAMPIONS CHATER'],
   [/HONG\s+KONG\s+SPECIAL\s+ADMINISTRATIVE\s+REGION/g, 'HKSAR'],
-  [/CHIEF\s+EXECUTIVE\s*S/g, 'CHIEF EXECUTIVE'],
+  [/CHIEF\s+EXECUTIVE(?:'S|\s+S)?\b/g, 'CHIEF EXECUTIVE'],
 ];
 
+const HK_SPONSOR_PATTERNS = HK_SPONSORS.map((s) => new RegExp(`\\b${s}\\b`, 'g'));
+
 /**
- * レース名文字列を正規化（小文字化、記号除去、スポンサー名除去、エイリアス統一）
+ * レース名文字列を正規化（大文字化、エイリアス統一、単語境界でのスポンサー名除去、記号除去）
  */
 export function normalizeHkRaceName(name: string): string {
   let normalized = name.toUpperCase();
-  for (const sponsor of HK_SPONSORS) {
-    normalized = normalized.replace(sponsor, '');
-  }
   for (const [pattern, replacement] of HK_ALIASES) {
     normalized = normalized.replace(pattern, replacement);
+  }
+  for (const pattern of HK_SPONSOR_PATTERNS) {
+    normalized = normalized.replace(pattern, ' ');
   }
   return normalized
     .replace(/[^A-Z0-9\s]/g, ' ')
@@ -350,13 +333,16 @@ export function parseHkjcHtml(html: string, expectedDateYmd?: string): HkjcRaceI
 
     if (!raceNo || !raceName) continue;
 
-    const restText = lines.slice(1).join(' | ');
-    const parsedDate = parseHkjcHeaderDate(restText);
+    const restLines = lines.slice(1);
+    const restText = restLines.join(' | ');
+    const dateLine = restLines.find((line) => parseHkjcHeaderDate(line) !== undefined);
+    const parsedDate = dateLine ? parseHkjcHeaderDate(dateLine) : parseHkjcHeaderDate(restText);
     if (expectedDateYmd && parsedDate && parsedDate !== expectedDateYmd) {
       continue;
     }
 
-    const timeMatch = lines[1].match(/\b([012]?\d:[0-5]\d)\b/) || restText.match(/\b([012]?\d:[0-5]\d)\b/);
+    const timeRegex = /\b([012]?\d:[0-5]\d)\b(?!\.\d)/;
+    const timeMatch = (dateLine && dateLine.match(timeRegex)) || restText.match(timeRegex);
     if (!timeMatch) continue;
 
     let course: string | undefined;
@@ -380,46 +366,6 @@ export function parseHkjcHtml(html: string, expectedDateYmd?: string): HkjcRaceI
       ...(parsedDate ? { date: parsedDate } : {}),
       ...(isLowerClass ? { isLowerClass: true } : {}),
     });
-  }
-
-  if (races.length > 0) {
-    return races;
-  }
-
-  // パターン2（フォールバック）: テーブル行形式
-  const rowRegex = /<tr[^>]*>([\s\S]*?)<\/tr>/gi;
-  let rowMatch: RegExpExecArray | null;
-
-  while ((rowMatch = rowRegex.exec(html)) !== null) {
-    const rowHtml = rowMatch[1];
-    const timeMatch = rowHtml.match(/\b([012]?\d:[0-5]\d)\b/);
-    if (!timeMatch) continue;
-
-    const noMatch = rowHtml.match(/Race\s*(\d+)/i) || rowHtml.match(/>\s*(\d{1,2})\s*</);
-    const raceNo = noMatch ? parseInt(noMatch[1], 10) : races.length + 1;
-
-    const cellTexts = rowHtml
-      .replace(/<script[\s\S]*?<\/script>/gi, '')
-      .replace(/<style[\s\S]*?<\/style>/gi, '')
-      .split(/<\/?td[^>]*>/i)
-      .map((c) => decodeHtmlEntities(c.replace(/<[^>]+>/g, '')).trim())
-      .filter(Boolean);
-
-    const raceName = cellTexts.find(
-      (text) =>
-        text.length > 3 &&
-        !/^\d+$/.test(text) &&
-        !/^\d{1,2}:\d{2}$/.test(text) &&
-        !/^Race\s*\d+$/i.test(text)
-    );
-
-    if (raceName) {
-      races.push({
-        raceNo,
-        raceName,
-        time: timeMatch[1],
-      });
-    }
   }
 
   return races;
@@ -521,7 +467,7 @@ export async function fetchHkConfirmedRaceTimes(
       const baseUrl = `https://racing.hkjc.com/racing/information/English/Racing/RaceCard.aspx?RaceDate=${urlDate}`;
       try {
         console.log(`[HK Syutsuba] Fetching HKJC racecard for ${dateYmd}...`);
-        const res = await fetchWithRetry(baseUrl, undefined, 3, 1000, fetchImpl);
+        const res = await fetchHkjcWithRetry(baseUrl, 3, 1000, fetchImpl);
         if (res.ok) {
           const firstHtml = await res.text();
           const initialItems = parseHkjcHtml(firstHtml, dateYmd);
@@ -539,7 +485,7 @@ export async function fetchHkConfirmedRaceTimes(
             }
             const raceUrl = `${baseUrl}&Racecourse=${link.courseCode}&RaceNo=${link.raceNo}`;
             try {
-              const raceRes = await fetchWithRetry(raceUrl, undefined, 2, 500, fetchImpl);
+              const raceRes = await fetchHkjcWithRetry(raceUrl, 2, 500, fetchImpl);
               if (raceRes.ok) {
                 const raceHtml = await raceRes.text();
                 for (const parsed of parseHkjcHtml(raceHtml, dateYmd)) {
@@ -559,10 +505,6 @@ export async function fetchHkConfirmedRaceTimes(
         }
       } catch (err) {
         console.warn(`[HK Syutsuba] Failed to fetch HKJC racecard for ${dateYmd}: ${(err as Error).message}`);
-      }
-
-      if (delayMs > 0) {
-        await new Promise((resolve) => setTimeout(resolve, delayMs));
       }
     }
 

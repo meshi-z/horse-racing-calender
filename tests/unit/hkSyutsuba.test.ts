@@ -50,6 +50,10 @@ describe('HK Syutsuba utility', () => {
       expect(normalizeHkRaceName('BMW Hong Kong Derby')).toBe('HONG KONG DERBY');
       expect(normalizeHkRaceName('BOCHK Private Wealth Jockey Club Sprint')).toBe('JOCKEY CLUB SPRINT');
       expect(normalizeHkRaceName("Queen's Silver Jubilee Cup")).toBe('QUEEN S SILVER JUBILEE CUP');
+      expect(
+        normalizeHkRaceName("THE HONG KONG SPECIAL ADMINISTRATIVE REGION CHIEF EXECUTIVE'S CUP")
+      ).toBe('THE CHIEF EXECUTIVE CUP');
+      expect(normalizeHkRaceName('Citizens Cup')).toBe('CITIZENS CUP');
     });
   });
 
@@ -124,22 +128,12 @@ describe('HK Syutsuba utility', () => {
   });
 
   describe('parseHkjcHtml', () => {
-    it('HKJC出馬表HTMLからレース一覧を抽出できること', () => {
+    it('HKJC出馬表HTMLからレース一覧を抽出し、無関係なテーブル行は誤抽出しないこと', () => {
       const mockHtml = `
         <html>
           <body>
-            <table class="font13">
-              <tr>
-                <td>Race 1</td>
-                <td>13:00</td>
-                <td>Chinese Club Challenge Cup</td>
-              </tr>
-              <tr>
-                <td>Race 7</td>
-                <td>16:05</td>
-                <td>Bauhinia Sprint Trophy</td>
-              </tr>
-            </table>
+            <div class="f_fs13"><span class="font_wb" />Race 1 - CHINESE CLUB CHALLENGE CUP</span><br>Thursday, January 01, 2026, Sha Tin, 13:00<br>Turf, 1400M, Good<br>Group Three</div>
+            <div class="f_fs13"><span class="font_wb" />Race 7 - BAUHINIA SPRINT TROPHY</span><br>Sunday, January 04, 2026, Sha Tin, 16:05<br>Turf, 1000M, Good<br>Group Three</div>
           </body>
         </html>
       `;
@@ -148,19 +142,32 @@ describe('HK Syutsuba utility', () => {
       expect(items).toHaveLength(2);
       expect(items[0]).toEqual({
         raceNo: 1,
-        raceName: 'Chinese Club Challenge Cup',
+        raceName: 'CHINESE CLUB CHALLENGE CUP',
         time: '13:00',
+        course: 'Sha Tin',
+        distance: 1400,
+        date: '2026-01-01',
       });
       expect(items[1]).toEqual({
         raceNo: 7,
-        raceName: 'Bauhinia Sprint Trophy',
+        raceName: 'BAUHINIA SPRINT TROPHY',
         time: '16:05',
+        course: 'Sha Tin',
+        distance: 1000,
+        date: '2026-01-04',
       });
+
+      // 未公開ページや案内ページに無関係な <tr> テーブルがあっても誤抽出しないこと
+      const unrelatedTableHtml = `
+        <html><body><table><tr><td>1</td><td>13:00</td><td>Event Info</td></tr></table></body></html>
+      `;
+      expect(parseHkjcHtml(unrelatedTableHtml, '2026-12-13')).toEqual([]);
     });
 
-    it('現行 HKJC RaceCard の f_fs13 ヘッダブロック（英語・中文）から正確に抽出し、日付不一致は除外すること (Issue #326)', () => {
+    it('現行 HKJC RaceCard の f_fs13 ヘッダブロック（英語・中文・レコードタイム混在）から正確に抽出し、日付不一致は除外すること (Issue #326)', () => {
+      // 2行目にグレード・走破レコード (1:58.8) があっても発走時刻 (16:50) を正しく抽出すること
       const realFormatEn = `
-        <div class="f_fs13" style="line-height: 20px;"><span class="font_wb" />Race 8 - THE LONGINES HONG KONG CUP</span><br>Sunday, December 13, 2026, Sha Tin, 16:50<br>Turf, "A" Course, 2000M, Good<br>Prize Money: $40,000,000, Group One</div>
+        <div class="f_fs13" style="line-height: 20px;"><span class="font_wb" />Race 8 - THE LONGINES HONG KONG CUP</span><br>Group One (Course Record: 1:58.8)<br>Sunday, December 13, 2026, Sha Tin, 16:50<br>Turf, "A" Course, 2000M, Good<br>Prize Money: $40,000,000</div>
       `;
       const enItems = parseHkjcHtml(realFormatEn, '2026-12-13');
       expect(enItems).toEqual([
