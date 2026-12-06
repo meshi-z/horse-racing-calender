@@ -12602,5 +12602,15 @@
       "en": "Il Etait Temps"
     },
     "time": "4m 2.57s"
+  },
+  "2026-jra-g1-20": {
+    "name": {
+      "ja": "ミッキーファイト"
+    },
+    "jockey": {
+      "ja": "戸崎 圭太"
+    },
+    "horse_number": 11,
+    "time": "1:50.0"
   }
 }

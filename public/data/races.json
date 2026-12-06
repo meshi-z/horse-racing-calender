@@ -58792,7 +58792,18 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
-    }
+    },
+    "winner": {
+      "name": {
+        "ja": "ミッキーファイト"
+      },
+      "jockey": {
+        "ja": "戸崎 圭太"
+      },
+      "horse_number": 11,
+      "time": "1:50.0"
+    },
+    "official_url": "https://www.jra.go.jp/datafile/seiseki/g1/jcd/result/jcd2026.html"
   },
   {
     "id": "2026-nar-local-237",
