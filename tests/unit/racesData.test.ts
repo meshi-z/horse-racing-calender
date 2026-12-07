@@ -75,10 +75,14 @@ describe('public/data/races.json integrity check', () => {
     const races = JSON.parse(rawData) as Race[];
 
     const jraRaces = races.filter((r) => r.organization === 'jra');
+    const jra2026 = jraRaces.filter((r) => r.date.startsWith('2026-'));
+    const jra2027 = jraRaces.filter((r) => r.date.startsWith('2027-'));
     const narRaces = races.filter((r) => r.organization === 'nar');
     const franceRaces = races.filter((r) => r.organization === 'france_galop');
 
-    expect(jraRaces.length).toBe(140);
+    expect(jra2026.length).toBe(140);
+    expect(jra2027.length).toBe(140);
+    expect(jraRaces.length).toBe(280);
     expect(narRaces.length).toBe(344);
     expect(franceRaces.length).toBe(121);
 
@@ -106,5 +110,67 @@ describe('public/data/races.json integrity check', () => {
     expect(australiaRaces.filter((r) => r.grade === 'G1').length).toBe(74);
     expect(australiaRaces.filter((r) => r.grade === 'G2').length).toBe(97);
     expect(australiaRaces.filter((r) => r.grade === 'G3').length).toBe(174);
+  });
+
+  it('2027年度のJRA重賞データ（races-2027.json / index.json）が公式番組仕様に準拠していること (Issue #328)', () => {
+    const shard2027Path = path.resolve(process.cwd(), 'public/data/races-2027.json');
+    const indexPath = path.resolve(process.cwd(), 'public/data/index.json');
+    expect(fs.existsSync(shard2027Path)).toBe(true);
+    expect(fs.existsSync(indexPath)).toBe(true);
+
+    const races2027 = JSON.parse(fs.readFileSync(shard2027Path, 'utf-8')) as Race[];
+    const indexData = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
+
+    expect(races2027).toHaveLength(140);
+    expect(indexData.yearCounts['2026']).toBe(1681);
+    expect(indexData.yearCounts['2027']).toBe(140);
+    expect(indexData.totalRaces).toBe(1821);
+
+    // 未来年度のため全件未確定・winner未設定（空値原則）、リステッド(L)除外
+    for (const r of races2027) {
+      expect(r.date.startsWith('2027-')).toBe(true);
+      expect(r.is_time_confirmed).toBe(false);
+      expect(r.winner).toBeUndefined();
+      expect(r.name.ja).not.toContain('キャピタルステークス');
+    }
+
+    // 新設・移設・条件変更レースのピンポイント検証
+    const fukushimaJump = races2027.find((r) => r.name.ja === '福島ジャンプステークス');
+    expect(fukushimaJump).toBeDefined();
+    expect(fukushimaJump?.date).toBe('2027-07-03');
+    expect(fukushimaJump?.course.ja).toBe('福島');
+    expect(fukushimaJump?.grade).toBe('J.G3');
+    expect(fukushimaJump?.track_type).toBe('obstacle');
+    expect(fukushimaJump?.distance).toBe(3350);
+    expect(fukushimaJump?.age_constraint).toBe('3yo_and_up');
+    expect(fukushimaJump?.name.en).toBe('Fukushima Jump Stakes');
+
+    const elm = races2027.find((r) => r.name.ja === 'エルムステークス');
+    expect(elm?.date).toBe('2027-08-01');
+    expect(elm?.course.ja).toBe('函館');
+    expect(elm?.distance).toBe(1700);
+
+    const milers = races2027.find((r) => r.name.ja === '読売マイラーズカップ');
+    expect(milers?.date).toBe('2027-04-25');
+    expect(milers?.course.ja).toBe('阪神');
+    expect(milers?.distance).toBe(1600);
+
+    const kyotoJump = races2027.find((r) => r.name.ja === '京都ジャンプステークス');
+    expect(kyotoJump?.date).toBe('2027-05-15');
+    expect(kyotoJump?.age_constraint).toBe('4yo_and_up');
+
+    const kyotoHighJump = races2027.find((r) => r.name.ja === '京都ハイジャンプ');
+    expect(kyotoHighJump?.date).toBe('2027-11-06');
+    expect(kyotoHighJump?.age_constraint).toBe('3yo_and_up');
+
+    const keiseiAh = races2027.find((r) => r.name.ja === '京成杯オータムハンデキャップ');
+    expect(keiseiAh?.distance).toBe(1600);
+    expect(keiseiAh?.age_constraint).toBe('3yo_and_up');
+
+    // G2昇格申請中の5競走が一次ソース(ICS)通りG3で登録されていること
+    for (const pendingName of ['根岸ステークス', 'オーシャンステークス', 'キーンランドカップ', 'みやこステークス', '武蔵野ステークス']) {
+      const target = races2027.find((r) => r.name.ja === pendingName);
+      expect(target?.grade, `${pendingName} should remain G3 until approved`).toBe('G3');
+    }
   });
 });

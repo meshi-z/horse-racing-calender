@@ -191,7 +191,9 @@ describe('France Races Pipeline and Master Data (Issue #65)', () => {
     const narRaces = races.filter((r) => r.organization === 'nar');
     const franceRaces = races.filter((r) => r.organization === 'france_galop');
 
-    expect(jraRaces).toHaveLength(140);
+    expect(jraRaces.filter((r) => r.date.startsWith('2026-'))).toHaveLength(140);
+    expect(jraRaces.filter((r) => r.date.startsWith('2027-'))).toHaveLength(140);
+    expect(jraRaces).toHaveLength(280);
     expect(narRaces).toHaveLength(344);
     expect(franceRaces).toHaveLength(121);
 

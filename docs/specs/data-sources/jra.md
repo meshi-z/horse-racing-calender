@@ -13,8 +13,8 @@
 | **原語・対応言語 (`languages`)** | `ja`, `en`, `fr` | 日本語を主表示、英語、主要G1仏語 |
 | **レースID採番ルール (`id`)** | `{YYYY}-jra-{grade_code}-{index}` | 例: `2026-jra-g1-01` |
 | **格付け体系 (`grades`)** | `G1`, `G2`, `G3`, `J.G1`, `J.G2`, `J.G3` | 平地重賞および障害重賞 |
-| **マスタファイルパス** | `src/data/jra_past_times_2026.json` | 開催済み過去重賞の実績確定発走時刻マスタ |
-| **生成・ビルドモジュール** | `scripts/parse-races.ts`, `scripts/lib/jra-calendar.ts` | JRA公式カレンダーICSと `jyusyo.html` を統合 |
+| **マスタファイルパス** | `src/data/jrarace2026.ics`, `src/data/jrarace2027.ics`, `src/data/jra_past_times_2026.json` | 年間重賞カレンダーICS（2026/2027年）および過去確定発走時刻マスタ |
+| **生成・ビルドモジュール** | `scripts/parse-races.ts`, `scripts/lib/jra-calendar.ts` | JRA公式カレンダーICSと `jyusyo.html`（および次年度公式発表条件）を統合 |
 
 ---
 
@@ -72,7 +72,7 @@
 
 - **プロバイダー名**: `JraRaceTimeFetcher`
 - **実装ファイル**: `scripts/lib/jra-syutsuba.ts`, `scripts/update-race-times.ts`
-- **対象開催ウィンドウ**: 基準日（通常木曜〜翌月曜）の開催予定レース（`getJraUpcomingWeekendRange`）
+- **対象開催ウィンドウ**: 基準日の開催週（木曜〜翌火曜：`getJraTargetWindowRange`、3日間開催月曜および年末12/28火曜等の変則開催に対応）
 - **CLI実行コマンド**: `npm run data:update-times -- --org jra`
 - **定期実行スケジュール**:
   - 毎週木曜 17:30 JST（特別登録・出走馬情報枠）

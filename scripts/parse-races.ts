@@ -281,9 +281,12 @@ const RACE_NAME_EN: Record<string, string> = {
   'KBS京都賞ファンタジーステークス': 'KBS Kyoto Sho Fantasy Stakes',
   'ラジオNIKKEI杯京都2歳ステークス': 'Radio NIKKEI Hai Kyoto Nisai Stakes',
   'スポーツニッポン賞ステイヤーズステークス': 'Sports Nippon Sho Stayers Stakes',
+  'スポニチ賞京都金杯': 'Sports Nippon Sho Kyoto Kimpai',
+  'スポニチ賞ステイヤーズステークス': 'Sports Nippon Sho Stayers Stakes',
 
   // 新規・障害・追加重賞
   '小倉ジャンプステークス': 'Kokura Jump Stakes',
+  '福島ジャンプステークス': 'Fukushima Jump Stakes',
   'ユニコーンステークス': 'Unicorn Stakes',
   '京都ハイジャンプ': 'Kyoto High-Jump',
   'オークス': 'Yushun Himba (Japanese Oaks)',
@@ -331,6 +334,41 @@ const RACE_ALIASES: Record<string, string[]> = {
   'テレビ西日本賞北九州記念': ['北九州記念'],
   '東海テレビ杯金鯱賞': ['金鯱賞'],
   'チャーチルダウンズカップ': ['チャーチルダウンズC'],
+  'スポーツニッポン賞京都金杯': ['スポニチ賞京都金杯', '京都金杯'],
+  'スポーツニッポン賞ステイヤーズステークス': ['スポニチ賞ステイヤーズステークス', 'ステイヤーズステークス'],
+};
+
+export const VALID_JRA_GRADES = new Set(['G1', 'G2', 'G3', 'J.G1', 'J.G2', 'J.G3']);
+
+export interface JraRaceCondition {
+  sex_constraint: 'none' | 'filly_and_mare' | 'colt_and_filly';
+  age_constraint: '2yo' | '3yo' | '3yo_and_up' | '4yo_and_up';
+  track_type: 'turf' | 'dirt' | 'obstacle';
+  distance: number;
+}
+
+// JRA公式発表（2027年度開催日割および重賞競走・春季/秋季競馬番組）に基づく新設・条件変更重賞の定義
+const JRA_YEAR_CONDITION_OVERRIDES: Record<number, Record<string, JraRaceCondition>> = {
+  2027: {
+    '福島ジャンプステークス': {
+      track_type: 'obstacle',
+      distance: 3350,
+      sex_constraint: 'none',
+      age_constraint: '3yo_and_up',
+    },
+    '京都ジャンプステークス': {
+      track_type: 'obstacle',
+      distance: 3170,
+      sex_constraint: 'none',
+      age_constraint: '4yo_and_up',
+    },
+    '京都ハイジャンプ': {
+      track_type: 'obstacle',
+      distance: 3930,
+      sex_constraint: 'none',
+      age_constraint: '3yo_and_up',
+    },
+  },
 };
 
 function normalizeGrade(rawGrade: string): string {
@@ -359,7 +397,7 @@ function gradeToIdKey(grade: string): string {
   }
 }
 
-interface IcsRace {
+export interface IcsRace {
   date: string;
   month: number;
   day: number;
@@ -369,7 +407,7 @@ interface IcsRace {
   grade: string;
 }
 
-function parseIcs(content: string): IcsRace[] {
+export function parseIcs(content: string): IcsRace[] {
   const races: IcsRace[] = [];
   const eventBlocks = content.split('BEGIN:VEVENT').slice(1);
 
@@ -506,25 +544,63 @@ function parseHtml(htmlContent: string): HtmlRace[] {
   return races;
 }
 
-function raceNameMatches(icsName: string, htmlName: string): boolean {
-  if (icsName === htmlName) return true;
-  if (RACE_ALIASES[icsName]?.includes(htmlName)) return true;
-  for (const [k, vList] of Object.entries(RACE_ALIASES)) {
-    if (vList.includes(htmlName) && k === icsName) return true;
-  }
-
-  const simplify = (s: string) => s
+function simplifyJraRaceName(s: string): string {
+  return s
     .replace(/ステークス/g, 'S')
     .replace(/カップ/g, 'C')
     .replace(/オータムハンデキャップ/g, 'オータムH')
     .replace(/オータムH/g, 'オータムH')
     .replace(/トロフィー/g, 'T')
-    .replace(/記念/g, '記念')
     .replace(/[\s\(\)（）・]/g, '');
+}
 
-  const nI = simplify(icsName);
-  const nH = simplify(htmlName);
-  return nI === nH || nI.includes(nH) || nH.includes(nI);
+function raceNameExactMatches(icsName: string, htmlName: string): boolean {
+  if (icsName === htmlName) return true;
+  if (RACE_ALIASES[icsName]?.includes(htmlName)) return true;
+  for (const [k, vList] of Object.entries(RACE_ALIASES)) {
+    if ((k === icsName || vList.includes(icsName)) && (k === htmlName || vList.includes(htmlName))) {
+      return true;
+    }
+  }
+  return simplifyJraRaceName(icsName) === simplifyJraRaceName(htmlName);
+}
+
+function raceNameMatches(icsName: string, htmlName: string): boolean {
+  if (raceNameExactMatches(icsName, htmlName)) return true;
+  const nI = simplifyJraRaceName(icsName);
+  const nH = simplifyJraRaceName(htmlName);
+  return nI.includes(nH) || nH.includes(nI);
+}
+
+/**
+ * jyusyo{YYYY}.html が未公開の次年度向けに、公式変更オーバーライドまたはベース年度データから競走条件を解決する。
+ * 「京成杯」と「京成杯オータムハンデキャップ」のような前方一致衝突を防ぐため、完全一致を最優先で検索する。
+ */
+export function resolveJraFallbackCondition(
+  year: number,
+  cleanName: string,
+  baseHtmlRaces: Array<Pick<HtmlRace, 'raceName' | 'distance' | 'track_type' | 'sex_constraint' | 'age_constraint'>>
+): { condition: JraRaceCondition; matchedHtmlName: string } {
+  const yearOverrides = JRA_YEAR_CONDITION_OVERRIDES[year] || {};
+  if (yearOverrides[cleanName]) {
+    return { condition: yearOverrides[cleanName], matchedHtmlName: cleanName };
+  }
+
+  const baseMatch =
+    baseHtmlRaces.find((r) => raceNameExactMatches(cleanName, r.raceName)) ||
+    baseHtmlRaces.find((r) => raceNameMatches(cleanName, r.raceName));
+  if (!baseMatch) {
+    throw new Error(`Could not resolve JRA race conditions for ${cleanName} in year ${year}`);
+  }
+  return {
+    matchedHtmlName: baseMatch.raceName,
+    condition: {
+      distance: baseMatch.distance,
+      track_type: baseMatch.track_type,
+      sex_constraint: baseMatch.sex_constraint,
+      age_constraint: baseMatch.age_constraint,
+    },
+  };
 }
 
 // Handicap calculation with localized info
@@ -652,13 +728,16 @@ function resolveRaceNameFr(icsName: string, htmlName: string): string | undefine
 }
 
 interface CliOptions {
-  year: number;
+  years: number[];
+  explicitYear: boolean;
   force: boolean;
 }
 
 function parseCliArgs(): CliOptions {
   const args = process.argv.slice(2);
-  let year = parseInt(process.env.TARGET_YEAR || '2026', 10);
+  let explicitYearNum: number | undefined = process.env.TARGET_YEAR
+    ? parseInt(process.env.TARGET_YEAR, 10)
+    : undefined;
   let force = false;
 
   for (let i = 0; i < args.length; i++) {
@@ -666,34 +745,51 @@ function parseCliArgs(): CliOptions {
     if (arg === '--force' || arg === '-f') {
       force = true;
     } else if (arg.startsWith('--year=')) {
-      year = parseInt(arg.slice('--year='.length), 10);
+      explicitYearNum = parseInt(arg.slice('--year='.length), 10);
     } else if (arg === '--year' || arg === '-y') {
       if (args[i + 1]) {
-        year = parseInt(args[++i], 10);
+        explicitYearNum = parseInt(args[++i], 10);
       }
     } else if (/^\d{4}$/.test(arg)) {
-      year = parseInt(arg, 10);
+      explicitYearNum = parseInt(arg, 10);
     }
   }
 
-  if (isNaN(year)) {
+  if (explicitYearNum !== undefined && isNaN(explicitYearNum)) {
     throw new Error('Invalid year provided in arguments or TARGET_YEAR environment variable');
   }
 
-  return { year, force };
+  return {
+    years: explicitYearNum !== undefined ? [explicitYearNum] : [2026, 2027],
+    explicitYear: explicitYearNum !== undefined,
+    force,
+  };
 }
 
-async function ensureJyusyoHtml(filePath: string, year: number, force: boolean = false): Promise<string> {
+async function ensureJyusyoHtml(
+  filePath: string,
+  year: number,
+  force: boolean = false,
+  optional: boolean = false
+): Promise<string | null> {
   if (fs.existsSync(filePath) && !force) {
     console.log(`Loading HTML from local file: ${filePath}`);
     const buf = fs.readFileSync(filePath);
     return new TextDecoder('shift-jis').decode(buf);
   }
 
+  if (optional && !force) {
+    return null;
+  }
+
   const url = `https://www.jra.go.jp/datafile/seiseki/replay/${year}/jyusyo.html`;
   console.log(`Fetching jyusyo.html from ${url}...`);
   const res = await fetch(url);
   if (!res.ok) {
+    if (optional) {
+      console.warn(`[JRA ${year}] jyusyo.html not available yet (${res.status}). Using baseline/override conditions.`);
+      return null;
+    }
     throw new Error(`Failed to fetch jyusyo.html from ${url}: ${res.status} ${res.statusText}`);
   }
   const arrayBuffer = await res.arrayBuffer();
@@ -703,27 +799,52 @@ async function ensureJyusyoHtml(filePath: string, year: number, force: boolean =
   return new TextDecoder('shift-jis').decode(buffer);
 }
 
+export interface ConfirmedRaceTimeRecord {
+  start_time: string;
+  is_time_confirmed: boolean;
+  date?: string;
+  is_rescheduled?: boolean;
+  original_date?: string;
+}
+
 /**
- * 既存の races.json から確定済み発走予定時刻の情報を抽出し、
- * レース特定用キー（ID および "日付_レース名"）から時刻情報を引けるマップを構築する
+ * 既存の races.json から確定済み発走予定時刻・代替開催情報を抽出し、
+ * レース特定用キー（ID および "日付_レース名"）から時刻・順延情報を引けるマップを構築する
  */
 export function extractConfirmedRaceTimesMap(
-  existingRaces: Array<{ id: string; name?: { ja?: string }; date: string; start_time: string; is_time_confirmed?: boolean }>
-): Map<string, { start_time: string; is_time_confirmed: boolean; date?: string }> {
-  const map = new Map<string, { start_time: string; is_time_confirmed: boolean; date?: string }>();
+  existingRaces: Array<{
+    id: string;
+    name?: { ja?: string };
+    date: string;
+    start_time: string;
+    is_time_confirmed?: boolean;
+    is_rescheduled?: boolean;
+    original_date?: string;
+  }>
+): Map<string, ConfirmedRaceTimeRecord> {
+  const map = new Map<string, ConfirmedRaceTimeRecord>();
   for (const r of existingRaces) {
-    if (r.is_time_confirmed && r.start_time) {
+    if ((r.is_time_confirmed || r.is_rescheduled) && r.start_time) {
       const parsed = new Date(r.start_time);
       if (isNaN(parsed.getTime())) {
         console.warn(`[Warning] Skipping invalid start_time in existing races: id=${r.id}, start_time=${r.start_time}`);
         continue;
       }
-      const val = { start_time: r.start_time, is_time_confirmed: true, date: r.date };
+      const val: ConfirmedRaceTimeRecord = {
+        start_time: r.start_time,
+        is_time_confirmed: Boolean(r.is_time_confirmed),
+        date: r.date,
+        ...(r.is_rescheduled ? { is_rescheduled: true } : {}),
+        ...(r.original_date ? { original_date: r.original_date } : {}),
+      };
       if (r.id) {
         map.set(r.id, val);
       }
       if (r.name?.ja && r.date) {
         map.set(`${r.date}_${r.name.ja}`, val);
+      }
+      if (r.name?.ja && r.original_date && r.original_date !== r.date) {
+        map.set(`${r.original_date}_${r.name.ja}`, val);
       }
     }
   }
@@ -768,30 +889,30 @@ export function loadRaceWinnersMaster(rootDir: string = process.cwd()): Record<s
 }
 
 async function main() {
-  const { year, force } = parseCliArgs();
-  console.log(`Building races data for year: ${year} (force: ${force})`);
+  const { years, explicitYear, force } = parseCliArgs();
+  console.log(`Building races data for years: [${years.join(', ')}] (force: ${force})`);
 
   const rootDir = process.cwd();
-  const icsPath = path.join(rootDir, 'src', 'data', `jrarace${year}.ics`);
-  const htmlFileName = (year === 2026 && fs.existsSync(path.join(rootDir, 'src', 'data', 'jyusyo.html')) && !force)
-    ? 'jyusyo.html'
-    : `jyusyo${year === 2026 ? '' : year}.html`;
-  const htmlPath = path.join(rootDir, 'src', 'data', htmlFileName);
   const publicOutPath = path.join(rootDir, 'public', 'data', 'races.json');
   const masterOutPath = path.join(rootDir, 'src', 'data', 'race_master.json');
 
-  const icsContent = await ensureJraIcs(year, icsPath, { force });
-  const htmlContent = await ensureJyusyoHtml(htmlPath, year, force);
-
-  // 既存の races.json がある場合は確定済み発走予定時刻および勝ち馬情報を引き継ぐ
-  let confirmedTimesMap = new Map<string, { start_time: string; is_time_confirmed: boolean }>();
+  // 既存の races.json がある場合は確定済み発走予定時刻・勝ち馬・公式URL等を引き継ぐ
+  let existingRacesList: RaceOutput[] = [];
+  let confirmedTimesMap = new Map<string, ConfirmedRaceTimeRecord>();
   let raceWinnersMap = new Map<string, RaceWinner>();
+  const existingOfficialUrlsMap = new Map<string, string>();
   if (fs.existsSync(publicOutPath)) {
     try {
       const existingRaces = JSON.parse(fs.readFileSync(publicOutPath, 'utf-8'));
       if (Array.isArray(existingRaces)) {
+        existingRacesList = existingRaces;
         confirmedTimesMap = extractConfirmedRaceTimesMap(existingRaces);
         raceWinnersMap = extractRaceWinnersMap(existingRaces);
+        for (const r of existingRaces) {
+          if (r.id && r.official_url) {
+            existingOfficialUrlsMap.set(r.id, r.official_url);
+          }
+        }
         console.log(`Preserving confirmed race times and winners from existing races.json.`);
       }
     } catch (err) {
@@ -803,163 +924,243 @@ async function main() {
   const raceWinnersMaster = loadRaceWinnersMaster(rootDir);
   console.log(`Loaded ${Object.keys(raceWinnersMaster).length} winners from race_winners.json.`);
 
-  const icsRaces = parseIcs(icsContent);
-  const htmlRaces = parseHtml(htmlContent);
-
-  console.log(`Parsed ${icsRaces.length} races from ICS.`);
-  console.log(`Parsed ${htmlRaces.length} races from HTML.`);
-
-  icsRaces.sort((a, b) => a.date.localeCompare(b.date));
-
-  const usedHtmlIndices = new Set<number>();
-  const gradeSeqCount: Record<string, number> = {};
+  // 基準となる2026年 jyusyo.html（次年度 jyusyo{YYYY}.html 未生成時のベース条件解決用）
+  const baseHtmlPath = path.join(rootDir, 'src', 'data', 'jyusyo.html');
+  const baseHtmlContent = await ensureJyusyoHtml(baseHtmlPath, 2026, false);
+  const baseHtmlRaces = baseHtmlContent ? parseHtml(baseHtmlContent) : [];
 
   const racesOutput: RaceOutput[] = [];
-  const raceMaster: Record<string, RaceMasterItem> = {};
+  let raceMaster: Record<string, RaceMasterItem> = {};
 
-  for (const ics of icsRaces) {
-    let matchedIndex = -1;
-
-    for (let i = 0; i < htmlRaces.length; i++) {
-      if (usedHtmlIndices.has(i)) continue;
-      if (raceNameMatches(ics.cleanName, htmlRaces[i].raceName)) {
-        matchedIndex = i;
-        break;
+  // --year で特定年度のみ指定された場合は、他年度の既存データおよび race_master.json を維持する
+  if (explicitYear) {
+    const targetYearSet = new Set(years);
+    for (const r of existingRacesList) {
+      const ry = parseInt(r.date.slice(0, 4), 10);
+      if (!targetYearSet.has(ry)) {
+        racesOutput.push(r);
       }
     }
+    if (fs.existsSync(masterOutPath)) {
+      try {
+        raceMaster = JSON.parse(fs.readFileSync(masterOutPath, 'utf-8'));
+      } catch (err) {
+        console.warn(`[Warning] Failed to read existing race_master.json: ${(err as Error).message}`);
+      }
+    }
+  }
 
-    if (matchedIndex === -1) {
-      for (let i = 0; i < htmlRaces.length; i++) {
-        if (usedHtmlIndices.has(i)) continue;
-        if (htmlRaces[i].month === ics.month && htmlRaces[i].day === ics.day && htmlRaces[i].course === ics.course) {
-          matchedIndex = i;
-          break;
+  for (const year of years) {
+    const icsPath = path.join(rootDir, 'src', 'data', `jrarace${year}.ics`);
+    const htmlFileName = (year === 2026 && fs.existsSync(baseHtmlPath) && !force)
+      ? 'jyusyo.html'
+      : `jyusyo${year === 2026 ? '' : year}.html`;
+    const htmlPath = path.join(rootDir, 'src', 'data', htmlFileName);
+
+    const icsContent = await ensureJraIcs(year, icsPath, { force });
+    const htmlContent = await ensureJyusyoHtml(htmlPath, year, force, year > 2026);
+
+    const icsRaces = parseIcs(icsContent);
+    const htmlRaces = htmlContent ? parseHtml(htmlContent) : [];
+    const hasYearHtml = htmlRaces.length > 0;
+
+    console.log(`[JRA ${year}] Parsed ${icsRaces.length} events from ICS, ${htmlRaces.length} rows from HTML.`);
+
+    icsRaces.sort((a, b) => a.date.localeCompare(b.date));
+
+    const usedHtmlIndices = new Set<number>();
+    const gradeSeqCount: Record<string, number> = {};
+
+    for (const ics of icsRaces) {
+      if (!VALID_JRA_GRADES.has(ics.grade)) {
+        console.log(`[JRA ${year}] Skipping non-graded race in ICS: ${ics.cleanName} (${ics.grade}) on ${ics.date}`);
+        continue;
+      }
+
+      let condition: JraRaceCondition;
+      let matchedHtmlName = ics.cleanName;
+      let isRescheduled = false;
+      let finalDate = ics.date;
+      let originalDate = ics.date;
+
+      if (hasYearHtml) {
+        let matchedIndex = -1;
+
+        for (let i = 0; i < htmlRaces.length; i++) {
+          if (usedHtmlIndices.has(i)) continue;
+          if (raceNameExactMatches(ics.cleanName, htmlRaces[i].raceName)) {
+            matchedIndex = i;
+            break;
+          }
+        }
+
+        if (matchedIndex === -1) {
+          for (let i = 0; i < htmlRaces.length; i++) {
+            if (usedHtmlIndices.has(i)) continue;
+            if (raceNameMatches(ics.cleanName, htmlRaces[i].raceName)) {
+              matchedIndex = i;
+              break;
+            }
+          }
+        }
+
+        if (matchedIndex === -1) {
+          for (let i = 0; i < htmlRaces.length; i++) {
+            if (usedHtmlIndices.has(i)) continue;
+            if (htmlRaces[i].month === ics.month && htmlRaces[i].day === ics.day && htmlRaces[i].course === ics.course) {
+              matchedIndex = i;
+              break;
+            }
+          }
+        }
+
+        if (matchedIndex === -1) {
+          throw new Error(`Could not find matching HTML row for ICS race: ${ics.cleanName} (${ics.grade}) on ${ics.date}`);
+        }
+
+        usedHtmlIndices.add(matchedIndex);
+        const htmlData = htmlRaces[matchedIndex];
+        matchedHtmlName = htmlData.raceName;
+        condition = {
+          distance: htmlData.distance,
+          track_type: htmlData.track_type,
+          sex_constraint: htmlData.sex_constraint,
+          age_constraint: htmlData.age_constraint,
+        };
+
+        // HTMLの実績開催日（YYYY-MM-DD）と比較し代替開催を検知
+        const htmlDateStr = `${year}-${String(htmlData.month).padStart(2, '0')}-${String(htmlData.day).padStart(2, '0')}`;
+        isRescheduled = ics.date !== htmlDateStr;
+        finalDate = isRescheduled ? htmlDateStr : ics.date;
+
+        if (isRescheduled) {
+          console.log(`[Rescheduled Race Detected] ${ics.cleanName}: original ${ics.date} -> actual ${finalDate}`);
+        }
+      } else {
+        const resolved = resolveJraFallbackCondition(year, ics.cleanName, baseHtmlRaces);
+        condition = resolved.condition;
+        matchedHtmlName = resolved.matchedHtmlName;
+      }
+
+      const gradeIdKey = gradeToIdKey(ics.grade);
+      gradeSeqCount[gradeIdKey] = (gradeSeqCount[gradeIdKey] || 0) + 1;
+      const seqStr = String(gradeSeqCount[gradeIdKey]).padStart(2, '0');
+      const id = `${year}-jra-${gradeIdKey}-${seqStr}`;
+
+      const defaultTimeJst = determineDefaultTimeJst(condition.track_type, ics.course, ics.grade);
+      let startTimeUtc = toIsoUtc(finalDate, defaultTimeJst);
+      let isTimeConfirmed = false;
+
+      const confirmedInfo =
+        confirmedTimesMap.get(id) ||
+        confirmedTimesMap.get(`${finalDate}_${ics.cleanName}`) ||
+        confirmedTimesMap.get(`${ics.date}_${ics.cleanName}`);
+      if (confirmedInfo) {
+        if (!hasYearHtml && confirmedInfo.is_rescheduled && confirmedInfo.date) {
+          finalDate = confirmedInfo.date;
+          isRescheduled = true;
+          originalDate = confirmedInfo.original_date || ics.date;
+        }
+        if (confirmedInfo.is_time_confirmed) {
+          startTimeUtc = confirmedInfo.start_time;
+          isTimeConfirmed = true;
+        } else if (!hasYearHtml && confirmedInfo.is_rescheduled && confirmedInfo.date) {
+          startTimeUtc = toIsoUtc(finalDate, defaultTimeJst);
         }
       }
-    }
 
-    if (matchedIndex === -1) {
-      throw new Error(`Could not find matching HTML row for ICS race: ${ics.cleanName} (${ics.grade}) on ${ics.date}`);
-    }
+      const handicap = determineHandicap(ics.cleanName, ics.grade, condition.age_constraint);
 
-    usedHtmlIndices.add(matchedIndex);
-    const htmlData = htmlRaces[matchedIndex];
+      const nameEn = resolveRaceNameEn(ics.cleanName, matchedHtmlName);
+      if (/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(nameEn)) {
+        throw new Error(`English race name contains Japanese characters: "${nameEn}" for race "${ics.cleanName}"`);
+      }
+      const courseEn = COURSE_EN[ics.course] || ics.course;
+      const courseFr = COURSE_FR[ics.course] || courseEn;
+      const nameFr = resolveRaceNameFr(ics.cleanName, matchedHtmlName);
 
-    const gradeIdKey = gradeToIdKey(ics.grade);
-    gradeSeqCount[gradeIdKey] = (gradeSeqCount[gradeIdKey] || 0) + 1;
-    const seqStr = String(gradeSeqCount[gradeIdKey]).padStart(2, '0');
-    const id = `${year}-jra-${gradeIdKey}-${seqStr}`;
-
-    // HTMLの実績開催日（YYYY-MM-DD）と比較し代替開催を検知
-    const htmlDateStr = `${year}-${String(htmlData.month).padStart(2, '0')}-${String(htmlData.day).padStart(2, '0')}`;
-    const isRescheduled = ics.date !== htmlDateStr;
-    const finalDate = isRescheduled ? htmlDateStr : ics.date;
-
-    if (isRescheduled) {
-      console.log(`[Rescheduled Race Detected] ${ics.cleanName}: original ${ics.date} -> actual ${finalDate}`);
-    }
-
-    const defaultTimeJst = determineDefaultTimeJst(htmlData.track_type, ics.course, ics.grade);
-    let startTimeUtc = toIsoUtc(finalDate, defaultTimeJst);
-    let isTimeConfirmed = false;
-
-    const confirmedInfo = confirmedTimesMap.get(id) || confirmedTimesMap.get(`${finalDate}_${ics.cleanName}`);
-    if (confirmedInfo) {
-      startTimeUtc = confirmedInfo.start_time;
-      isTimeConfirmed = confirmedInfo.is_time_confirmed;
-    }
-
-    const handicap = determineHandicap(ics.cleanName, ics.grade, htmlData.age_constraint);
-
-    const nameEn = resolveRaceNameEn(ics.cleanName, htmlData.raceName);
-    if (/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(nameEn)) {
-      throw new Error(`English race name contains Japanese characters: "${nameEn}" for race "${ics.cleanName}"`);
-    }
-    const courseEn = COURSE_EN[ics.course] || ics.course;
-    const courseFr = COURSE_FR[ics.course] || courseEn;
-    const nameFr = resolveRaceNameFr(ics.cleanName, htmlData.raceName);
-
-    const raceItem: RaceOutput = {
-      id,
-      organization: 'jra',
-      country_code: 'JP',
-      name: {
-        ja: ics.cleanName,
-        en: nameEn,
-        ...(nameFr ? { fr: nameFr } : {}),
-      },
-      grade: ics.grade,
-      date: finalDate,
-      start_time: startTimeUtc,
-      is_time_confirmed: isTimeConfirmed,
-      ...(isRescheduled ? { is_rescheduled: true, original_date: ics.date } : {}),
-      course: {
-        ja: ics.course,
-        en: courseEn,
-        fr: courseFr,
-      },
-      distance: htmlData.distance,
-      track_type: htmlData.track_type,
-      sex_constraint: htmlData.sex_constraint,
-      age_constraint: htmlData.age_constraint,
-      handicap,
-    };
-
-    racesOutput.push(raceItem);
-
-    // Build master entry
-    const sexConstraintJa = htmlData.sex_constraint === 'filly_and_mare' ? '牝' : htmlData.sex_constraint === 'colt_and_filly' ? '牡・牝' : '制限なし';
-    const sexConstraintEn = htmlData.sex_constraint === 'filly_and_mare' ? 'Fillies & Mares' : htmlData.sex_constraint === 'colt_and_filly' ? 'Colts & Fillies' : 'Open to All';
-
-    const ageConstraintJa = htmlData.age_constraint === '2yo' ? '2歳' : htmlData.age_constraint === '3yo' ? '3歳' : htmlData.age_constraint === '3yo_and_up' ? '3歳以上' : '4歳以上';
-    const ageConstraintEn = htmlData.age_constraint === '2yo' ? '2yo' : htmlData.age_constraint === '3yo' ? '3yo' : htmlData.age_constraint === '3yo_and_up' ? '3yo & Up' : '4yo & Up';
-
-    const trackTypeJa = htmlData.track_type === 'turf' ? '芝' : htmlData.track_type === 'dirt' ? 'ダート' : '障害';
-    const trackTypeEn = htmlData.track_type === 'turf' ? 'Turf' : htmlData.track_type === 'dirt' ? 'Dirt' : 'Jump';
-
-    raceMaster[ics.cleanName] = {
-      name: {
-        ja: ics.cleanName,
-        en: nameEn,
-        ...(nameFr ? { fr: nameFr } : {}),
-      },
-      organization: 'jra',
-      course: {
-        ja: `${ics.course}競馬場`,
-        en: `${courseEn} Racecourse`,
-        fr: `${courseFr} Hippodrome`,
-      },
-      default_time_jst: defaultTimeJst,
-      sex_constraint: {
-        code: htmlData.sex_constraint,
-        label: {
-          ja: sexConstraintJa,
-          en: sexConstraintEn,
+      const raceItem: RaceOutput = {
+        id,
+        organization: 'jra',
+        country_code: 'JP',
+        name: {
+          ja: ics.cleanName,
+          en: nameEn,
+          ...(nameFr ? { fr: nameFr } : {}),
         },
-      },
-      age_constraint: {
-        code: htmlData.age_constraint,
-        label: {
-          ja: ageConstraintJa,
-          en: ageConstraintEn,
+        grade: ics.grade,
+        date: finalDate,
+        start_time: startTimeUtc,
+        is_time_confirmed: isTimeConfirmed,
+        ...(isRescheduled ? { is_rescheduled: true, original_date: originalDate } : {}),
+        course: {
+          ja: ics.course,
+          en: courseEn,
+          fr: courseFr,
         },
-      },
-      track_type: {
-        code: htmlData.track_type,
-        label: {
-          ja: trackTypeJa,
-          en: trackTypeEn,
+        distance: condition.distance,
+        track_type: condition.track_type,
+        sex_constraint: condition.sex_constraint,
+        age_constraint: condition.age_constraint,
+        handicap,
+      };
+
+      racesOutput.push(raceItem);
+
+      // Build master entry
+      const sexConstraintJa = condition.sex_constraint === 'filly_and_mare' ? '牝' : condition.sex_constraint === 'colt_and_filly' ? '牡・牝' : '制限なし';
+      const sexConstraintEn = condition.sex_constraint === 'filly_and_mare' ? 'Fillies & Mares' : condition.sex_constraint === 'colt_and_filly' ? 'Colts & Fillies' : 'Open to All';
+
+      const ageConstraintJa = condition.age_constraint === '2yo' ? '2歳' : condition.age_constraint === '3yo' ? '3歳' : condition.age_constraint === '3yo_and_up' ? '3歳以上' : '4歳以上';
+      const ageConstraintEn = condition.age_constraint === '2yo' ? '2yo' : condition.age_constraint === '3yo' ? '3yo' : condition.age_constraint === '3yo_and_up' ? '3yo & Up' : '4yo & Up';
+
+      const trackTypeJa = condition.track_type === 'turf' ? '芝' : condition.track_type === 'dirt' ? 'ダート' : '障害';
+      const trackTypeEn = condition.track_type === 'turf' ? 'Turf' : condition.track_type === 'dirt' ? 'Dirt' : 'Jump';
+
+      raceMaster[ics.cleanName] = {
+        name: {
+          ja: ics.cleanName,
+          en: nameEn,
+          ...(nameFr ? { fr: nameFr } : {}),
         },
-      },
-      distance: htmlData.distance,
-      handicap: {
-        code: handicap.code,
-        label: {
-          ja: handicap.ja,
-          en: handicap.en,
+        organization: 'jra',
+        course: {
+          ja: `${ics.course}競馬場`,
+          en: `${courseEn} Racecourse`,
+          fr: `${courseFr} Hippodrome`,
         },
-      },
-    };
+        default_time_jst: defaultTimeJst,
+        sex_constraint: {
+          code: condition.sex_constraint,
+          label: {
+            ja: sexConstraintJa,
+            en: sexConstraintEn,
+          },
+        },
+        age_constraint: {
+          code: condition.age_constraint,
+          label: {
+            ja: ageConstraintJa,
+            en: ageConstraintEn,
+          },
+        },
+        track_type: {
+          code: condition.track_type,
+          label: {
+            ja: trackTypeJa,
+            en: trackTypeEn,
+          },
+        },
+        distance: condition.distance,
+        handicap: {
+          code: handicap.code,
+          label: {
+            ja: handicap.ja,
+            en: handicap.en,
+          },
+        },
+      };
+    }
   }
 
 function narGradeToIdKey(grade: string): string {
@@ -1004,121 +1205,124 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
   };
 }
 
-  // --- Process NAR Races ---
-  console.log('Fetching and merging NAR races...');
-  let narHtml: string;
-  const narFixturePath = path.join(rootDir, 'tests', 'fixtures', 'nar_schedule_2026.html');
-  if (fs.existsSync(narFixturePath)) {
-    console.log(`[NAR Schedule] Using cached schedule: ${narFixturePath}`);
-    narHtml = fs.readFileSync(narFixturePath, 'utf8');
-  } else {
-    console.log('[NAR Schedule] Fetching live schedule from keiba.go.jp...');
-    narHtml = await fetchNarScheduleHtml(year);
-  }
-
-  const narRaces = parseNarScheduleHtml(narHtml, year);
-  const narGradeSeqCount: Record<string, number> = {};
-
-  for (const nar of narRaces) {
-    const gradeIdKey = narGradeToIdKey(nar.grade);
-    narGradeSeqCount[gradeIdKey] = (narGradeSeqCount[gradeIdKey] || 0) + 1;
-    const seqStr = String(narGradeSeqCount[gradeIdKey]).padStart(2, '0');
-    const id = `${year}-nar-${gradeIdKey}-${seqStr}`;
-
-    const defaultTimeJst = nar.default_time_jst;
-    let startTimeUtc = toIsoUtc(nar.date, defaultTimeJst);
-    let isTimeConfirmed = false;
-
-    const confirmedInfo = confirmedTimesMap.get(id) || confirmedTimesMap.get(`${nar.date}_${nar.name.ja}`);
-    if (confirmedInfo) {
-      startTimeUtc = confirmedInfo.start_time;
-      isTimeConfirmed = confirmedInfo.is_time_confirmed;
+  // --- Process 2026 NAR & Overseas Races ---
+  if (years.includes(2026)) {
+    const narYear = 2026;
+    console.log('Fetching and merging NAR races...');
+    let narHtml: string;
+    const narFixturePath = path.join(rootDir, 'tests', 'fixtures', 'nar_schedule_2026.html');
+    if (fs.existsSync(narFixturePath)) {
+      console.log(`[NAR Schedule] Using cached schedule: ${narFixturePath}`);
+      narHtml = fs.readFileSync(narFixturePath, 'utf8');
+    } else {
+      console.log('[NAR Schedule] Fetching live schedule from keiba.go.jp...');
+      narHtml = await fetchNarScheduleHtml(narYear);
     }
 
-    const handicap = determineNarHandicap(nar.name.ja, nar.grade, nar.course.ja);
+    const narRaces = parseNarScheduleHtml(narHtml, narYear);
+    const narGradeSeqCount: Record<string, number> = {};
 
-    const raceItem: RaceOutput = {
-      id,
-      organization: 'nar',
-      country_code: 'JP',
-      name: {
-        ja: nar.name.ja,
-        en: nar.name.en,
-      },
-      grade: nar.grade,
-      date: nar.date,
-      start_time: startTimeUtc,
-      is_time_confirmed: isTimeConfirmed,
-      course: {
-        ja: nar.course.ja,
-        en: nar.course.en,
-      },
-      distance: nar.distance,
-      track_type: nar.track_type,
-      sex_constraint: nar.sex_constraint,
-      age_constraint: nar.age_constraint,
-      handicap,
-    };
+    for (const nar of narRaces) {
+      const gradeIdKey = narGradeToIdKey(nar.grade);
+      narGradeSeqCount[gradeIdKey] = (narGradeSeqCount[gradeIdKey] || 0) + 1;
+      const seqStr = String(narGradeSeqCount[gradeIdKey]).padStart(2, '0');
+      const id = `${narYear}-nar-${gradeIdKey}-${seqStr}`;
 
-    racesOutput.push(raceItem);
+      const defaultTimeJst = nar.default_time_jst;
+      let startTimeUtc = toIsoUtc(nar.date, defaultTimeJst);
+      let isTimeConfirmed = false;
+
+      const confirmedInfo = confirmedTimesMap.get(id) || confirmedTimesMap.get(`${nar.date}_${nar.name.ja}`);
+      if (confirmedInfo) {
+        startTimeUtc = confirmedInfo.start_time;
+        isTimeConfirmed = confirmedInfo.is_time_confirmed;
+      }
+
+      const handicap = determineNarHandicap(nar.name.ja, nar.grade, nar.course.ja);
+
+      const raceItem: RaceOutput = {
+        id,
+        organization: 'nar',
+        country_code: 'JP',
+        name: {
+          ja: nar.name.ja,
+          en: nar.name.en,
+        },
+        grade: nar.grade,
+        date: nar.date,
+        start_time: startTimeUtc,
+        is_time_confirmed: isTimeConfirmed,
+        course: {
+          ja: nar.course.ja,
+          en: nar.course.en,
+        },
+        distance: nar.distance,
+        track_type: nar.track_type,
+        sex_constraint: nar.sex_constraint,
+        age_constraint: nar.age_constraint,
+        handicap,
+      };
+
+      racesOutput.push(raceItem);
+    }
+    console.log(`Merged ${narRaces.length} NAR races into races output.`);
+
+    // --- Process France Races ---
+    console.log('Loading and merging France races...');
+    const franceMaster = loadFranceRaceMaster(rootDir);
+    const franceRaces = getFranceRaces(franceMaster, confirmedTimesMap);
+    for (const fr of franceRaces) {
+      racesOutput.push(fr);
+    }
+    console.log(`Merged ${franceRaces.length} France races into races output.`);
+
+    // --- Process UK Races ---
+    console.log('Loading and merging UK races...');
+    const ukMaster = loadUkRaceMaster(rootDir);
+    const ukRaces = getUkRaces(ukMaster, confirmedTimesMap);
+    for (const uk of ukRaces) {
+      racesOutput.push(uk);
+    }
+    console.log(`Merged ${ukRaces.length} UK races into races output.`);
+
+    // --- Process US Races ---
+    console.log('Loading and merging US races...');
+    const usMaster = loadUsRaceMaster(rootDir);
+    const usRaces = getUsRaces(usMaster, confirmedTimesMap);
+    for (const us of usRaces) {
+      racesOutput.push(us);
+    }
+    console.log(`Merged ${usRaces.length} US races into races output.`);
+
+    // --- Process HK Races ---
+    console.log('Loading and merging HK races...');
+    const hkMaster = loadHkRaceMaster(rootDir);
+    const hkRaces = getHkRaces(hkMaster, confirmedTimesMap);
+    for (const hk of hkRaces) {
+      racesOutput.push(hk);
+    }
+    console.log(`Merged ${hkRaces.length} HK races into races output.`);
+
+    // --- Process Ireland Races ---
+    console.log('Loading and merging Ireland races...');
+    const irelandMaster = loadIrelandRaceMaster(rootDir);
+    const irelandRaces = getIrelandRaces(irelandMaster, confirmedTimesMap);
+    for (const ie of irelandRaces) {
+      racesOutput.push(ie);
+    }
+    console.log(`Merged ${irelandRaces.length} Ireland races into races output.`);
+
+    // --- Process Australia Races ---
+    console.log('Loading and merging Australia races...');
+    const australiaMaster = loadAustraliaRaceMaster(rootDir);
+    const australiaRaces = getAustraliaRaces(australiaMaster, confirmedTimesMap);
+    for (const au of australiaRaces) {
+      racesOutput.push(au);
+    }
+    console.log(`Merged ${australiaRaces.length} Australia races into races output.`);
   }
-  console.log(`Merged ${narRaces.length} NAR races into races output.`);
 
-  // --- Process France Races ---
-  console.log('Loading and merging France races...');
-  const franceMaster = loadFranceRaceMaster(rootDir);
-  const franceRaces = getFranceRaces(franceMaster, confirmedTimesMap);
-  for (const fr of franceRaces) {
-    racesOutput.push(fr);
-  }
-  console.log(`Merged ${franceRaces.length} France races into races output.`);
-
-  // --- Process UK Races ---
-  console.log('Loading and merging UK races...');
-  const ukMaster = loadUkRaceMaster(rootDir);
-  const ukRaces = getUkRaces(ukMaster, confirmedTimesMap);
-  for (const uk of ukRaces) {
-    racesOutput.push(uk);
-  }
-  console.log(`Merged ${ukRaces.length} UK races into races output.`);
-
-  // --- Process US Races ---
-  console.log('Loading and merging US races...');
-  const usMaster = loadUsRaceMaster(rootDir);
-  const usRaces = getUsRaces(usMaster, confirmedTimesMap);
-  for (const us of usRaces) {
-    racesOutput.push(us);
-  }
-  console.log(`Merged ${usRaces.length} US races into races output.`);
-
-  // --- Process HK Races ---
-  console.log('Loading and merging HK races...');
-  const hkMaster = loadHkRaceMaster(rootDir);
-  const hkRaces = getHkRaces(hkMaster, confirmedTimesMap);
-  for (const hk of hkRaces) {
-    racesOutput.push(hk);
-  }
-  console.log(`Merged ${hkRaces.length} HK races into races output.`);
-
-  // --- Process Ireland Races ---
-  console.log('Loading and merging Ireland races...');
-  const irelandMaster = loadIrelandRaceMaster(rootDir);
-  const irelandRaces = getIrelandRaces(irelandMaster, confirmedTimesMap);
-  for (const ie of irelandRaces) {
-    racesOutput.push(ie);
-  }
-  console.log(`Merged ${irelandRaces.length} Ireland races into races output.`);
-
-  // --- Process Australia Races ---
-  console.log('Loading and merging Australia races...');
-  const australiaMaster = loadAustraliaRaceMaster(rootDir);
-  const australiaRaces = getAustraliaRaces(australiaMaster, confirmedTimesMap);
-  for (const au of australiaRaces) {
-    racesOutput.push(au);
-  }
-  console.log(`Merged ${australiaRaces.length} Australia races into races output.`);
-
-  // --- Merge Winners ---
+  // --- Merge Winners & Official URLs ---
   let winnerCount = 0;
   for (const race of racesOutput) {
     const winnerFromMaster = raceWinnersMaster[race.id];
@@ -1127,6 +1331,10 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
     if (winner) {
       race.winner = winner;
       winnerCount++;
+    }
+    const existingOfficialUrl = existingOfficialUrlsMap.get(race.id);
+    if (!race.official_url && existingOfficialUrl) {
+      race.official_url = existingOfficialUrl;
     }
   }
   console.log(`Attached winners to ${winnerCount} races.`);

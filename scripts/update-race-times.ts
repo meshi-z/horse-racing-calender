@@ -71,40 +71,42 @@ export interface RaceTimeFetcher {
   /**
    * 確定発走予定時刻を取得
    */
-  fetchConfirmedTimes(targetRaces: RaceOutput[]): Promise<ConfirmedRaceTime[]>;
+  fetchConfirmedTimes(targetRaces: RaceOutput[], refDate?: string): Promise<ConfirmedRaceTime[]>;
+}
+
+function formatUtcYmd(dt: Date): string {
+  const yr = dt.getUTCFullYear();
+  const mo = String(dt.getUTCMonth() + 1).padStart(2, '0');
+  const da = String(dt.getUTCDate()).padStart(2, '0');
+  return `${yr}-${mo}-${da}`;
+}
+
+function calcJraWindowRange(
+  refDateStr: string,
+  includeTuesdayInCurrentWeek: boolean,
+  windowDaysFromThursday: number
+): { startDate: string; endDate: string } {
+  const [y, m, d] = refDateStr.split('-').map(Number);
+  const ref = new Date(Date.UTC(y, m - 1, d));
+  const dayOfWeek = ref.getUTCDay(); // 0: 日, 1: 月, 2: 火, 3: 水, 4: 木, 5: 金, 6: 土
+  const offsets = [-3, -4, includeTuesdayInCurrentWeek ? -5 : 2, 1, 0, -1, -2];
+  const thursday = new Date(ref.getTime() + offsets[dayOfWeek] * 86400000);
+  const end = new Date(thursday.getTime() + windowDaysFromThursday * 86400000);
+  return { startDate: formatUtcYmd(thursday), endDate: formatUtcYmd(end) };
 }
 
 /**
  * 基準日 (YYYY-MM-DD) からJRAの当週開催期間（木曜〜翌月曜）の範囲を算出
  */
 export function getJraUpcomingWeekendRange(refDateStr: string): { startDate: string; endDate: string } {
-  const [y, m, d] = refDateStr.split('-').map(Number);
-  const ref = new Date(Date.UTC(y, m - 1, d));
-  const dayOfWeek = ref.getUTCDay(); // 0: 日, 1: 月, ..., 4: 木, 5: 金, 6: 土
+  return calcJraWindowRange(refDateStr, false, 4);
+}
 
-  let daysToThursday = 0;
-  if (dayOfWeek === 0) daysToThursday = -3; // 日曜 -> 直前の木曜
-  else if (dayOfWeek === 1) daysToThursday = -4; // 月曜 -> 直前の木曜
-  else if (dayOfWeek === 2) daysToThursday = 2; // 火曜 -> 次の木曜
-  else if (dayOfWeek === 3) daysToThursday = 1; // 水曜 -> 次の木曜
-  else if (dayOfWeek === 4) daysToThursday = 0; // 木曜
-  else if (dayOfWeek === 5) daysToThursday = -1; // 金曜 -> 木曜
-  else if (dayOfWeek === 6) daysToThursday = -2; // 土曜 -> 木曜
-
-  const thursday = new Date(ref.getTime() + daysToThursday * 86400000);
-  const nextMonday = new Date(thursday.getTime() + 4 * 86400000);
-
-  const formatYmd = (dt: Date) => {
-    const yr = dt.getUTCFullYear();
-    const mo = String(dt.getUTCMonth() + 1).padStart(2, '0');
-    const da = String(dt.getUTCDate()).padStart(2, '0');
-    return `${yr}-${mo}-${da}`;
-  };
-
-  return {
-    startDate: formatYmd(thursday),
-    endDate: formatYmd(nextMonday),
-  };
+/**
+ * 基準日 (YYYY-MM-DD) からJRAの開催ウィンドウ（木曜〜翌火曜：年末12/28火曜変則開催等を含む）の範囲を算出
+ */
+export function getJraTargetWindowRange(refDateStr: string): { startDate: string; endDate: string } {
+  return calcJraWindowRange(refDateStr, true, 5);
 }
 
 /**
@@ -114,18 +116,7 @@ export function getNarUpcomingWindowRange(refDateStr: string, windowDays = 7): {
   const [y, m, d] = refDateStr.split('-').map(Number);
   const ref = new Date(Date.UTC(y, m - 1, d));
   const end = new Date(ref.getTime() + (windowDays - 1) * 86400000);
-
-  const formatYmd = (dt: Date) => {
-    const yr = dt.getUTCFullYear();
-    const mo = String(dt.getUTCMonth() + 1).padStart(2, '0');
-    const da = String(dt.getUTCDate()).padStart(2, '0');
-    return `${yr}-${mo}-${da}`;
-  };
-
-  return {
-    startDate: formatYmd(ref),
-    endDate: formatYmd(end),
-  };
+  return { startDate: formatUtcYmd(ref), endDate: formatUtcYmd(end) };
 }
 
 /**
@@ -135,7 +126,7 @@ export class JraRaceTimeFetcher implements RaceTimeFetcher {
   readonly organization = 'jra';
 
   getTargetWindowRaces(races: RaceOutput[], refDate: string): RaceOutput[] {
-    const { startDate, endDate } = getJraUpcomingWeekendRange(refDate);
+    const { startDate, endDate } = getJraTargetWindowRange(refDate);
     return races.filter(
       (r) =>
         r.organization === this.organization &&
@@ -144,8 +135,8 @@ export class JraRaceTimeFetcher implements RaceTimeFetcher {
     );
   }
 
-  async fetchConfirmedTimes(_targetRaces: RaceOutput[]): Promise<ConfirmedRaceTime[]> {
-    return await fetchConfirmedRaceTimes();
+  async fetchConfirmedTimes(_targetRaces: RaceOutput[], refDate?: string): Promise<ConfirmedRaceTime[]> {
+    return await fetchConfirmedRaceTimes({ referenceDate: refDate });
   }
 }
 
@@ -601,7 +592,7 @@ export async function updateRaceTimes(options: UpdateOptions = {}): Promise<Upda
     if (options.confirmedTimes) {
       confirmedTimes = options.confirmedTimes;
     } else {
-      confirmedTimes = await fetcher.fetchConfirmedTimes(targetWindowRaces);
+      confirmedTimes = await fetcher.fetchConfirmedTimes(targetWindowRaces, refDateStr);
     }
 
     if (!confirmedTimes || confirmedTimes.length === 0) {
@@ -616,9 +607,8 @@ export async function updateRaceTimes(options: UpdateOptions = {}): Promise<Upda
 
     let orgUpdatedCount = 0;
 
-    // 該当組織のレースに対して更新適用
-    for (const race of races) {
-      if (race.organization !== org) continue;
+    // 対象開催ウィンドウ内のレースに対してのみ更新適用（過去年度・別期間レースの誤上書き防止）
+    for (const race of targetWindowRaces) {
 
       // 1. raceId による完全一致を最優先検索
       let match = confirmedTimes.find((c) => c.raceId && c.raceId === race.id);
