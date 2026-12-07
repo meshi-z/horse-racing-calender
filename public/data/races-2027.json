@@ -2511,10 +2511,10 @@
       "en": "Nakayama",
       "fr": "Nakayama"
     },
-    "distance": 2000,
+    "distance": 1600,
     "track_type": "turf",
     "sex_constraint": "none",
-    "age_constraint": "3yo",
+    "age_constraint": "3yo_and_up",
     "handicap": {
       "code": "handicap",
       "ja": "ハンデ",

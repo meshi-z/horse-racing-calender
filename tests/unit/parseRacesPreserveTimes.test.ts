@@ -1,5 +1,10 @@
 import { describe, it, expect } from 'vitest';
-import { extractConfirmedRaceTimesMap } from '../../scripts/parse-races';
+import {
+  extractConfirmedRaceTimesMap,
+  resolveJraFallbackCondition,
+  parseIcs,
+  VALID_JRA_GRADES,
+} from '../../scripts/parse-races';
 
 describe('parse-races confirmed race time preservation', () => {
   it('is_time_confirmed が true のレースのみ抽出し、ID および 日付_レース名 をキーとするマップを生成すること', () => {
@@ -131,5 +136,74 @@ describe('parse-races confirmed race time preservation', () => {
     // 帯広記念（ばんえい）は保持される
     expect(map.has('2026-nar-local-01')).toBe(true);
     expect(map.get('2026-nar-local-01')?.start_time).toBe('2026-01-02T10:45:00.000Z');
+  });
+
+  it('代替開催（is_rescheduled: true）レースの変更後開催日・当初予定日も保持し、当初予定日キーでも参照できること', () => {
+    const map = extractConfirmedRaceTimesMap([
+      {
+        id: '2027-jra-g3-08',
+        name: { ja: 'デイリー杯クイーンカップ' },
+        date: '2027-02-15',
+        original_date: '2027-02-13',
+        is_rescheduled: true,
+        start_time: '2027-02-15T06:45:00.000Z',
+        is_time_confirmed: true,
+      },
+    ]);
+
+    const expected = {
+      start_time: '2027-02-15T06:45:00.000Z',
+      is_time_confirmed: true,
+      date: '2027-02-15',
+      is_rescheduled: true,
+      original_date: '2027-02-13',
+    };
+    expect(map.get('2027-jra-g3-08')).toEqual(expected);
+    expect(map.get('2027-02-15_デイリー杯クイーンカップ')).toEqual(expected);
+    expect(map.get('2027-02-13_デイリー杯クイーンカップ')).toEqual(expected);
+  });
+
+  it('次年度JRA条件解決で前方一致する「京成杯」と「京成杯オータムハンデキャップ」を誤マッチせず、リステッド(L)を除外判定できること', () => {
+    const baseRaces = [
+      {
+        raceName: '京成杯',
+        distance: 2000,
+        track_type: 'turf' as const,
+        sex_constraint: 'none' as const,
+        age_constraint: '3yo' as const,
+      },
+      {
+        raceName: '京成杯オータムH',
+        distance: 1600,
+        track_type: 'turf' as const,
+        sex_constraint: 'none' as const,
+        age_constraint: '3yo_and_up' as const,
+      },
+    ];
+
+    const keisei = resolveJraFallbackCondition(2027, '京成杯', baseRaces);
+    expect(keisei.condition.distance).toBe(2000);
+    expect(keisei.condition.age_constraint).toBe('3yo');
+
+    const keiseiAh = resolveJraFallbackCondition(2027, '京成杯オータムハンデキャップ', baseRaces);
+    expect(keiseiAh.condition.distance).toBe(1600);
+    expect(keiseiAh.condition.age_constraint).toBe('3yo_and_up');
+
+    const fukushimaJump = resolveJraFallbackCondition(2027, '福島ジャンプステークス', baseRaces);
+    expect(fukushimaJump.condition.distance).toBe(3350);
+    expect(fukushimaJump.condition.track_type).toBe('obstacle');
+
+    const parsedIcs = parseIcs([
+      'BEGIN:VCALENDAR',
+      'BEGIN:VEVENT',
+      'DTSTART;VALUE=DATE:20271129',
+      'LOCATION:東京競馬場',
+      'SUMMARY:フランスギャロ賞キャピタルステークス(L)',
+      'END:VEVENT',
+      'END:VCALENDAR',
+    ].join('\n'));
+    expect(parsedIcs).toHaveLength(1);
+    expect(parsedIcs[0].grade).toBe('L');
+    expect(VALID_JRA_GRADES.has(parsedIcs[0].grade)).toBe(false);
   });
 });

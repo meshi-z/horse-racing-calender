@@ -163,6 +163,10 @@ describe('public/data/races.json integrity check', () => {
     expect(kyotoHighJump?.date).toBe('2027-11-06');
     expect(kyotoHighJump?.age_constraint).toBe('3yo_and_up');
 
+    const keiseiAh = races2027.find((r) => r.name.ja === '京成杯オータムハンデキャップ');
+    expect(keiseiAh?.distance).toBe(1600);
+    expect(keiseiAh?.age_constraint).toBe('3yo_and_up');
+
     // G2昇格申請中の5競走が一次ソース(ICS)通りG3で登録されていること
     for (const pendingName of ['根岸ステークス', 'オーシャンステークス', 'キーンランドカップ', 'みやこステークス', '武蔵野ステークス']) {
       const target = races2027.find((r) => r.name.ja === pendingName);

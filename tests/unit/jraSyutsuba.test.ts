@@ -24,6 +24,11 @@ describe('jra-syutsuba utility', () => {
       expect(parseDateToYmd('12月27日', 2026)).toBe('2026-12-27');
     });
 
+    it('年末（12月）に翌年1月の月・日のみをパースした場合は翌年（currentYear + 1）に補正すること', () => {
+      expect(parseDateToYmd('1月4日（月曜）', 2026, 12)).toBe('2027-01-04');
+      expect(parseDateToYmd('12月28日（火曜）', 2027, 1)).toBe('2026-12-28');
+    });
+
     it('日付が含まれない場合はnullを返すこと', () => {
       expect(parseDateToYmd('中山競馬場')).toBeNull();
     });

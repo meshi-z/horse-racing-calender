@@ -66,10 +66,23 @@ export function decodeShiftJis(buf: ArrayBuffer | Buffer): string {
   }
 }
 
+function getCurrentJstYearMonth(): { year: number; month: number } {
+  const nowJst = new Date(Date.now() + 9 * 3600 * 1000);
+  return {
+    year: nowJst.getUTCFullYear(),
+    month: nowJst.getUTCMonth() + 1,
+  };
+}
+
 /**
  * 日付文字列（例: "2026年9月19日（土曜）" や "9月19日（土曜）"）から YYYY-MM-DD を生成
+ * 年末（12月）に翌年1月の出馬表（「1月4日」等）をパースする際の年またぎを補正する
  */
-export function parseDateToYmd(dateText: string, currentYear = new Date().getFullYear()): string | null {
+export function parseDateToYmd(
+  dateText: string,
+  currentYear?: number,
+  currentMonth?: number
+): string | null {
   const fullMatch = dateText.match(/(\d{4})年\s*(\d{1,2})月\s*(\d{1,2})日/);
   if (fullMatch) {
     const y = fullMatch[1];
@@ -80,9 +93,18 @@ export function parseDateToYmd(dateText: string, currentYear = new Date().getFul
 
   const shortMatch = dateText.match(/(\d{1,2})月\s*(\d{1,2})日/);
   if (shortMatch) {
+    const jst = getCurrentJstYearMonth();
+    let year = currentYear ?? jst.year;
+    const refMonth = currentMonth ?? (currentYear === undefined ? jst.month : undefined);
+    const monthNum = parseInt(shortMatch[1], 10);
+    if (refMonth === 12 && monthNum === 1) {
+      year += 1;
+    } else if (refMonth === 1 && monthNum === 12) {
+      year -= 1;
+    }
     const m = shortMatch[1].padStart(2, '0');
     const d = shortMatch[2].padStart(2, '0');
-    return `${currentYear}-${m}-${d}`;
+    return `${year}-${m}-${d}`;
   }
 
   return null;
@@ -167,7 +189,8 @@ export function toIsoUtc(dateStr: string, timeJst: string): string {
  */
 export function parseThisWeekHtml(
   html: string,
-  currentYear = new Date().getFullYear()
+  currentYear?: number,
+  currentMonth?: number
 ): ThisWeekRaceItem[] {
   const races: ThisWeekRaceItem[] = [];
 
@@ -179,7 +202,7 @@ export function parseThisWeekHtml(
 
     // 日付 (例: <dt>9月19日（土曜）</dt>)
     const dateMatch = block.match(/<dt>([^<]+)<\/dt>/);
-    const dateStr = dateMatch ? parseDateToYmd(dateMatch[1], currentYear) : null;
+    const dateStr = dateMatch ? parseDateToYmd(dateMatch[1], currentYear, currentMonth) : null;
     if (!dateStr) continue;
 
     // レース名 (例: <h3>阪神ジャンプステークス（J・GⅢ）</h3>)
@@ -211,7 +234,8 @@ export function parseThisWeekHtml(
 export function parseSyutsubaDetailHtml(
   html: string,
   fallbackDate?: string,
-  currentYear = new Date().getFullYear()
+  currentYear?: number,
+  currentMonth?: number
 ): { raceName?: string; date?: string; timeJst?: string; rawTime?: string } | null {
   // 発走時刻 (例: 発走時刻：<strong>15時45分</strong> または <strong>11時20分</strong>)
   const timeMatch = html.match(/発走時刻：<strong>([^<]+)<\/strong>/);
@@ -226,7 +250,7 @@ export function parseSyutsubaDetailHtml(
 
   // 開催日 (例: <div class="cell date">2026年9月19日（土曜） 4回中山5日</div>)
   const dateMatch = html.match(/<div class="cell date">([^<]+)<\/div>/);
-  const date = (dateMatch ? parseDateToYmd(dateMatch[1], currentYear) : null) || fallbackDate;
+  const date = (dateMatch ? parseDateToYmd(dateMatch[1], currentYear, currentMonth) : null) || fallbackDate;
 
   // レース名 (例: <span class="race_name">阪神ジャンプステークス<span ...></span></span>)
   let raceName: string | undefined;
@@ -269,13 +293,14 @@ export function parseSyutsubaTopCnames(html: string): string[] {
 export function parseSyutsubaListTableHtml(
   html: string,
   fallbackDate?: string,
-  currentYear = new Date().getFullYear()
+  currentYear?: number,
+  currentMonth?: number
 ): ConfirmedRaceTime[] {
   const results: ConfirmedRaceTime[] = [];
 
   // キャプションから開催日を取得 (例: <h2>2026年9月19日（土曜） 4回中山5日</h2>)
   const captionMatch = html.match(/<div class="main">\s*<h2>([^<]+)<\/h2>/i);
-  const date = (captionMatch ? parseDateToYmd(captionMatch[1], currentYear) : null) || fallbackDate;
+  const date = (captionMatch ? parseDateToYmd(captionMatch[1], currentYear, currentMonth) : null) || fallbackDate;
   if (!date) return results;
 
   // tbodyの行を走査
@@ -324,9 +349,17 @@ export function parseSyutsubaListTableHtml(
 export async function fetchConfirmedRaceTimes(options?: {
   baseUrl?: string;
   currentYear?: number;
+  referenceDate?: string;
 }): Promise<ConfirmedRaceTime[]> {
   const baseUrl = options?.baseUrl || 'https://www.jra.go.jp';
-  const currentYear = options?.currentYear || new Date().getFullYear();
+  const jst = getCurrentJstYearMonth();
+  let currentYear = options?.currentYear ?? jst.year;
+  let currentMonth: number | undefined = options?.currentYear !== undefined ? undefined : jst.month;
+  if (options?.referenceDate && /^\d{4}-\d{2}-\d{2}$/.test(options.referenceDate)) {
+    const [ry, rm] = options.referenceDate.split('-').map(Number);
+    currentYear = ry;
+    currentMonth = rm;
+  }
   const confirmedTimes: ConfirmedRaceTime[] = [];
   const seenKeys = new Set<string>();
 
@@ -343,7 +376,7 @@ export async function fetchConfirmedRaceTimes(options?: {
     if (res.ok) {
       const buf = await res.arrayBuffer();
       const html = decodeShiftJis(buf);
-      const weekRaces = parseThisWeekHtml(html, currentYear);
+      const weekRaces = parseThisWeekHtml(html, currentYear, currentMonth);
       console.log(`[JRA Syutsuba] Found ${weekRaces.length} graded race(s) in "This Week" page.`);
 
       for (const race of weekRaces) {
@@ -364,7 +397,7 @@ export async function fetchConfirmedRaceTimes(options?: {
           if (detailRes.ok) {
             const detailBuf = await detailRes.arrayBuffer();
             const detailHtml = decodeShiftJis(detailBuf);
-            const parsed = parseSyutsubaDetailHtml(detailHtml, race.date, currentYear);
+            const parsed = parseSyutsubaDetailHtml(detailHtml, race.date, currentYear, currentMonth);
 
             if (parsed && parsed.timeJst) {
               const matchedName = parsed.raceName || race.raceName;
@@ -426,7 +459,7 @@ export async function fetchConfirmedRaceTimes(options?: {
           if (meetingRes.ok) {
             const meetingBuf = await meetingRes.arrayBuffer();
             const meetingHtml = decodeShiftJis(meetingBuf);
-            const tableRaces = parseSyutsubaListTableHtml(meetingHtml, undefined, currentYear);
+            const tableRaces = parseSyutsubaListTableHtml(meetingHtml, undefined, currentYear, currentMonth);
 
             for (const tr of tableRaces) {
               const key = `${tr.date}_${tr.raceName}`;

@@ -338,9 +338,9 @@ const RACE_ALIASES: Record<string, string[]> = {
   'スポーツニッポン賞ステイヤーズステークス': ['スポニチ賞ステイヤーズステークス', 'ステイヤーズステークス'],
 };
 
-const VALID_JRA_GRADES = new Set(['G1', 'G2', 'G3', 'J.G1', 'J.G2', 'J.G3']);
+export const VALID_JRA_GRADES = new Set(['G1', 'G2', 'G3', 'J.G1', 'J.G2', 'J.G3']);
 
-interface JraRaceCondition {
+export interface JraRaceCondition {
   sex_constraint: 'none' | 'filly_and_mare' | 'colt_and_filly';
   age_constraint: '2yo' | '3yo' | '3yo_and_up' | '4yo_and_up';
   track_type: 'turf' | 'dirt' | 'obstacle';
@@ -397,7 +397,7 @@ function gradeToIdKey(grade: string): string {
   }
 }
 
-interface IcsRace {
+export interface IcsRace {
   date: string;
   month: number;
   day: number;
@@ -407,7 +407,7 @@ interface IcsRace {
   grade: string;
 }
 
-function parseIcs(content: string): IcsRace[] {
+export function parseIcs(content: string): IcsRace[] {
   const races: IcsRace[] = [];
   const eventBlocks = content.split('BEGIN:VEVENT').slice(1);
 
@@ -544,25 +544,63 @@ function parseHtml(htmlContent: string): HtmlRace[] {
   return races;
 }
 
-function raceNameMatches(icsName: string, htmlName: string): boolean {
-  if (icsName === htmlName) return true;
-  if (RACE_ALIASES[icsName]?.includes(htmlName)) return true;
-  for (const [k, vList] of Object.entries(RACE_ALIASES)) {
-    if (vList.includes(htmlName) && k === icsName) return true;
-  }
-
-  const simplify = (s: string) => s
+function simplifyJraRaceName(s: string): string {
+  return s
     .replace(/ステークス/g, 'S')
     .replace(/カップ/g, 'C')
     .replace(/オータムハンデキャップ/g, 'オータムH')
     .replace(/オータムH/g, 'オータムH')
     .replace(/トロフィー/g, 'T')
-    .replace(/記念/g, '記念')
     .replace(/[\s\(\)（）・]/g, '');
+}
 
-  const nI = simplify(icsName);
-  const nH = simplify(htmlName);
-  return nI === nH || nI.includes(nH) || nH.includes(nI);
+function raceNameExactMatches(icsName: string, htmlName: string): boolean {
+  if (icsName === htmlName) return true;
+  if (RACE_ALIASES[icsName]?.includes(htmlName)) return true;
+  for (const [k, vList] of Object.entries(RACE_ALIASES)) {
+    if ((k === icsName || vList.includes(icsName)) && (k === htmlName || vList.includes(htmlName))) {
+      return true;
+    }
+  }
+  return simplifyJraRaceName(icsName) === simplifyJraRaceName(htmlName);
+}
+
+function raceNameMatches(icsName: string, htmlName: string): boolean {
+  if (raceNameExactMatches(icsName, htmlName)) return true;
+  const nI = simplifyJraRaceName(icsName);
+  const nH = simplifyJraRaceName(htmlName);
+  return nI.includes(nH) || nH.includes(nI);
+}
+
+/**
+ * jyusyo{YYYY}.html が未公開の次年度向けに、公式変更オーバーライドまたはベース年度データから競走条件を解決する。
+ * 「京成杯」と「京成杯オータムハンデキャップ」のような前方一致衝突を防ぐため、完全一致を最優先で検索する。
+ */
+export function resolveJraFallbackCondition(
+  year: number,
+  cleanName: string,
+  baseHtmlRaces: Array<Pick<HtmlRace, 'raceName' | 'distance' | 'track_type' | 'sex_constraint' | 'age_constraint'>>
+): { condition: JraRaceCondition; matchedHtmlName: string } {
+  const yearOverrides = JRA_YEAR_CONDITION_OVERRIDES[year] || {};
+  if (yearOverrides[cleanName]) {
+    return { condition: yearOverrides[cleanName], matchedHtmlName: cleanName };
+  }
+
+  const baseMatch =
+    baseHtmlRaces.find((r) => raceNameExactMatches(cleanName, r.raceName)) ||
+    baseHtmlRaces.find((r) => raceNameMatches(cleanName, r.raceName));
+  if (!baseMatch) {
+    throw new Error(`Could not resolve JRA race conditions for ${cleanName} in year ${year}`);
+  }
+  return {
+    matchedHtmlName: baseMatch.raceName,
+    condition: {
+      distance: baseMatch.distance,
+      track_type: baseMatch.track_type,
+      sex_constraint: baseMatch.sex_constraint,
+      age_constraint: baseMatch.age_constraint,
+    },
+  };
 }
 
 // Handicap calculation with localized info
@@ -761,27 +799,52 @@ async function ensureJyusyoHtml(
   return new TextDecoder('shift-jis').decode(buffer);
 }
 
+export interface ConfirmedRaceTimeRecord {
+  start_time: string;
+  is_time_confirmed: boolean;
+  date?: string;
+  is_rescheduled?: boolean;
+  original_date?: string;
+}
+
 /**
- * 既存の races.json から確定済み発走予定時刻の情報を抽出し、
- * レース特定用キー（ID および "日付_レース名"）から時刻情報を引けるマップを構築する
+ * 既存の races.json から確定済み発走予定時刻・代替開催情報を抽出し、
+ * レース特定用キー（ID および "日付_レース名"）から時刻・順延情報を引けるマップを構築する
  */
 export function extractConfirmedRaceTimesMap(
-  existingRaces: Array<{ id: string; name?: { ja?: string }; date: string; start_time: string; is_time_confirmed?: boolean }>
-): Map<string, { start_time: string; is_time_confirmed: boolean; date?: string }> {
-  const map = new Map<string, { start_time: string; is_time_confirmed: boolean; date?: string }>();
+  existingRaces: Array<{
+    id: string;
+    name?: { ja?: string };
+    date: string;
+    start_time: string;
+    is_time_confirmed?: boolean;
+    is_rescheduled?: boolean;
+    original_date?: string;
+  }>
+): Map<string, ConfirmedRaceTimeRecord> {
+  const map = new Map<string, ConfirmedRaceTimeRecord>();
   for (const r of existingRaces) {
-    if (r.is_time_confirmed && r.start_time) {
+    if ((r.is_time_confirmed || r.is_rescheduled) && r.start_time) {
       const parsed = new Date(r.start_time);
       if (isNaN(parsed.getTime())) {
         console.warn(`[Warning] Skipping invalid start_time in existing races: id=${r.id}, start_time=${r.start_time}`);
         continue;
       }
-      const val = { start_time: r.start_time, is_time_confirmed: true, date: r.date };
+      const val: ConfirmedRaceTimeRecord = {
+        start_time: r.start_time,
+        is_time_confirmed: Boolean(r.is_time_confirmed),
+        date: r.date,
+        ...(r.is_rescheduled ? { is_rescheduled: true } : {}),
+        ...(r.original_date ? { original_date: r.original_date } : {}),
+      };
       if (r.id) {
         map.set(r.id, val);
       }
       if (r.name?.ja && r.date) {
         map.set(`${r.date}_${r.name.ja}`, val);
+      }
+      if (r.name?.ja && r.original_date && r.original_date !== r.date) {
+        map.set(`${r.original_date}_${r.name.ja}`, val);
       }
     }
   }
@@ -835,7 +898,7 @@ async function main() {
 
   // 既存の races.json がある場合は確定済み発走予定時刻・勝ち馬・公式URL等を引き継ぐ
   let existingRacesList: RaceOutput[] = [];
-  let confirmedTimesMap = new Map<string, { start_time: string; is_time_confirmed: boolean }>();
+  let confirmedTimesMap = new Map<string, ConfirmedRaceTimeRecord>();
   let raceWinnersMap = new Map<string, RaceWinner>();
   const existingOfficialUrlsMap = new Map<string, string>();
   if (fs.existsSync(publicOutPath)) {
@@ -867,15 +930,22 @@ async function main() {
   const baseHtmlRaces = baseHtmlContent ? parseHtml(baseHtmlContent) : [];
 
   const racesOutput: RaceOutput[] = [];
-  const raceMaster: Record<string, RaceMasterItem> = {};
+  let raceMaster: Record<string, RaceMasterItem> = {};
 
-  // --year で特定年度のみ指定された場合は、他年度の既存データをそのまま維持する
+  // --year で特定年度のみ指定された場合は、他年度の既存データおよび race_master.json を維持する
   if (explicitYear) {
     const targetYearSet = new Set(years);
     for (const r of existingRacesList) {
       const ry = parseInt(r.date.slice(0, 4), 10);
       if (!targetYearSet.has(ry)) {
         racesOutput.push(r);
+      }
+    }
+    if (fs.existsSync(masterOutPath)) {
+      try {
+        raceMaster = JSON.parse(fs.readFileSync(masterOutPath, 'utf-8'));
+      } catch (err) {
+        console.warn(`[Warning] Failed to read existing race_master.json: ${(err as Error).message}`);
       }
     }
   }
@@ -900,7 +970,6 @@ async function main() {
 
     const usedHtmlIndices = new Set<number>();
     const gradeSeqCount: Record<string, number> = {};
-    const yearOverrides = JRA_YEAR_CONDITION_OVERRIDES[year] || {};
 
     for (const ics of icsRaces) {
       if (!VALID_JRA_GRADES.has(ics.grade)) {
@@ -912,15 +981,26 @@ async function main() {
       let matchedHtmlName = ics.cleanName;
       let isRescheduled = false;
       let finalDate = ics.date;
+      let originalDate = ics.date;
 
       if (hasYearHtml) {
         let matchedIndex = -1;
 
         for (let i = 0; i < htmlRaces.length; i++) {
           if (usedHtmlIndices.has(i)) continue;
-          if (raceNameMatches(ics.cleanName, htmlRaces[i].raceName)) {
+          if (raceNameExactMatches(ics.cleanName, htmlRaces[i].raceName)) {
             matchedIndex = i;
             break;
+          }
+        }
+
+        if (matchedIndex === -1) {
+          for (let i = 0; i < htmlRaces.length; i++) {
+            if (usedHtmlIndices.has(i)) continue;
+            if (raceNameMatches(ics.cleanName, htmlRaces[i].raceName)) {
+              matchedIndex = i;
+              break;
+            }
           }
         }
 
@@ -956,20 +1036,10 @@ async function main() {
         if (isRescheduled) {
           console.log(`[Rescheduled Race Detected] ${ics.cleanName}: original ${ics.date} -> actual ${finalDate}`);
         }
-      } else if (yearOverrides[ics.cleanName]) {
-        condition = yearOverrides[ics.cleanName];
       } else {
-        const baseMatch = baseHtmlRaces.find((r) => raceNameMatches(ics.cleanName, r.raceName));
-        if (!baseMatch) {
-          throw new Error(`Could not resolve JRA race conditions for ${ics.cleanName} (${ics.grade}) on ${ics.date}`);
-        }
-        matchedHtmlName = baseMatch.raceName;
-        condition = {
-          distance: baseMatch.distance,
-          track_type: baseMatch.track_type,
-          sex_constraint: baseMatch.sex_constraint,
-          age_constraint: baseMatch.age_constraint,
-        };
+        const resolved = resolveJraFallbackCondition(year, ics.cleanName, baseHtmlRaces);
+        condition = resolved.condition;
+        matchedHtmlName = resolved.matchedHtmlName;
       }
 
       const gradeIdKey = gradeToIdKey(ics.grade);
@@ -981,10 +1051,22 @@ async function main() {
       let startTimeUtc = toIsoUtc(finalDate, defaultTimeJst);
       let isTimeConfirmed = false;
 
-      const confirmedInfo = confirmedTimesMap.get(id) || confirmedTimesMap.get(`${finalDate}_${ics.cleanName}`);
+      const confirmedInfo =
+        confirmedTimesMap.get(id) ||
+        confirmedTimesMap.get(`${finalDate}_${ics.cleanName}`) ||
+        confirmedTimesMap.get(`${ics.date}_${ics.cleanName}`);
       if (confirmedInfo) {
-        startTimeUtc = confirmedInfo.start_time;
-        isTimeConfirmed = confirmedInfo.is_time_confirmed;
+        if (!hasYearHtml && confirmedInfo.is_rescheduled && confirmedInfo.date) {
+          finalDate = confirmedInfo.date;
+          isRescheduled = true;
+          originalDate = confirmedInfo.original_date || ics.date;
+        }
+        if (confirmedInfo.is_time_confirmed) {
+          startTimeUtc = confirmedInfo.start_time;
+          isTimeConfirmed = true;
+        } else if (!hasYearHtml && confirmedInfo.is_rescheduled && confirmedInfo.date) {
+          startTimeUtc = toIsoUtc(finalDate, defaultTimeJst);
+        }
       }
 
       const handicap = determineHandicap(ics.cleanName, ics.grade, condition.age_constraint);
@@ -1010,7 +1092,7 @@ async function main() {
         date: finalDate,
         start_time: startTimeUtc,
         is_time_confirmed: isTimeConfirmed,
-        ...(isRescheduled ? { is_rescheduled: true, original_date: ics.date } : {}),
+        ...(isRescheduled ? { is_rescheduled: true, original_date: originalDate } : {}),
         course: {
           ja: ics.course,
           en: courseEn,

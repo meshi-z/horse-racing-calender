@@ -3852,10 +3852,10 @@
       }
     },
     "age_constraint": {
-      "code": "3yo",
+      "code": "3yo_and_up",
       "label": {
-        "ja": "3歳",
-        "en": "3yo"
+        "ja": "3歳以上",
+        "en": "3yo & Up"
       }
     },
     "track_type": {
@@ -3865,7 +3865,7 @@
         "en": "Turf"
       }
     },
-    "distance": 2000,
+    "distance": 1600,
     "handicap": {
       "code": "handicap",
       "label": {

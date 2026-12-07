@@ -79,6 +79,43 @@ describe('update-race-times script (Provider Architecture)', () => {
       }
     });
 
+    it('年またぎ（2026-12-31実行）でも対象ウィンドウ外の2026年金杯（2026-01-04）を上書きせず2027年金杯のみ更新すること', async () => {
+      const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'cross-year-jra-'));
+      const fp = path.join(dir, 'races.json');
+      const crossYearRaces: RaceOutput[] = [
+        {
+          ...sample2027JraRaces[0],
+          id: '2026-jra-g3-02',
+          date: '2026-01-04',
+          start_time: '2026-01-04T06:35:00.000Z',
+          is_time_confirmed: true,
+        },
+        sample2027JraRaces[0],
+      ];
+      fs.writeFileSync(fp, JSON.stringify(crossYearRaces, null, 2), 'utf-8');
+
+      try {
+        const result = await updateRaceTimes({
+          filePath: fp,
+          referenceDate: '2026-12-31',
+          organization: 'jra',
+          confirmedTimes: [
+            // 万一 2026-01-04 のレコードが混入してもウィンドウ外の2026年レースは保護される
+            { raceName: '中山金杯', date: '2026-01-04', timeJst: '15:59', rawTime: '15時59分' },
+            { raceName: '中山金杯', date: '2027-01-04', timeJst: '15:45', rawTime: '15時45分' },
+          ],
+        });
+
+        expect(result.updatedRaces.map((r) => r.id)).toEqual(['2027-jra-g3-01']);
+        const saved: RaceOutput[] = JSON.parse(fs.readFileSync(fp, 'utf-8'));
+        expect(saved.find((r) => r.id === '2026-jra-g3-02')?.start_time).toBe('2026-01-04T06:35:00.000Z');
+        expect(saved.find((r) => r.id === '2027-jra-g3-01')?.start_time).toBe('2027-01-04T06:45:00.000Z');
+        expect(saved.find((r) => r.id === '2027-jra-g3-01')?.is_time_confirmed).toBe(true);
+      } finally {
+        fs.rmSync(dir, { recursive: true, force: true });
+      }
+    });
+
     it('年末12/28（火）ホープフルSが12/23（木）〜当日12/28（火）の基準日で抽出されること', () => {
       const fetcher = new JraRaceTimeFetcher();
       expect(getJraTargetWindowRange('2027-12-23')).toEqual({
