@@ -58883,6 +58883,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "タンゴバイラリン"
+      },
+      "jockey": {
+        "ja": "村上忍"
+      },
+      "horse_number": 6,
+      "time": "2:41.1"
     }
   },
   {

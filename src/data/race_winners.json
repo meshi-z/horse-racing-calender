@@ -12612,5 +12612,15 @@
     },
     "horse_number": 11,
     "time": "1:50.0"
+  },
+  "2026-nar-local-238": {
+    "name": {
+      "ja": "タンゴバイラリン"
+    },
+    "jockey": {
+      "ja": "村上忍"
+    },
+    "horse_number": 6,
+    "time": "2:41.1"
   }
 }
