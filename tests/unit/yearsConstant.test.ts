@@ -68,6 +68,12 @@ describe('years constants & resolution', () => {
       syncYearToUrl(2027, new Date('2026-12-08'), true);
       expect(new URLSearchParams(window.location.search).get('year')).toBeNull();
     });
+
+    it('未対応年度が渡された場合は URL に書き込まず、既存の ?year パラメータがあれば削除すること', () => {
+      window.history.replaceState(null, '', '/?year=2027');
+      syncYearToUrl(2028, new Date('2026-12-08'), false);
+      expect(new URLSearchParams(window.location.search).get('year')).toBeNull();
+    });
   });
 
   describe('getYearDataUrl', () => {

@@ -4,6 +4,7 @@ import {
   DEFAULT_DATA_URL,
   getYearDataUrl,
   resolveInitialYear,
+  resolveSystemYear,
   syncYearToUrl,
 } from '../constants/years';
 import {
@@ -476,12 +477,12 @@ export const useRaceStore = create<RaceState>((set, get) => ({
     }),
 
   goToCurrentMonth: () => {
-    const currentYear = new Date().getFullYear();
-    if (get().selectedYear !== currentYear) {
-      void get().setSelectedYear(currentYear);
+    const targetYear = resolveSystemYear();
+    if (get().selectedYear !== targetYear) {
+      void get().setSelectedYear(targetYear);
     } else {
-      syncYearToUrl(currentYear);
-      set({ currentYearMonth: getInitialYearMonth() });
+      syncYearToUrl(targetYear);
+      set({ currentYearMonth: getInitialYearMonth(targetYear) });
     }
   },
 

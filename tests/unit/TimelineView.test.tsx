@@ -525,6 +525,16 @@ describe("TimelineView", () => {
         simulatedTop = 1280;
         rerender(<TimelineView races={crossYearRaces} />);
         expect(scrollBySpy).toHaveBeenCalledWith(0, 1200);
+
+        // 同一年度内でのフィルター解除（先頭日付が若返るが minLoadedYear は変わらないケース）では scrollBy が誤発火しないこと
+        scrollBySpy.mockClear();
+        const decemberOnly2026: Race[] = [crossYearRaces[crossYearRaces.length - 2]];
+        act(() => {
+          useRaceStore.setState({ loadedYears: [2026] });
+        });
+        rerender(<TimelineView races={decemberOnly2026} />);
+        rerender(<TimelineView races={mockRaces} />);
+        expect(scrollBySpy).not.toHaveBeenCalled();
       } finally {
         scrollBySpy.mockRestore();
         window.IntersectionObserver = originalIO;

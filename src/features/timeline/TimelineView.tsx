@@ -400,7 +400,7 @@ export function TimelineView({ races, className }: TimelineViewProps) {
   const topSentinelRef = React.useRef<HTMLDivElement | null>(null);
   const bottomSentinelRef = React.useRef<HTMLDivElement | null>(null);
   const fetchingYearsRef = React.useRef<Set<number>>(new Set());
-  const prependAnchorRef = React.useRef<{ date: string; top: number } | null>(null);
+  const prependAnchorRef = React.useRef<{ date: string; top: number; minYear: number } | null>(null);
   const pendingJumpToTodayRef = React.useRef<boolean>(false);
   const activeScrollCancelRef = React.useRef<(() => void) | null>(null);
 
@@ -471,19 +471,31 @@ export function TimelineView({ races, className }: TimelineViewProps) {
   const [isTargetVisible, setIsTargetVisible] = React.useState(true);
   const isLazyEnabled = groupedRaces.length > 5;
 
+  const scrollToDate = React.useCallback((dateStr: string) => {
+    const element = document.getElementById(`section-date-${dateStr}`);
+    if (!element) return;
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+    activeScrollCancelRef.current?.();
+    activeScrollCancelRef.current = scrollToSectionWithCorrection(element, prefersReducedMotion);
+  }, []);
+
   const triggerYearFetch = React.useCallback(
     (year: number) => {
       if (fetchingYearsRef.current.has(year)) return;
       fetchingYearsRef.current.add(year);
       fetchRacesForYear(year)
         .catch(() => {
-          // 取得失敗時は再試行できるようフラグを解除
+          if (year === todayYear) {
+            pendingJumpToTodayRef.current = false;
+          }
         })
         .finally(() => {
           fetchingYearsRef.current.delete(year);
         });
     },
-    [fetchRacesForYear]
+    [fetchRacesForYear, todayYear]
   );
 
   // 先頭セクションの画面内相対位置を追跡（過去年度データ先頭結合時のスクロールジャンプ抑止用）
@@ -495,22 +507,23 @@ export function TimelineView({ races, className }: TimelineViewProps) {
         prependAnchorRef.current = {
           date: firstDate,
           top: el.getBoundingClientRect().top,
+          minYear: minLoadedYear,
         };
       }
     };
     updateSnapshot();
     window.addEventListener("scroll", updateSnapshot, { passive: true });
     return () => window.removeEventListener("scroll", updateSnapshot);
-  }, [firstDate]);
+  }, [firstDate, minLoadedYear]);
 
-  // 過去年度データが先頭に追加（prepend）された際、元の先頭セクションの表示位置を維持
+  // 過去年度データが実際に先頭追加（minLoadedYear が減少）された際のみ、元の先頭セクションの表示位置を維持
   React.useLayoutEffect(() => {
     if (pendingJumpToTodayRef.current) {
       prependAnchorRef.current = null;
       return;
     }
     const snapshot = prependAnchorRef.current;
-    if (!snapshot || !firstDate || firstDate >= snapshot.date) {
+    if (!snapshot || !firstDate || minLoadedYear >= snapshot.minYear) {
       return;
     }
     const anchorEl = document.getElementById(`section-date-${snapshot.date}`);
@@ -523,26 +536,18 @@ export function TimelineView({ races, className }: TimelineViewProps) {
     }
     const newFirstEl = document.getElementById(`section-date-${firstDate}`);
     prependAnchorRef.current = newFirstEl
-      ? { date: firstDate, top: newFirstEl.getBoundingClientRect().top }
+      ? { date: firstDate, top: newFirstEl.getBoundingClientRect().top, minYear: minLoadedYear }
       : null;
-  }, [firstDate, groupedRaces.length]);
+  }, [firstDate, minLoadedYear, groupedRaces.length]);
 
   // タイムラインビュー表示時または年度切り替え時の自動スクロール
   // 現在年（システム年）であれば「今日/直近レース」、別年度であれば先頭レースへスクロール
   React.useEffect(() => {
-    if (groupedRaces.length === 0) {
-      return;
-    }
-    if (lastScrolledYearRef.current === selectedYear) {
+    if (groupedRaces.length === 0 || lastScrolledYearRef.current === selectedYear) {
       return;
     }
 
     const currentSystemYear = new Date().getFullYear();
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-
-    // 選択された年度内のレースを抽出
     const yearGroups = groupedRaces.filter(
       (g) => parseInt(g.date.slice(0, 4), 10) === selectedYear
     );
@@ -551,39 +556,33 @@ export function TimelineView({ races, className }: TimelineViewProps) {
         ? targetDate || yearGroups[0]?.date || groupedRaces[0]?.date
         : yearGroups[0]?.date || groupedRaces[0]?.date;
 
-    if (scrollTargetDate) {
-      const element = document.getElementById(`section-date-${scrollTargetDate}`);
-      if (element) {
-        const timer = setTimeout(() => {
-          activeScrollCancelRef.current?.();
-          activeScrollCancelRef.current = scrollToSectionWithCorrection(
-            element,
-            prefersReducedMotion
-          );
-        }, 0);
-
+    if (scrollTargetDate && document.getElementById(`section-date-${scrollTargetDate}`)) {
+      const timer = setTimeout(() => {
         lastScrolledYearRef.current = selectedYear;
-        return () => {
-          clearTimeout(timer);
-          activeScrollCancelRef.current?.();
-        };
-      }
+        scrollToDate(scrollTargetDate);
+      }, 0);
+      return () => clearTimeout(timer);
     }
 
     lastScrolledYearRef.current = selectedYear;
-  }, [selectedYear, targetDate, groupedRaces]);
+  }, [selectedYear, targetDate, groupedRaces, scrollToDate]);
 
-  // 先頭スクロール到達時の前年度レース自動オンデマンドフェッチ (Issue #331)
+  // 先頭・末尾センチネル到達時の前後年度レース自動オンデマンドフェッチ (Issue #331)
   React.useEffect(() => {
-    const sentinel = topSentinelRef.current;
-    if (!sentinel || !prevUnloadedYear || typeof IntersectionObserver === "undefined") {
-      return;
-    }
+    if (typeof IntersectionObserver === "undefined") return;
+    const topSentinel = prevUnloadedYear ? topSentinelRef.current : null;
+    const bottomSentinel = nextUnloadedYear ? bottomSentinelRef.current : null;
+    if (!topSentinel && !bottomSentinel) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        if (entries[0]?.isIntersecting) {
-          triggerYearFetch(prevUnloadedYear);
+        for (const entry of entries) {
+          if (!entry?.isIntersecting) continue;
+          if (entry.target === topSentinel && prevUnloadedYear) {
+            triggerYearFetch(prevUnloadedYear);
+          } else if (entry.target === bottomSentinel && nextUnloadedYear) {
+            triggerYearFetch(nextUnloadedYear);
+          }
         }
       },
       {
@@ -592,32 +591,10 @@ export function TimelineView({ races, className }: TimelineViewProps) {
       }
     );
 
-    observer.observe(sentinel);
+    if (topSentinel) observer.observe(topSentinel);
+    if (bottomSentinel) observer.observe(bottomSentinel);
     return () => observer.disconnect();
-  }, [prevUnloadedYear, triggerYearFetch]);
-
-  // 末尾スクロール到達時の翌年度レース自動オンデマンドフェッチ
-  React.useEffect(() => {
-    const sentinel = bottomSentinelRef.current;
-    if (!sentinel || !nextUnloadedYear || typeof IntersectionObserver === "undefined") {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          triggerYearFetch(nextUnloadedYear);
-        }
-      },
-      {
-        rootMargin: "600px 0px",
-        threshold: 0,
-      }
-    );
-
-    observer.observe(sentinel);
-    return () => observer.disconnect();
-  }, [nextUnloadedYear, triggerYearFetch]);
+  }, [prevUnloadedYear, nextUnloadedYear, triggerYearFetch]);
 
   // ターゲット日付セクションの画面内表示状態を監視し、ボタンの表示/非表示を制御 (Issue #9, #331)
   React.useEffect(() => {
@@ -660,39 +637,17 @@ export function TimelineView({ races, className }: TimelineViewProps) {
       return;
     }
     pendingJumpToTodayRef.current = false;
-    const element = document.getElementById(`section-date-${targetDate}`);
-    if (element) {
-      const prefersReducedMotion =
-        typeof window !== "undefined" &&
-        Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-      activeScrollCancelRef.current?.();
-      activeScrollCancelRef.current = scrollToSectionWithCorrection(
-        element,
-        prefersReducedMotion
-      );
-    }
-  }, [isTodayYearUnloaded, targetDate, groupedRaces]);
+    scrollToDate(targetDate);
+  }, [isTodayYearUnloaded, targetDate, groupedRaces, scrollToDate]);
 
   const handleJumpToTarget = () => {
     if (isTodayYearUnloaded) {
       pendingJumpToTodayRef.current = true;
-      fetchRacesForYear(todayYear).catch(() => {
-        pendingJumpToTodayRef.current = false;
-      });
+      triggerYearFetch(todayYear);
       return;
     }
-    if (!targetDate) return;
-    const element = document.getElementById(`section-date-${targetDate}`);
-    if (element) {
-      const prefersReducedMotion =
-        typeof window !== "undefined" &&
-        Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-
-      activeScrollCancelRef.current?.();
-      activeScrollCancelRef.current = scrollToSectionWithCorrection(
-        element,
-        prefersReducedMotion
-      );
+    if (targetDate) {
+      scrollToDate(targetDate);
     }
   };
 

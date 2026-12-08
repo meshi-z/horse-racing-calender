@@ -418,5 +418,32 @@ describe('useRaces hook', () => {
         window.matchMedia = originalMatchMedia;
       }
     });
+
+    it('ブラウザの戻る操作（popstate）で ?year=2027 からパラメータなし URL へ戻った際、現在年へ同期されること (Issue #331)', async () => {
+      const fetchMock = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => [mockRace],
+      });
+      globalThis.fetch = fetchMock;
+
+      useRaceStore.setState({
+        selectedYear: 2027,
+        racesByYear: { 2026: [mockRace], 2027: [] },
+        loadedYears: [2026, 2027],
+      });
+      window.history.replaceState({}, '', '/?year=2027');
+
+      const { result } = renderHook(() => useRaces());
+      await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+      act(() => {
+        window.history.replaceState({}, '', '/');
+        window.dispatchEvent(new PopStateEvent('popstate'));
+      });
+
+      await waitFor(() => {
+        expect(useRaceStore.getState().selectedYear).toBe(2026);
+      });
+    });
   });
 });

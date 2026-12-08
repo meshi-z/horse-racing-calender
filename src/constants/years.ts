@@ -83,7 +83,7 @@ export function syncYearToUrl(
   try {
     const url = new URL(window.location.href);
     const systemYear = resolveSystemYear(currentDate);
-    if (isStandalone || year === systemYear) {
+    if (isStandalone || !isAvailableYear(year) || year === systemYear) {
       if (url.searchParams.has('year')) {
         url.searchParams.delete('year');
         window.history.replaceState(null, '', url.toString());

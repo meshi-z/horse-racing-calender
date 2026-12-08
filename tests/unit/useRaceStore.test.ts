@@ -724,6 +724,27 @@ describe('useRaceStore & filterRaces', () => {
         expect(selectFilteredRaces(useRaceStore.getState())).toHaveLength(2);
       });
 
+      it('システム日時がサポート範囲外の年に goToCurrentMonth を呼んでも未対応年度へ遷移しないこと', async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date('2028-01-15T00:00:00.000Z'));
+        try {
+          useRaceStore.setState({
+            selectedYear: 2027,
+            availableYears: [2026, 2027],
+            currentYearMonth: { year: 2027, month: 12 },
+            racesByYear: { 2026: [mockRaces[0]], 2027: [] },
+          });
+
+          useRaceStore.getState().goToCurrentMonth();
+          await vi.runAllTimersAsync();
+
+          expect(useRaceStore.getState().selectedYear).toBe(2026);
+          expect(new URLSearchParams(window.location.search).get('year')).toBeNull();
+        } finally {
+          vi.useRealTimers();
+        }
+      });
+
       it('selectFilteredRaces は timeline 表示時に全ロード済みレースを返し、calendar 表示時に選択年で絞り込むこと', () => {
         const race2026 = {
           id: '2026-jra-g1-01',
