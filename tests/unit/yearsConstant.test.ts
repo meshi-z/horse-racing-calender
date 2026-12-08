@@ -38,16 +38,35 @@ describe('years constants & resolution', () => {
       expect(resolveInitialYear('', new Date('2025-12-31'))).toBe(2026);
       expect(resolveInitialYear('', new Date('2029-01-01'))).toBe(2026);
     });
+
+    it('スタンドアロン（PWA / ホーム画面アプリ）起動時は ?year= パラメータを無視しシステム現在年を返すこと (Issue #331)', () => {
+      expect(resolveInitialYear('?year=2027', new Date('2026-12-08'), true)).toBe(2026);
+      expect(resolveInitialYear('?year=2026', new Date('2027-02-01'), true)).toBe(2027);
+    });
   });
 
   describe('syncYearToUrl', () => {
-    it('URLのクエリパラメータを ?year=YYYY に同期・更新すること', () => {
+    it('システム現在年と異なる年度を指定した場合は ?year=YYYY を付与すること', () => {
+      window.history.replaceState(null, '', '/');
       const replaceSpy = vi.spyOn(window.history, 'replaceState');
-      syncYearToUrl(2027);
+      syncYearToUrl(2027, new Date('2026-12-08'), false);
       expect(replaceSpy).toHaveBeenCalled();
-      const calledUrl = replaceSpy.mock.calls[0][2];
+      const calledUrl = String(replaceSpy.mock.calls[0][2]);
       expect(calledUrl).toContain('year=2027');
       replaceSpy.mockRestore();
+      window.history.replaceState(null, '', '/');
+    });
+
+    it('システム現在年（デフォルト年）へ戻した際は URL から ?year パラメータを削除すること (Issue #331)', () => {
+      window.history.replaceState(null, '', '/?year=2027');
+      syncYearToUrl(2026, new Date('2026-12-08'), false);
+      expect(new URLSearchParams(window.location.search).get('year')).toBeNull();
+    });
+
+    it('スタンドアロン起動時は ?year= を付与せず、既存の ?year パラメータがあれば削除すること (Issue #331)', () => {
+      window.history.replaceState(null, '', '/?year=2027');
+      syncYearToUrl(2027, new Date('2026-12-08'), true);
+      expect(new URLSearchParams(window.location.search).get('year')).toBeNull();
     });
   });
 

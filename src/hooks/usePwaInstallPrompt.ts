@@ -1,4 +1,7 @@
 import * as React from 'react';
+import { checkIsStandalone } from '../constants/years';
+
+export { checkIsStandalone };
 
 const DISMISS_STORAGE_KEY = 'horse_racing_calendar_pwa_prompt_dismissed';
 const DISMISS_DURATION_MS = 14 * 24 * 60 * 60 * 1000; // 14 days
@@ -16,17 +19,6 @@ export interface PwaInstallPromptState {
   canShowPrompt: boolean;
   promptInstall: () => Promise<void>;
   dismiss: () => void;
-}
-
-/**
- * 実行環境がスタンドアロン（PWA起動中）かどうかを判定
- */
-export function checkIsStandalone(): boolean {
-  if (typeof window === 'undefined') return false;
-  const isMatchMediaStandalone = window.matchMedia?.('(display-mode: standalone)').matches ?? false;
-  // @ts-expect-error navigator.standalone is iOS Safari specific
-  const isNavigatorStandalone = Boolean(window.navigator?.standalone);
-  return isMatchMediaStandalone || isNavigatorStandalone;
 }
 
 /**

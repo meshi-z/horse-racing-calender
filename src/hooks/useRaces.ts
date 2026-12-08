@@ -16,8 +16,10 @@ export interface UseRacesResult {
 
 import {
   DEFAULT_DATA_URL,
+  checkIsStandalone,
   getYearDataUrl,
   isAvailableYear,
+  resolveSystemYear,
   syncYearToUrl,
 } from '../constants/years';
 import { showToast } from '../store/useToastStore';
@@ -131,7 +133,7 @@ export function useRaces(options?: UseRacesOptions): UseRacesResult {
   const [error, setError] = useState<Error | null>(null);
   const { t } = useTranslation();
 
-  // 0. URLクエリパラメータのサニタイズ・正規化と不正値通知（例: ?year=2028 や ?year=abc）
+  // 0. URLクエリパラメータのサニタイズ・正規化と不正値通知（スタンドアロン時の除去、現在年の冗長指定除去、未対応年度の通知）
   const hasValidatedUrlParamRef = useRef(false);
   useEffect(() => {
     if (typeof window === 'undefined' || !window.location || hasValidatedUrlParamRef.current) {
@@ -141,21 +143,30 @@ export function useRaces(options?: UseRacesOptions): UseRacesResult {
 
     const params = new URLSearchParams(window.location.search);
     const rawYearParam = params.get('year');
-    if (rawYearParam !== null) {
-      const parsed = parseInt(rawYearParam, 10);
-      if (!isAvailableYear(parsed)) {
-        // 不正な年パラメータが指定された場合はURLをサポート年度（selectedYear）に自動補正
-        syncYearToUrl(selectedYear);
-        // ユーザーにフォールバックした旨をトースト案内
-        showToast(
-          t('nav.unsupportedYearNotice', {
-            year: rawYearParam,
-            fallbackYear: String(selectedYear),
-          }),
-          'info'
-        );
-      }
+    if (rawYearParam === null) {
+      return;
     }
+
+    if (checkIsStandalone()) {
+      syncYearToUrl(selectedYear);
+      return;
+    }
+
+    const parsed = parseInt(rawYearParam, 10);
+    if (!isAvailableYear(parsed)) {
+      syncYearToUrl(selectedYear);
+      showToast(
+        t('nav.unsupportedYearNotice', {
+          year: rawYearParam,
+          fallbackYear: String(selectedYear),
+        }),
+        'info'
+      );
+      return;
+    }
+
+    // 現在年と同じ ?year=YYYY が明示されている場合はクリーンURLへ正規化
+    syncYearToUrl(parsed);
   }, [selectedYear, t]);
 
   // 1. 初回データ取得またはカスタム dataUrl / forceRefresh 変更時
@@ -236,27 +247,34 @@ export function useRaces(options?: UseRacesOptions): UseRacesResult {
     };
   }, [currentYear, loadedYears, customDataUrl, races.length, fetchRacesForYear]);
 
-  // 3. ブラウザの「戻る/進む」（popstate）で ?year= が変更されたときの同期
+  // 3. ブラウザの「戻る/進む」（popstate）で ?year= が変更・削除されたときの同期
   useEffect(() => {
     const handlePopState = () => {
+      if (checkIsStandalone()) return;
       const params = new URLSearchParams(window.location.search);
       const yearParam = params.get('year');
-      if (yearParam) {
-        const parsed = parseInt(yearParam, 10);
-        if (isAvailableYear(parsed)) {
-          if (parsed !== selectedYear) {
-            void setSelectedYear(parsed);
-          }
-        } else {
-          syncYearToUrl(selectedYear);
-          showToast(
-            t('nav.unsupportedYearNotice', {
-              year: yearParam,
-              fallbackYear: String(selectedYear),
-            }),
-            'info'
-          );
+      if (yearParam === null) {
+        const defaultYear = resolveSystemYear();
+        if (defaultYear !== selectedYear) {
+          void setSelectedYear(defaultYear);
         }
+        return;
+      }
+
+      const parsed = parseInt(yearParam, 10);
+      if (isAvailableYear(parsed)) {
+        if (parsed !== selectedYear) {
+          void setSelectedYear(parsed);
+        }
+      } else {
+        syncYearToUrl(selectedYear);
+        showToast(
+          t('nav.unsupportedYearNotice', {
+            year: yearParam,
+            fallbackYear: String(selectedYear),
+          }),
+          'info'
+        );
       }
     };
 
@@ -264,7 +282,7 @@ export function useRaces(options?: UseRacesOptions): UseRacesResult {
     return () => {
       window.removeEventListener('popstate', handlePopState);
     };
-  }, [selectedYear, setSelectedYear]);
+  }, [selectedYear, setSelectedYear, t]);
 
   // 3. バックグラウンドキャッシュ更新（BroadcastChannel / Service Worker / VisibilityChange）
   useEffect(() => {

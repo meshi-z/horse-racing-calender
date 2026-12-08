@@ -363,7 +363,7 @@ describe('useRaces hook', () => {
       expect(useRaceStore.getState().races[0]?.name.ja).toBe('フック経由更新');
     });
 
-    it('アドレスバーに未対応の年度（例: ?year=2028）が入力された場合、サポート年度へ正規化しトースト通知を行うこと', async () => {
+    it('アドレスバーに未対応の年度（例: ?year=2028）が入力された場合、クリーンURLへ正規化しトースト通知を行うこと', async () => {
       const fetchMock = vi.fn().mockResolvedValue({
         ok: true,
         json: async () => [mockRace],
@@ -374,18 +374,49 @@ describe('useRaces hook', () => {
       window.history.replaceState({}, '', '?year=2028');
 
       const toastState = (await import('@/store/useToastStore')).useToastStore;
+      toastState.setState({ toasts: [] });
 
       const { result } = renderHook(() => useRaces());
       await waitFor(() => expect(result.current.isLoading).toBe(false));
 
-      // URLがサポート年度（?year=2026）に自動補正されていること
+      // フォールバック先が現在年（2026）の場合は不要な ?year パラメータが削除されていること (Issue #331)
       const currentParams = new URLSearchParams(window.location.search);
-      expect(currentParams.get('year')).toBe('2026');
+      expect(currentParams.get('year')).toBeNull();
 
       // トースト通知が発火されていること
       const activeToasts = toastState.getState().toasts;
       expect(activeToasts.length).toBeGreaterThan(0);
       expect(activeToasts[0].message).toContain('2028');
+    });
+
+    it('スタンドアロン（PWA）起動時に ?year=2027 が残っていた場合、トーストを出さずに URL から ?year を削除すること (Issue #331)', async () => {
+      const fetchMock = vi.fn().mockResolvedValue({
+        ok: true,
+        json: async () => [mockRace],
+      });
+      globalThis.fetch = fetchMock;
+
+      window.history.replaceState({}, '', '?year=2027');
+      const originalMatchMedia = window.matchMedia;
+      window.matchMedia = vi.fn().mockImplementation((query: string) => ({
+        matches: query === '(display-mode: standalone)',
+        media: query,
+        addEventListener: vi.fn(),
+        removeEventListener: vi.fn(),
+      }));
+
+      const toastState = (await import('@/store/useToastStore')).useToastStore;
+      toastState.setState({ toasts: [] });
+
+      try {
+        const { result } = renderHook(() => useRaces());
+        await waitFor(() => expect(result.current.isLoading).toBe(false));
+
+        expect(new URLSearchParams(window.location.search).get('year')).toBeNull();
+        expect(toastState.getState().toasts).toHaveLength(0);
+      } finally {
+        window.matchMedia = originalMatchMedia;
+      }
     });
   });
 });

@@ -455,11 +455,105 @@ describe("TimelineView", () => {
       expect(divider).toHaveTextContent("2027年 シーズン");
     });
 
-    it("最下部に次年度オンデマンド取得用のセンチネルが配置されていること", () => {
+    it("最上部・最下部に前後年度オンデマンド取得用のセンチネルが配置されていること", () => {
       render(<TimelineView races={crossYearRaces} />);
 
-      const sentinel = screen.getByTestId("timeline-bottom-sentinel");
-      expect(sentinel).toBeInTheDocument();
+      expect(screen.getByTestId("timeline-top-sentinel")).toBeInTheDocument();
+      expect(screen.getByTestId("timeline-bottom-sentinel")).toBeInTheDocument();
+    });
+
+    it("2027年度セクションを表示・スクロールしても URL に ?year=2027 が付与されないこと (Issue #331)", () => {
+      window.history.replaceState(null, "", "/");
+      render(<TimelineView races={crossYearRaces} />);
+
+      expect(document.querySelectorAll("[data-year-anchor]")).toHaveLength(0);
+      expect(new URLSearchParams(window.location.search).get("year")).toBeNull();
+    });
+
+    it("2027年度のみロード済みの状態で先頭センチネルが交差した際、前年度(2026年)がオンデマンド取得されスクロール位置が補正されること (Issue #331)", () => {
+      const only2027Races: Race[] = [crossYearRaces[crossYearRaces.length - 1]];
+      const fetchSpy = vi.fn().mockResolvedValue([]);
+      useRaceStore.setState({
+        selectedYear: 2027,
+        availableYears: [2026, 2027],
+        loadedYears: [2027],
+        fetchRacesForYear: fetchSpy,
+      });
+
+      const observers = new Map<Element, IntersectionObserverCallback>();
+      const originalIO = window.IntersectionObserver;
+      window.IntersectionObserver = class {
+        cb: IntersectionObserverCallback;
+        el: Element | null = null;
+        constructor(cb: IntersectionObserverCallback) {
+          this.cb = cb;
+        }
+        observe(el: Element) {
+          this.el = el;
+          observers.set(el, this.cb);
+        }
+        unobserve(el: Element) {
+          observers.delete(el);
+        }
+        disconnect() {
+          if (this.el) observers.delete(this.el);
+        }
+      } as unknown as typeof IntersectionObserver;
+
+      const scrollBySpy = vi.spyOn(window, "scrollBy").mockImplementation(() => {});
+
+      try {
+        const { rerender } = render(<TimelineView races={only2027Races} />);
+        const anchor2027 = document.getElementById("section-date-2027-01-05")!;
+        let simulatedTop = 80;
+        vi.spyOn(anchor2027, "getBoundingClientRect").mockImplementation(
+          () => ({ top: simulatedTop, bottom: simulatedTop + 200, height: 200, left: 0, right: 0, width: 0, x: 0, y: simulatedTop, toJSON: () => ({}) }) as DOMRect
+        );
+        window.dispatchEvent(new Event("scroll"));
+
+        const topSentinel = screen.getByTestId("timeline-top-sentinel");
+        const topCallback = observers.get(topSentinel);
+        expect(topCallback).toBeDefined();
+
+        topCallback!(
+          [{ isIntersecting: true, target: topSentinel } as unknown as IntersectionObserverEntry],
+          {} as IntersectionObserver
+        );
+        expect(fetchSpy).toHaveBeenCalledWith(2026);
+
+        // 2026年度データが先頭に結合された後のレイアウトシフト補正を検証
+        simulatedTop = 1280;
+        rerender(<TimelineView races={crossYearRaces} />);
+        expect(scrollBySpy).toHaveBeenCalledWith(0, 1200);
+      } finally {
+        scrollBySpy.mockRestore();
+        window.IntersectionObserver = originalIO;
+      }
+    });
+
+    it("現在年(2026年)が未ロードで2027年のみ表示中でも『直近レースへ』ボタンが表示され、押下時に現在年データを取得すること (Issue #331)", () => {
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date("2026-12-08T09:00:00.000Z"));
+      const only2027Races: Race[] = [crossYearRaces[crossYearRaces.length - 1]];
+      const fetchSpy = vi.fn().mockResolvedValue([]);
+      useRaceStore.setState({
+        selectedYear: 2027,
+        availableYears: [2026, 2027],
+        loadedYears: [2027],
+        fetchRacesForYear: fetchSpy,
+      });
+
+      try {
+        render(<TimelineView races={only2027Races} />);
+        const jumpContainer = screen.getByTestId("jump-to-today-container");
+        expect(jumpContainer.className).toContain("opacity-100");
+
+        const jumpButton = jumpContainer.querySelector("button")!;
+        jumpButton.click();
+        expect(fetchSpy).toHaveBeenCalledWith(2026);
+      } finally {
+        vi.useRealTimers();
+      }
     });
   });
 });

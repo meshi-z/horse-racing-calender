@@ -46,7 +46,6 @@ export interface RaceState {
   nextMonth: () => void;
   prevMonth: () => void;
   goToCurrentMonth: () => void;
-  setYearFromScroll: (year: number) => void;
   getFilteredRaces: () => Race[];
 }
 
@@ -272,9 +271,8 @@ export const useRaceStore = create<RaceState>((set, get) => ({
 
   setSelectedYear: async (year: number) => {
     const current = get().selectedYear;
-    if (current === year && get().races.length > 0) return;
-
     syncYearToUrl(year);
+    if (current === year && get().races.length > 0 && Boolean(get().racesByYear[year])) return;
 
     const now = new Date();
     const isCurrentSystemYear = year === now.getFullYear();
@@ -284,9 +282,9 @@ export const useRaceStore = create<RaceState>((set, get) => ({
 
     const cachedRaces = get().racesByYear[year];
     if (cachedRaces) {
+      get().addRacesForYear(year, cachedRaces);
       set({
         selectedYear: year,
-        races: cachedRaces,
         currentYearMonth: newYearMonth,
       });
       return;
@@ -482,14 +480,9 @@ export const useRaceStore = create<RaceState>((set, get) => ({
     if (get().selectedYear !== currentYear) {
       void get().setSelectedYear(currentYear);
     } else {
+      syncYearToUrl(currentYear);
       set({ currentYearMonth: getInitialYearMonth() });
     }
-  },
-
-  setYearFromScroll: (year: number) => {
-    if (get().selectedYear === year) return;
-    syncYearToUrl(year);
-    set({ selectedYear: year });
   },
 
   getFilteredRaces: () => filterRaces(get().races, get().filters),
