@@ -12622,5 +12622,25 @@
     },
     "horse_number": 6,
     "time": "2:41.1"
+  },
+  "2026-nar-local-239": {
+    "name": {
+      "ja": "ベラジオパルーザ"
+    },
+    "jockey": {
+      "ja": "廣瀬航"
+    },
+    "horse_number": 2,
+    "time": "1:33.3"
+  },
+  "2026-nar-s3-23": {
+    "name": {
+      "ja": "ハーフブルー"
+    },
+    "jockey": {
+      "ja": "御神訓"
+    },
+    "horse_number": 13,
+    "time": "0:59.0"
   }
 }
