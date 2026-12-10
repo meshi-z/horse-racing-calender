@@ -59066,7 +59066,7 @@
     "grade": "G3",
     "date": "2026-12-12",
     "start_time": "2026-12-12T06:45:00.000Z",
-    "is_time_confirmed": false,
+    "is_time_confirmed": true,
     "course": {
       "ja": "中京",
       "en": "Chukyo",
@@ -59266,8 +59266,8 @@
     },
     "grade": "G3",
     "date": "2026-12-13",
-    "start_time": "2026-12-13T06:40:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-13T06:20:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "中山",
       "en": "Nakayama",
@@ -59294,8 +59294,8 @@
     },
     "grade": "G1",
     "date": "2026-12-13",
-    "start_time": "2026-12-13T06:45:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-13T06:40:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "阪神",
       "en": "Hanshin",
@@ -59402,6 +59402,32 @@
     }
   },
   {
+    "id": "2026-nar-local-241",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "九州産グランプリ",
+      "en": "Kyushusan Grand Prix"
+    },
+    "grade": "local_grade",
+    "date": "2026-12-13",
+    "start_time": "2026-12-13T09:05:00.000Z",
+    "is_time_confirmed": true,
+    "course": {
+      "ja": "佐賀",
+      "en": "Saga"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2026-nar-local-240",
     "organization": "nar",
     "country_code": "JP",
@@ -59418,32 +59444,6 @@
       "en": "Kanazawa"
     },
     "distance": 2000,
-    "track_type": "dirt",
-    "sex_constraint": "none",
-    "age_constraint": "3yo_and_up",
-    "handicap": {
-      "code": "set_weight",
-      "ja": "別定",
-      "en": "Set Weight"
-    }
-  },
-  {
-    "id": "2026-nar-local-241",
-    "organization": "nar",
-    "country_code": "JP",
-    "name": {
-      "ja": "九州産グランプリ",
-      "en": "Kyushusan Grand Prix"
-    },
-    "grade": "local_grade",
-    "date": "2026-12-13",
-    "start_time": "2026-12-13T11:05:00.000Z",
-    "is_time_confirmed": false,
-    "course": {
-      "ja": "佐賀",
-      "en": "Saga"
-    },
-    "distance": 1800,
     "track_type": "dirt",
     "sex_constraint": "none",
     "age_constraint": "3yo_and_up",
