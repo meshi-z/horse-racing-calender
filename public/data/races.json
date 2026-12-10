@@ -59238,7 +59238,7 @@
     "grade": "G1",
     "date": "2026-12-13",
     "start_time": "2026-12-13T06:10:00.000Z",
-    "is_time_confirmed": false,
+    "is_time_confirmed": true,
     "is_rescheduled": false,
     "original_date": "2026-12-13",
     "course": {
@@ -59323,7 +59323,7 @@
     "grade": "G1",
     "date": "2026-12-13",
     "start_time": "2026-12-13T06:50:00.000Z",
-    "is_time_confirmed": false,
+    "is_time_confirmed": true,
     "is_rescheduled": false,
     "original_date": "2026-12-13",
     "course": {
@@ -59342,32 +59342,6 @@
     }
   },
   {
-    "id": "2026-nar-local-240",
-    "organization": "nar",
-    "country_code": "JP",
-    "name": {
-      "ja": "中日杯",
-      "en": "Chunichi Hai"
-    },
-    "grade": "local_grade",
-    "date": "2026-12-13",
-    "start_time": "2026-12-13T07:30:00.000Z",
-    "is_time_confirmed": false,
-    "course": {
-      "ja": "金沢",
-      "en": "Kanazawa"
-    },
-    "distance": 2000,
-    "track_type": "dirt",
-    "sex_constraint": "none",
-    "age_constraint": "3yo_and_up",
-    "handicap": {
-      "code": "set_weight",
-      "ja": "別定",
-      "en": "Set Weight"
-    }
-  },
-  {
     "id": "2026-hk-g1-14",
     "organization": "hkjc",
     "country_code": "HK",
@@ -59379,7 +59353,7 @@
     "grade": "G1",
     "date": "2026-12-13",
     "start_time": "2026-12-13T08:00:00.000Z",
-    "is_time_confirmed": false,
+    "is_time_confirmed": true,
     "is_rescheduled": false,
     "original_date": "2026-12-13",
     "course": {
@@ -59409,7 +59383,7 @@
     "grade": "G1",
     "date": "2026-12-13",
     "start_time": "2026-12-13T08:50:00.000Z",
-    "is_time_confirmed": false,
+    "is_time_confirmed": true,
     "is_rescheduled": false,
     "original_date": "2026-12-13",
     "course": {
@@ -59425,6 +59399,32 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2026-nar-local-240",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "中日杯",
+      "en": "Chunichi Hai"
+    },
+    "grade": "local_grade",
+    "date": "2026-12-13",
+    "start_time": "2026-12-13T09:15:00.000Z",
+    "is_time_confirmed": true,
+    "course": {
+      "ja": "金沢",
+      "en": "Kanazawa"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
     }
   },
   {
