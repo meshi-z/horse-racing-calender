@@ -4,6 +4,7 @@ import {
   DEFAULT_DATA_URL,
   getYearDataUrl,
   resolveInitialYear,
+  resolveSystemYear,
   syncYearToUrl,
 } from '../constants/years';
 import {
@@ -46,7 +47,6 @@ export interface RaceState {
   nextMonth: () => void;
   prevMonth: () => void;
   goToCurrentMonth: () => void;
-  setYearFromScroll: (year: number) => void;
   getFilteredRaces: () => Race[];
 }
 
@@ -272,9 +272,8 @@ export const useRaceStore = create<RaceState>((set, get) => ({
 
   setSelectedYear: async (year: number) => {
     const current = get().selectedYear;
-    if (current === year && get().races.length > 0) return;
-
     syncYearToUrl(year);
+    if (current === year && get().races.length > 0 && Boolean(get().racesByYear[year])) return;
 
     const now = new Date();
     const isCurrentSystemYear = year === now.getFullYear();
@@ -284,9 +283,9 @@ export const useRaceStore = create<RaceState>((set, get) => ({
 
     const cachedRaces = get().racesByYear[year];
     if (cachedRaces) {
+      get().addRacesForYear(year, cachedRaces);
       set({
         selectedYear: year,
-        races: cachedRaces,
         currentYearMonth: newYearMonth,
       });
       return;
@@ -478,18 +477,13 @@ export const useRaceStore = create<RaceState>((set, get) => ({
     }),
 
   goToCurrentMonth: () => {
-    const currentYear = new Date().getFullYear();
-    if (get().selectedYear !== currentYear) {
-      void get().setSelectedYear(currentYear);
+    const targetYear = resolveSystemYear();
+    if (get().selectedYear !== targetYear) {
+      void get().setSelectedYear(targetYear);
     } else {
-      set({ currentYearMonth: getInitialYearMonth() });
+      syncYearToUrl(targetYear);
+      set({ currentYearMonth: getInitialYearMonth(targetYear) });
     }
-  },
-
-  setYearFromScroll: (year: number) => {
-    if (get().selectedYear === year) return;
-    syncYearToUrl(year);
-    set({ selectedYear: year });
   },
 
   getFilteredRaces: () => filterRaces(get().races, get().filters),

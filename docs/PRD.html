@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Horse Racing Calendar PRD v2.1.0 (2027年度JRA重賞カレンダー140競走の統合・変則火曜開催ウィンドウ対応)</title>
+  <title>Horse Racing Calendar PRD v2.1.1 (タイムライン年度跨ぎスクロール時のURL汚染解消・過去年度オンデマンド遡及・PWA起動保護)</title>
   <style>
     :root {
       --primary: #047b5f;
@@ -445,7 +445,7 @@
       <div class="doc-title-group">
         <div class="doc-badge-row">
           <span class="doc-badge">PRD (プロダクト要求仕様書)</span>
-          <span class="doc-badge-secondary">v2.1.0 (2027年度JRA重賞カレンダー140競走の統合・変則火曜開催ウィンドウ対応)</span>
+          <span class="doc-badge-secondary">v2.1.1 (タイムライン年度跨ぎスクロール時のURL汚染解消・過去年度オンデマンド遡及・PWA起動保護)</span>
           <span class="doc-badge-secondary">SPA / PWA</span>
           <span class="doc-badge-secondary">公式テーマ: #047B5F</span>
           <span class="doc-badge-accent">i18n (4言語対応)</span>
@@ -518,11 +518,11 @@
 </tr>
 <tr>
   <td><strong>作成日</strong></td>
-  <td>2026年9月12日 (最終更新: 2026年12月6日)</td>
+  <td>2026年9月12日 (最終更新: 2026年12月8日)</td>
 </tr>
 <tr>
   <td><strong>バージョン</strong></td>
-  <td>v2.1.0 (2027年度JRA重賞カレンダー140競走の統合・変則火曜開催ウィンドウ対応)</td>
+  <td>v2.1.1 (タイムライン年度跨ぎスクロール時のURL汚染解消・過去年度オンデマンド遡及・PWA起動保護)</td>
 </tr>
 <tr>
   <td><strong>配信形式</strong></td>
@@ -701,7 +701,8 @@
 <ul>
   <li><strong>デフォルト初期表示</strong>: モバイル画面幅（<code>&lt; 768px</code>）においてデフォルト表示。</li>
   <li><strong>今日・直近自動スクロール</strong>: アクセス時に「今日」または直近の未来レース開催日へ自動スクロール。</li>
-  <li><strong>フローティング「今日へ戻る」ボタン</strong>: 画面スクロール時にワンタップで今日へ戻るアクションボタンを提供。遅延描画（Windowing）によるスクロール途中のレイアウトシフトを検知・自動再スクロール補正する到達保証制御（<code>scrollToSectionWithCorrection</code>）を備え、遠距離からでも1回のタップで確実にターゲット位置へ到達（手動スクロール時は即座に中断、Issue #272）。下部固定フッターバーとの重なりを防止するため、ボトム配置を <code>bottom-14 sm:bottom-16 right-4 sm:right-6</code> に最適化。</li>
+  <li><strong>シームレス・クロスイヤースクロール &amp; 双方向オンデマンド読み込み</strong>: 年度境界の視覚的セパレーター（<code>year-divider-{year}</code>）を挟んで複数年度（2026年⇄2027年）を連続閲覧可能。末尾センチネル（<code>timeline-bottom-sentinel</code>）による翌年度の自動取得に加え、先頭センチネル（<code>timeline-top-sentinel</code>）による過去年度の遡及オンデマンド取得とスクロール位置維持補正を備える。タイムラインのスクロールでは URL の <code>?year=</code> を変更しない（Issue #331）。</li>
+  <li><strong>フローティング「今日へ戻る」ボタン</strong>: 画面スクロール時（および現在年データが未ロードの別年度表示時）にワンタップで今日へ戻るアクションボタンを提供。現在年データが未ロードの場合は自動でオンデマンド取得したうえでジャンプし、遅延描画（Windowing）によるスクロール途中のレイアウトシフトを検知・自動再スクロール補正する到達保証制御（<code>scrollToSectionWithCorrection</code>）により確実にターゲット位置へ到達（手動スクロール時は即座に中断、Issue #272, #331）。下部固定フッターバーとの重なりを防止するため、ボトム配置を <code>bottom-14 sm:bottom-16 right-4 sm:right-6</code> に最適化。</li>
   <li><strong>カード情報構成</strong>: 開催日、発走時刻（JST自動換算・確定/未確定バッジ）、国コード、グレード、レース名（日英仏中）、競馬場、馬場、距離、出走資格、斤量区分。</li>
   <li><strong>レース終了後の勝ち馬表示</strong>: レース終了後、かつ勝ち馬データ（<code>winner</code>）が存在する場合に「🏆 {馬名}」のコンパクトなアンバー調バッジを表示。4言語での馬名切り替えに対応。</li>
   <li><strong>仮想スクロール・遅延マウント (Windowing)</strong>: 日付セクション単位での遅延レンダリング（<code>TimelineDateSection</code>）により、画面外のレースカードをアンマウントして推定・実測高さを保持したプレースホルダーを展開。全1,336レース展開時でも同時DOMノード数を常時1,500個以下（約1,230個、97.9%削減）に抑制し、フィルター切り替えおよびスクロール応答性を大幅に向上（NFR 2.2 準拠）。</li>
@@ -769,6 +770,7 @@
   <li><strong>キャッシュ戦略</strong>: Workbox による静的アセットの完全事前キャッシュおよび <code>races.json</code> の <code>Stale-While-Revalidate</code>。</li>
   <li><strong>画面自動反映</strong>: <code>BroadcastUpdatePlugin</code> によるバックグラウンド最新データの自動画面反映。</li>
   <li><strong>インストール促進案内</strong>: Android用インストールバナーおよびiOS Safari用ホーム画面追加ガイド（<code>PwaInstallPrompt</code>）。</li>
+  <li><strong>スタンドアロン起動時の年度パラメータ保護</strong>: ホーム画面からアプリ（<code>display-mode: standalone</code> / <code>navigator.standalone</code>）として起動・再読み込みした際は、万が一追加時の URL に <code>?year=</code> が焼き付いていた場合でも特定年度に固定せず常にシステム現在年（今日/直近レース）を初期表示とし、URL から <code>?year</code> パラメータを自動クリーンアップ（Issue #331）。</li>
 </ul>
 <h3>4.8 多言語（i18n）仕様</h3>
 <ul>
@@ -954,7 +956,7 @@
   <li><strong>Step 74: 2027年以降の番組スケジュール追加・自動移行 (v1.45.0 / v2.1.0) <span class="badge-done">完了</span></strong>:</li>
   <li class="nested">2027年以降の公式番組発表に伴う年度別 shard（<code>races-2027.json</code>）の先行配備、Shadcn UI <code>Select</code> による <code>YearSelector</code>（カレンダーヘッダー統合・4言語多言語化）、Zustand オンデマンドフェッチ &amp; キャッシュ、URL双方向同期（<code>?year=...</code>）を配備。</li>
   <li class="nested">JRA公式2027年度重賞カレンダー（<code>jrarace2027.ics</code>）より平地・障害全140重賞（新設の福島ジャンプS、函館移設のエルムS、阪神移設の読売マイラーズC、時期・条件変更の京都ジャンプS/京都ハイジャンプを含む。リステッド <code>L</code> は除外、昇格申請中5競走は現行 <code>G3</code> 維持）を統合し、2026年データ（1,681件）と2027年データ（140件、合計1,821件）のマルチイヤー統合ビルドおよび年末火曜変則開催（12/28ホープフルS）の確定時刻取得ウィンドウ対応を実現（Issue #328）。</li>
-  <li class="nested">タイムラインビューでのシームレス・クロスイヤー・インフィニットスクロール（12月末→翌年1月の連続表示）、年度区切りセパレーター（Year Divider）、Scroll Spy 連動（<code>setYearFromScroll</code>）、および末尾センチネルによる翌年自動取得を実装。</li>
+  <li class="nested">タイムラインビューでのシームレス・クロスイヤー・インフィニットスクロール（12月末⇄翌年1月の連続表示）、年度区切りセパレーター（Year Divider）、および先頭・末尾センチネルによる前後年度の双方向オンデマンド自動取得（過去年度プリペンド時のスクロール位置維持補正付き）を実装。タイムラインスクロール時の意図しない <code>?year=</code> 付与を廃止し、通常ブラウザでの現在年復帰時およびスタンドアロン PWA 起動時の <code>?year</code> 自動クリーンアップに対応（Issue #331）。</li>
   <li class="nested">カレンダー月送り（12月⇄1月）時の <code>selectedYear</code> 自動追従およびサポート年度境界（2026年1月 / 2027年12月）でのボタン非活性化（disabled）ガードを実装。</li>
   <li class="nested">アドレスバーへの未対応年度入力時の自動補正（正規化）および4言語トースト案内（<code>unsupportedYearNotice</code>）を実装。全68テスト・653件テスト全件パス。</li>
 </ul>

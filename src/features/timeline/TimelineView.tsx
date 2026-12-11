@@ -395,10 +395,13 @@ export function TimelineView({ races, className }: TimelineViewProps) {
   const availableYears = useRaceStore((state) => state.availableYears);
   const loadedYears = useRaceStore((state) => state.loadedYears);
   const fetchRacesForYear = useRaceStore((state) => state.fetchRacesForYear);
-  const setYearFromScroll = useRaceStore((state) => state.setYearFromScroll);
   const { language, t } = useTranslation();
   const lastScrolledYearRef = React.useRef<number | null>(null);
+  const topSentinelRef = React.useRef<HTMLDivElement | null>(null);
   const bottomSentinelRef = React.useRef<HTMLDivElement | null>(null);
+  const fetchingYearsRef = React.useRef<Set<number>>(new Set());
+  const prependAnchorRef = React.useRef<{ date: string; top: number; minYear: number } | null>(null);
+  const pendingJumpToTodayRef = React.useRef<boolean>(false);
   const activeScrollCancelRef = React.useRef<(() => void) | null>(null);
 
   const [isSingleColumn, setIsSingleColumn] = React.useState<boolean>(() =>
@@ -425,29 +428,126 @@ export function TimelineView({ races, className }: TimelineViewProps) {
 
   const groupedRaces = React.useMemo(() => groupRacesByDate(races, language), [races, language]);
   const todayStr = React.useMemo(() => getTodayLocalDateString(), []);
+  const todayYear = React.useMemo(() => parseInt(todayStr.slice(0, 4), 10), [todayStr]);
+
+  const effectiveLoadedYears = React.useMemo(() => {
+    const yearSet = new Set<number>(loadedYears);
+    for (const g of groupedRaces) {
+      const y = parseInt(g.date.slice(0, 4), 10);
+      if (!isNaN(y)) yearSet.add(y);
+    }
+    return Array.from(yearSet).sort((a, b) => a - b);
+  }, [loadedYears, groupedRaces]);
+
+  const minLoadedYear = effectiveLoadedYears.length > 0 ? effectiveLoadedYears[0] : selectedYear;
+  const maxLoadedYear =
+    effectiveLoadedYears.length > 0
+      ? effectiveLoadedYears[effectiveLoadedYears.length - 1]
+      : selectedYear;
+
+  const prevUnloadedYear = React.useMemo(
+    () =>
+      [...availableYears]
+        .filter((y) => !effectiveLoadedYears.includes(y) && y < minLoadedYear)
+        .sort((a, b) => b - a)[0],
+    [availableYears, effectiveLoadedYears, minLoadedYear]
+  );
+
+  const nextUnloadedYear = React.useMemo(
+    () =>
+      [...availableYears]
+        .filter((y) => !effectiveLoadedYears.includes(y) && y > maxLoadedYear)
+        .sort((a, b) => a - b)[0],
+    [availableYears, effectiveLoadedYears, maxLoadedYear]
+  );
+
+  const isTodayYearUnloaded =
+    availableYears.includes(todayYear) && !effectiveLoadedYears.includes(todayYear);
 
   const dates = React.useMemo(() => groupedRaces.map((g) => g.date), [groupedRaces]);
   const targetDate = React.useMemo(() => findUpcomingOrLatestDate(dates, todayStr), [dates, todayStr]);
+  const firstDate = groupedRaces[0]?.date ?? null;
 
   const [isTargetVisible, setIsTargetVisible] = React.useState(true);
   const isLazyEnabled = groupedRaces.length > 5;
 
+  const scrollToDate = React.useCallback((dateStr: string) => {
+    const element = document.getElementById(`section-date-${dateStr}`);
+    if (!element) return;
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
+    activeScrollCancelRef.current?.();
+    activeScrollCancelRef.current = scrollToSectionWithCorrection(element, prefersReducedMotion);
+  }, []);
+
+  const triggerYearFetch = React.useCallback(
+    (year: number) => {
+      if (fetchingYearsRef.current.has(year)) return;
+      fetchingYearsRef.current.add(year);
+      fetchRacesForYear(year)
+        .catch(() => {
+          if (year === todayYear) {
+            pendingJumpToTodayRef.current = false;
+          }
+        })
+        .finally(() => {
+          fetchingYearsRef.current.delete(year);
+        });
+    },
+    [fetchRacesForYear, todayYear]
+  );
+
+  // 先頭セクションの画面内相対位置を追跡（過去年度データ先頭結合時のスクロールジャンプ抑止用）
+  React.useEffect(() => {
+    if (!firstDate || typeof window === "undefined") return;
+    const updateSnapshot = () => {
+      const el = document.getElementById(`section-date-${firstDate}`);
+      if (el) {
+        prependAnchorRef.current = {
+          date: firstDate,
+          top: el.getBoundingClientRect().top,
+          minYear: minLoadedYear,
+        };
+      }
+    };
+    updateSnapshot();
+    window.addEventListener("scroll", updateSnapshot, { passive: true });
+    return () => window.removeEventListener("scroll", updateSnapshot);
+  }, [firstDate, minLoadedYear]);
+
+  // 過去年度データが実際に先頭追加（minLoadedYear が減少）された際のみ、元の先頭セクションの表示位置を維持
+  React.useLayoutEffect(() => {
+    if (pendingJumpToTodayRef.current) {
+      prependAnchorRef.current = null;
+      return;
+    }
+    const snapshot = prependAnchorRef.current;
+    if (!snapshot || !firstDate || minLoadedYear >= snapshot.minYear) {
+      return;
+    }
+    const anchorEl = document.getElementById(`section-date-${snapshot.date}`);
+    if (anchorEl && typeof window !== "undefined") {
+      const newTop = anchorEl.getBoundingClientRect().top;
+      const delta = newTop - snapshot.top;
+      if (Math.abs(delta) > 1) {
+        window.scrollBy(0, delta);
+      }
+    }
+    const newFirstEl = document.getElementById(`section-date-${firstDate}`);
+    prependAnchorRef.current = newFirstEl
+      ? { date: firstDate, top: newFirstEl.getBoundingClientRect().top, minYear: minLoadedYear }
+      : null;
+  }, [firstDate, minLoadedYear, groupedRaces.length]);
+
   // タイムラインビュー表示時または年度切り替え時の自動スクロール
   // 現在年（システム年）であれば「今日/直近レース」、別年度であれば先頭レースへスクロール
   React.useEffect(() => {
-    if (groupedRaces.length === 0) {
-      return;
-    }
-    if (lastScrolledYearRef.current === selectedYear) {
+    if (groupedRaces.length === 0 || lastScrolledYearRef.current === selectedYear) {
       return;
     }
 
     const currentSystemYear = new Date().getFullYear();
-    const prefersReducedMotion =
-      typeof window !== "undefined" &&
-      Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-
-    // 選択された年度内のレースを抽出
     const yearGroups = groupedRaces.filter(
       (g) => parseInt(g.date.slice(0, 4), 10) === selectedYear
     );
@@ -456,82 +556,32 @@ export function TimelineView({ races, className }: TimelineViewProps) {
         ? targetDate || yearGroups[0]?.date || groupedRaces[0]?.date
         : yearGroups[0]?.date || groupedRaces[0]?.date;
 
-    if (scrollTargetDate) {
-      const element = document.getElementById(`section-date-${scrollTargetDate}`);
-      if (element) {
-        const timer = setTimeout(() => {
-          activeScrollCancelRef.current?.();
-          activeScrollCancelRef.current = scrollToSectionWithCorrection(
-            element,
-            prefersReducedMotion
-          );
-        }, 0);
-
+    if (scrollTargetDate && document.getElementById(`section-date-${scrollTargetDate}`)) {
+      const timer = setTimeout(() => {
         lastScrolledYearRef.current = selectedYear;
-        return () => {
-          clearTimeout(timer);
-          activeScrollCancelRef.current?.();
-        };
-      }
+        scrollToDate(scrollTargetDate);
+      }, 0);
+      return () => clearTimeout(timer);
     }
 
     lastScrolledYearRef.current = selectedYear;
-  }, [selectedYear, targetDate, groupedRaces]);
+  }, [selectedYear, targetDate, groupedRaces, scrollToDate]);
 
-  // スクロール位置に応じて現在閲覧中の年度を検知し、URLおよびヘッダーの年度セレクターを同期
+  // 先頭・末尾センチネル到達時の前後年度レース自動オンデマンドフェッチ (Issue #331)
   React.useEffect(() => {
-    if (typeof IntersectionObserver === "undefined" || groupedRaces.length === 0) {
-      return;
-    }
-
-    // 各年度の先頭要素（year-anchor）を監視して、スクロール位置に応じた年度セレクター/URL同期を行う
-    const anchors = Array.from(document.querySelectorAll<HTMLElement>("[data-year-anchor]"));
-    if (anchors.length === 0) return;
+    if (typeof IntersectionObserver === "undefined") return;
+    const topSentinel = prevUnloadedYear ? topSentinelRef.current : null;
+    const bottomSentinel = nextUnloadedYear ? bottomSentinelRef.current : null;
+    if (!topSentinel && !bottomSentinel) return;
 
     const observer = new IntersectionObserver(
       (entries) => {
-        const visibleEntries = entries.filter((e) => e?.isIntersecting && e?.target);
-        if (visibleEntries.length > 0) {
-          visibleEntries.sort(
-            (a, b) => (a.boundingClientRect?.top ?? 0) - (b.boundingClientRect?.top ?? 0)
-          );
-          const topElement = visibleEntries[0]?.target as HTMLElement;
-          const yearStr = topElement?.dataset.yearAnchor;
-          const year = yearStr ? parseInt(yearStr, 10) : NaN;
-          if (!isNaN(year) && year !== lastScrolledYearRef.current) {
-            lastScrolledYearRef.current = year;
-            setYearFromScroll(year);
-          }
-        }
-      },
-      {
-        rootMargin: "-10% 0px -70% 0px",
-        threshold: 0,
-      }
-    );
-
-    anchors.forEach((anc) => observer.observe(anc));
-    return () => observer.disconnect();
-  }, [groupedRaces, setYearFromScroll]);
-
-  // 末尾スクロール到達時の翌年度レース自動オンデマンドフェッチ
-  React.useEffect(() => {
-    const sentinel = bottomSentinelRef.current;
-    if (!sentinel || typeof IntersectionObserver === "undefined") {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          // 現在ロードされていない未来の年度が存在するかチェック
-          const nextUnloadedYear = availableYears.find(
-            (y) => !loadedYears.includes(y) && y > selectedYear
-          );
-          if (nextUnloadedYear) {
-            fetchRacesForYear(nextUnloadedYear).catch(() => {
-              // 取得失敗時は静かに握りつぶす
-            });
+        for (const entry of entries) {
+          if (!entry?.isIntersecting) continue;
+          if (entry.target === topSentinel && prevUnloadedYear) {
+            triggerYearFetch(prevUnloadedYear);
+          } else if (entry.target === bottomSentinel && nextUnloadedYear) {
+            triggerYearFetch(nextUnloadedYear);
           }
         }
       },
@@ -541,12 +591,17 @@ export function TimelineView({ races, className }: TimelineViewProps) {
       }
     );
 
-    observer.observe(sentinel);
+    if (topSentinel) observer.observe(topSentinel);
+    if (bottomSentinel) observer.observe(bottomSentinel);
     return () => observer.disconnect();
-  }, [availableYears, loadedYears, selectedYear, fetchRacesForYear]);
+  }, [prevUnloadedYear, nextUnloadedYear, triggerYearFetch]);
 
-  // ターゲット日付セクションの画面内表示状態を監視し、ボタンの表示/非表示を制御 (Issue #9)
+  // ターゲット日付セクションの画面内表示状態を監視し、ボタンの表示/非表示を制御 (Issue #9, #331)
   React.useEffect(() => {
+    if (isTodayYearUnloaded) {
+      setIsTargetVisible(false);
+      return;
+    }
     if (!targetDate) {
       setIsTargetVisible(true);
       return;
@@ -574,21 +629,25 @@ export function TimelineView({ races, className }: TimelineViewProps) {
 
     observer.observe(element);
     return () => observer.disconnect();
-  }, [targetDate, groupedRaces]);
+  }, [targetDate, groupedRaces, isTodayYearUnloaded]);
+
+  // 未ロードだった現在年データの取得完了後に今日/直近レースへ自動ジャンプ
+  React.useEffect(() => {
+    if (!pendingJumpToTodayRef.current || isTodayYearUnloaded || !targetDate) {
+      return;
+    }
+    pendingJumpToTodayRef.current = false;
+    scrollToDate(targetDate);
+  }, [isTodayYearUnloaded, targetDate, groupedRaces, scrollToDate]);
 
   const handleJumpToTarget = () => {
-    if (!targetDate) return;
-    const element = document.getElementById(`section-date-${targetDate}`);
-    if (element) {
-      const prefersReducedMotion =
-        typeof window !== "undefined" &&
-        Boolean(window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
-
-      activeScrollCancelRef.current?.();
-      activeScrollCancelRef.current = scrollToSectionWithCorrection(
-        element,
-        prefersReducedMotion
-      );
+    if (isTodayYearUnloaded) {
+      pendingJumpToTodayRef.current = true;
+      triggerYearFetch(todayYear);
+      return;
+    }
+    if (targetDate) {
+      scrollToDate(targetDate);
     }
   };
 
@@ -631,6 +690,8 @@ export function TimelineView({ races, className }: TimelineViewProps) {
     );
   }
 
+  const isTargetToday = !isTodayYearUnloaded && targetDate === todayStr;
+
   return (
     <div
       className={cn("space-y-8", className)}
@@ -638,9 +699,17 @@ export function TimelineView({ races, className }: TimelineViewProps) {
       aria-busy="false"
       aria-label={t("timeline.ariaLabel")}
     >
+      {/* スクロール先頭監視用センチネル（過去年度オンデマンド遡及読み込み用: Issue #331） */}
+      <div
+        ref={topSentinelRef}
+        data-testid="timeline-top-sentinel"
+        className="h-1 w-full"
+        aria-hidden="true"
+      />
+
       {groupedRaces.map(({ date, formattedDate, races: dateRaces }, idx) => {
         const isToday = date === todayStr;
-        const isTargetDate = date === targetDate;
+        const isTargetDate = !isTodayYearUnloaded && date === targetDate;
         const currentRaceYear = parseInt(date.slice(0, 4), 10);
         const prevRaceYear =
           idx > 0
@@ -654,7 +723,6 @@ export function TimelineView({ races, className }: TimelineViewProps) {
             {isYearBoundary && (
               <div
                 data-testid={`year-divider-${currentRaceYear}`}
-                data-year-anchor={currentRaceYear}
                 role="separator"
                 aria-label={t("timeline.seasonHeader", { year: currentRaceYear })}
                 className="my-10 flex items-center gap-4 py-2"
@@ -665,14 +733,6 @@ export function TimelineView({ races, className }: TimelineViewProps) {
                 </span>
                 <div className="h-px flex-1 bg-border/60" />
               </div>
-            )}
-
-            {idx === 0 && (
-              <div
-                data-year-anchor={currentRaceYear}
-                className="sr-only"
-                aria-hidden="true"
-              />
             )}
 
             <TimelineDateSection
@@ -698,8 +758,8 @@ export function TimelineView({ races, className }: TimelineViewProps) {
         aria-hidden="true"
       />
 
-      {/* 今日（または直近レース）へ戻るジャンプボタン (Issue #9) */}
-      {targetDate && races.length > 0 && (
+      {/* 今日（または直近レース）へ戻るジャンプボタン (Issue #9, #331) */}
+      {(targetDate || isTodayYearUnloaded) && races.length > 0 && (
         <div
           data-testid="jump-to-today-container"
           className={cn(
@@ -715,7 +775,7 @@ export function TimelineView({ races, className }: TimelineViewProps) {
             size="sm"
             onClick={handleJumpToTarget}
             aria-label={
-              targetDate === todayStr
+              isTargetToday
                 ? t("timeline.jumpToTodayAria")
                 : t("timeline.jumpToUpcomingAria")
             }
@@ -723,7 +783,7 @@ export function TimelineView({ races, className }: TimelineViewProps) {
           >
             <CalendarDays className="h-4 w-4" />
             <span>
-              {targetDate === todayStr
+              {isTargetToday
                 ? t("timeline.jumpToToday")
                 : t("timeline.jumpToUpcoming")}
             </span>

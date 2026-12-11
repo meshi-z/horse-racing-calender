@@ -6,6 +6,16 @@
 
 ## バージョン履歴 (Version History)
 
+### Step 94: タイムライン年度跨ぎスクロール時の URL 汚染解消・過去年度オンデマンド遡及・PWA 起動保護 (v2.1.1 / Issue #331) [完了]
+- **タイムラインの Scroll Spy 廃止と上方向（過去年度）オンデマンド遡及 (`src/features/timeline/TimelineView.tsx`) [完了]**
+  - タイムラインスクロール時に `?year=2027` を URL に付与していた Scroll Spy（`setYearFromScroll`）を廃止し、年度境界ディバイダー（`year-divider-{year}`）のみを維持。
+  - 先頭センチネル（`timeline-top-sentinel`）による過去年度データの遡及オンデマンド取得、および先頭結合（prepend）時の `useLayoutEffect` + `window.scrollBy` によるスクロール位置維持補正を実装。
+  - 現在年データが未ロードの状態で「今日へ戻る / 直近レースへ」を押下した際にも現在年データを自動取得してジャンプするよう改善。
+- **PWA スタンドアロン起動保護および URL クエリパラメータ正規化 (`src/constants/years.ts`, `src/hooks/useRaces.ts`, `src/store/useRaceStore.ts`) [完了]**
+  - スタンドアロン（PWA / ホーム画面アプリ）起動時は `?year=` による年度固定を行わずシステム現在年で起動し、URL から `year` パラメータを除去・非出力化。
+  - 通常ブラウザでもシステム現在年へ戻した際は URL から冗長な `?year` パラメータを削除。
+  - `setSelectedYear` キャッシュヒット時に他年度のマージ済み `races` が上書き消失していた不具合を修正。
+
 ### Step 93: 配布・閲覧用 PRD を PDF から構造化 HTML（`docs/PRD.html`）へ移行 (v2.0.3 / Issue #319) [完了]
 - **HTML 生成スクリプトへの移行 (`scripts/generate-prd-html.js`) [完了]**
   - Headless Chrome に依存していた `scripts/generate-prd-pdf.js` を廃止し、Node.js 標準機能のみで `docs/PRD.md` から自己完結型・構造化 HTML（`docs/PRD.html`）を直接生成する `scripts/generate-prd-html.js` へ移行。
