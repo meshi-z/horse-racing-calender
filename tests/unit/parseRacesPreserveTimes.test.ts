@@ -235,6 +235,9 @@ describe('parse-races confirmed race time preservation', () => {
 
     expect(isCompatibleExistingRace(oldOguri, newKikusui)).toBe(false);
     expect(isCompatibleExistingRace(nagoyaSpring, mizusawaSpring)).toBe(false);
+    // 同日または7日以内の異場同名レースでも false を返すこと
+    expect(isCompatibleExistingRace(nagoyaSpring, { date: '2027-02-25', name: { ja: 'スプリングカップ' }, course: { ja: '水沢' } })).toBe(false);
+    expect(isCompatibleExistingRace(nagoyaSpring, { date: '2027-02-28', name: { ja: 'スプリングカップ' }, course: { ja: '水沢' } })).toBe(false);
     expect(isCompatibleExistingRace(oldOguri, { date: '2027-05-27', name: { ja: 'オグリキャップ記念' }, course: { ja: '笠松' } })).toBe(true);
     expect(isCompatibleExistingRace(oldOguri, { date: '2027-05-28', name: { ja: 'オグリキャップ記念' }, course: { ja: '笠松' } })).toBe(true);
 

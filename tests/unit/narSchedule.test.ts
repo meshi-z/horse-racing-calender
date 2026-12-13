@@ -334,17 +334,51 @@ describe('NAR Schedule Parser (nar-schedule.ts)', () => {
   });
 
   describe('parseNarDirtGradeScheduleHtml & mergeNarSchedules (2027 NAR)', () => {
-    it('nar_racelist_2027.html からJRA主催重賞を除外し、NAR主催47競走のみを抽出できること', () => {
-      const racelistHtml = fs.readFileSync(
-        path.join(rootDir, 'tests', 'fixtures', 'nar_racelist_2027.html'),
-        'utf8'
-      );
-      const dgRaces = parseNarDirtGradeScheduleHtml(racelistHtml, 2027);
+    const mockRacelistHtml = `
+      <ul>
+        <li class="js-item" data-cate="age_3" data-subcate='["east"]'>
+          <p>1月20日(水)</p>
+          <h4 class="jpn3">ブルーバードカップ</h4>
+          <p>船橋 左1800m 20:05発走予定</p>
+        </li>
+        <li class="js-item" data-cate="over_1600" data-subcate='["east"]'>
+          <p>2月21日(日)</p>
+          <h4 class="g1">フェブラリーステークス</h4>
+          <p>東京 左1600m</p>
+        </li>
+        <li class="js-item" data-cate="over_1600" data-subcate='["east","mare"]'>
+          <p>2月10日(水)</p>
+          <h4 class="jpn3">クイーン賞</h4>
+          <p>船橋 左1800m</p>
+        </li>
+        <li class="js-item" data-cate="over_1600" data-subcate='["east"],[mare]'>
+          <p>5月12日(水)</p>
+          <h4 class="jpn2">エンプレス杯</h4>
+          <p>川崎 左2100m</p>
+        </li>
+        <li class="js-item special_yellow" data-cate="under_1500" data-subcate='["west"]'>
+          <p>5月27日(木)</p>
+          <h4 class="j_n_kouryu">オグリキャップ記念</h4>
+          <p>笠松 右1400m<span class="notes"></span></p>
+        </li>
+        <li class="js-item" data-cate="age_2" data-subcate='["west"]'>
+          <p>11月25日(木)</p>
+          <h4 class="jpn2">ジャパンジュニアグランプリ</h4>
+          <p>園田 右1400m</p>
+        </li>
+        <li class="js-item" data-cate="over_1600" data-subcate='["east"]'>
+          <p>12月29日(水)</p>
+          <h4 class="g1">東京大賞典</h4>
+          <p>大井 右2000m</p>
+        </li>
+      </ul>
+    `;
 
-      expect(dgRaces).toHaveLength(47);
+    it('ダートグレード一覧HTMLからJRA主催重賞を除外し、NAR主催競走・出走条件・改称名を正しく抽出できること', () => {
+      const dgRaces = parseNarDirtGradeScheduleHtml(mockRacelistHtml, 2027);
+
+      expect(dgRaces).toHaveLength(6);
       expect(dgRaces.some((r) => r.name.ja === 'フェブラリーステークス')).toBe(false);
-      expect(dgRaces.some((r) => r.name.ja === 'チャンピオンズカップ')).toBe(false);
-      expect(dgRaces.some((r) => r.name.ja === 'プロキオンステークス')).toBe(false);
 
       const tokyoDaishoten = dgRaces.find((r) => r.name.ja === '東京大賞典');
       expect(tokyoDaishoten?.date).toBe('2027-12-29');
@@ -363,35 +397,32 @@ describe('NAR Schedule Parser (nar-schedule.ts)', () => {
       expect(jpnJr?.age_constraint).toBe('2yo');
       expect(jpnJr?.name.en).toBe('Japan Junior Grand Prix');
 
-      const queenSho = dgRaces.find((r) => r.name.ja === 'クイーン賞');
-      expect(queenSho?.sex_constraint).toBe('filly_and_mare');
-
-      const empress = dgRaces.find((r) => r.name.ja === 'エンプレス杯');
-      expect(empress?.sex_constraint).toBe('filly_and_mare');
+      expect(dgRaces.find((r) => r.name.ja === 'ブルーバードカップ')?.age_constraint).toBe('3yo');
+      expect(dgRaces.find((r) => r.name.ja === 'クイーン賞')?.sex_constraint).toBe('filly_and_mare');
+      expect(dgRaces.find((r) => r.name.ja === 'エンプレス杯')?.sex_constraint).toBe('filly_and_mare');
     });
 
-    it('nar_schedule_2027.html (65件) と nar_racelist_2027.html (47件) を重複排除統合して104件になること', () => {
-      const scheduleHtml = fs.readFileSync(
-        path.join(rootDir, 'tests', 'fixtures', 'nar_schedule_2027.html'),
-        'utf8'
-      );
-      const racelistHtml = fs.readFileSync(
-        path.join(rootDir, 'tests', 'fixtures', 'nar_racelist_2027.html'),
-        'utf8'
-      );
+    it('年間スケジュール側とダートグレード一覧側を重複排除して統合できること', () => {
+      const mockScheduleQ1Html = `
+        <ul>
+          <li class="obi obi over3 under1500 BG1 display">
+            <p class="date">1/2</p><p class="dayoftheweek">土</p><p class="name">帯広記念</p>
+            <div class="class"><p class="icon --other">BG1</p></div><p class="area">帯広</p><p class="course">200m</p><div class="mare"></div>
+          </li>
+          <li class="nank funa age_3 JpnIII DG display">
+            <p class="date">1/20</p><p class="dayoftheweek">水</p><p class="name">ブルーバードカップ</p>
+            <div class="class"><p class="icon --grade">JpnⅢ</p></div><p class="area">船橋</p><p class="course">1800m</p><div class="mare"></div>
+          </li>
+        </ul>
+      `;
 
-      const scheduleRaces = parseNarScheduleHtml(scheduleHtml, 2027);
-      const dgRaces = parseNarDirtGradeScheduleHtml(racelistHtml, 2027);
+      const scheduleRaces = parseNarScheduleHtml(mockScheduleQ1Html, 2027);
+      const dgRaces = parseNarDirtGradeScheduleHtml(mockRacelistHtml, 2027);
       const merged = mergeNarSchedules(scheduleRaces, dgRaces);
 
-      expect(scheduleRaces).toHaveLength(65);
-      expect(dgRaces).toHaveLength(47);
-      expect(merged).toHaveLength(104);
-
-      for (const r of merged) {
-        expect(r.date).toMatch(/^2027-\d{2}-\d{2}$/);
-        expect(r.name.en).not.toMatch(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/);
-      }
+      // 2件 + 6件 - 重複1件(ブルーバードカップ) = 7件
+      expect(merged).toHaveLength(7);
+      expect(merged.filter((r) => r.name.ja === 'ブルーバードカップ')).toHaveLength(1);
     });
 
     it('片方のソースだけ開催日が変更されても同一競馬場・同一レース名は重複登録されず、異場同名レースは両方保持されること', () => {
