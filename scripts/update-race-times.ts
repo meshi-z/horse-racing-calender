@@ -164,14 +164,22 @@ export class NarRaceTimeFetcher implements RaceTimeFetcher {
   }
 
   async fetchConfirmedTimes(targetRaces: RaceOutput[]): Promise<ConfirmedRaceTime[]> {
-    const year = targetRaces.length > 0 ? Number(targetRaces[0].date.slice(0, 4)) : new Date().getFullYear();
+    const years =
+      targetRaces.length > 0
+        ? [...new Set(targetRaces.map((r) => Number(r.date.slice(0, 4))))]
+        : [new Date().getFullYear()];
     const { fetchNarConfirmedRaceTimes } = await import('./lib/nar-syutsuba');
-    return await fetchNarConfirmedRaceTimes({
-      year,
-      localFixturePath: this.localFixturePath,
-      raceListFixtures: this.raceListFixtures,
-      targetRaces,
-    });
+    const allConfirmed: ConfirmedRaceTime[] = [];
+    for (const [idx, year] of years.entries()) {
+      const items = await fetchNarConfirmedRaceTimes({
+        year,
+        localFixturePath: this.localFixturePath,
+        raceListFixtures: this.raceListFixtures,
+        targetRaces: idx === 0 ? targetRaces : [],
+      });
+      allConfirmed.push(...items);
+    }
+    return allConfirmed;
   }
 }
 

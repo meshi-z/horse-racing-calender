@@ -1,0 +1,1460 @@
+
+
+<!DOCTYPE HTML>
+<html lang="ja">
+
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta content="重賞競走一覧｜シリーズ・重賞競走｜地方競馬情報サイト" name="title">
+  <meta content="KEIBA.GO.JP | 地方競馬情報サイトです。シリーズ・重賞競走の情報を掲載しております。" name="description">
+  <meta content="競馬,ケイバ,地方,ばんえい,ダート,レース,騎手,馬,シリーズ・重賞競走" name="keywords">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0, user-scalable=yes">		<meta name="format-detection" content="telephone=no">
+  <title>
+    重賞競走一覧｜シリーズ・重賞競走｜地方競馬情報サイト
+  </title>
+
+  
+  <script type="text/javascript" src="../js/jquery-3.7.1.min.js?date=20260618"></script>
+  <script>
+    $(function() {
+      $("#topicsPart").load("topics_part/index.html" + "?rnd=" + String((new Date()).getTime()).replace(/\D/gi, ''),function(){
+        setTopicsHeight();
+        setTopicsTxt();
+      });
+      $("#infoPart").load("info_part/index.html" + "?rnd=" + String((new Date()).getTime()).replace(/\D/gi, ''),function(){
+        setTopicsHeight();
+        setTopicsTxt();
+      });
+    });
+  function setTopicsTxt(){
+    //アクティブになった一番目のクラス名を取得
+    var select_tab = $('.topicTab li.active')
+    var select_ctg = select_tab[0].className.split(" ")[0];
+    $('.topicsTxt ul').each(function () {
+      var target_ctg = $(this).attr('class')
+      if($(this).hasClass(select_ctg)){
+        $(this).fadeIn("slow");
+      }else{
+        $(this).hide();
+      }
+    });
+  }
+
+  function setTopicsHeight(){
+    /*console.log('setTopicsHeight処理開始');
+    var max_h=0;
+    var current_h=0;
+    $(".topicsTxt ul").each(function () {
+      console.log('最大高さ取得処理開始');
+      current_h=$(this).height();
+      if(max_h < current_h){
+        max_h=current_h
+      }
+    });
+    $('.topicsTxt').css('height',max_h+"px")
+    $('.topicsTxt ul').css('height',max_h+"px")*/
+  }
+  </script>
+  <script type="text/javascript" src="../js/common.js?date=20240401"></script>
+  
+  <!--ページ固有JS-->
+  
+  <script type="text/javascript" src="../js/jquery.matchHeight.js?date=20240401"></script>
+  
+  
+  <link rel="shortcut icon" href="../img/favicon.ico" />
+
+  <!-- Global SIte tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=UA-111245021-1"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag('js', new Date());
+
+    gtag('config', 'UA-111245021-1');
+  </script>
+   <!--共通CSS---------------------------------->
+   
+   <link rel="stylesheet" href="../css/sp_reset.css" type="text/css" media="all" />
+   <link rel="stylesheet" href="../css/sp_common.css" type="text/css" media="all" />
+   <link rel="stylesheet" href="../css/gradedrace_2023-.css?date=20230317" type="text/css" media="all" />
+   <!--pc CSS---------------------------------->
+   <!--sp CSS---------------------------------->
+
+   <!--スクロールヒント-->
+  <script type="text/javascript" src="../js/sp_scroll-hint.min.js"></script>
+  <link rel="stylesheet" href="../css/sp_scroll-hint.css">
+  <script type="text/javascript" src="../js/sp_script.js"></script>
+   
+	<!-- headerとfooterのインクルード-->  
+	
+	<script type="text/javascript">
+	$(document).ready(function() {
+	$.ajaxSetup({cache:false}); 
+	$('#header').load('/header.html');
+	$('#footer').load('/footer.html');
+	});
+	</script>
+	
+  <script type="text/javascript" src="../js/scrollMenu.js"></script>
+  
+  <!--ページ固有JS-->
+  
+  <script type="text/javascript" src="../js/sp_gradedrace.js"></script>
+  
+  <link rel="shortcut icon" href="../img/favicon.ico" />
+
+</head>
+
+
+
+<body>
+   <div id="header"></div>
+
+
+<!--ページ固有js-->
+<script src="../js/jquery.matchHeight.js?date=20240401"></script>
+<script type="text/javascript">
+  $(function() {
+    $('h4.cellTitle').matchHeight();
+    $('p.cellTxt').matchHeight();
+  });
+</script>
+
+<!-- 黒い線start -->
+<div class="breadCrumb sp_none" style="height: 10px;"></div>
+<!-- 黒い線end -->
+
+    <div id="infoContainer" class="pc_infoContainer">
+
+  <!--サブナビ-->
+  <div class="subMenu">
+  <ul class="clearfix">
+    <li><a href="index.html" id="index">シリーズ競走</a></li>
+    <li><a href="schedule.html" id="schedule" class="active">重賞競走一覧</a></li>
+  </ul>
+</div>
+
+</div>
+
+<!--spここから------------------------------------------------------------------>
+<div class="subNavi SP">
+    <div class="prevBtn"></div>
+    <div class="scrollBox">
+      <div class="sNaviWrapper clearfix">
+        
+        <a href="index.html" class="naviCell" id="index">シリーズ一覧</a><a href="schedule.html" class="naviCell active" id="schedule">重賞競走一覧</a>
+      </div>
+    </div>
+    <div class="nextBtn"></div>
+  </div>
+  
+  
+  <div id="infoContainer" class="sp_infoContainer">
+    <div class="pageHeader">
+      <h2>シリーズ・重賞競走</h2>
+    </div>
+  </div>
+
+
+  <!--spここまで------------------------------------------------------------------------->
+
+<!--mainContents-->
+<div id="mainContainer">
+  <!--レース年間一覧-->
+  <article>
+    <div class="innerWrapper">
+      <div class="scheduleArea_title">
+        <h3>重賞競走一覧（2027年）</h3>
+        <div class="yearSelectSchedule_wrap">
+          <select class="yearSelectSchedule">
+            <option value="2027" selected>2027年</option>
+            <option value="2026">2026年</option>
+            <option value="2025">2025年</option>
+            <option value="2024">2024年</option>
+            <option value="2023">2023年</option>
+            <option value="2022">2022年</option>
+            <option value="2021">2021年</option>
+            <option value="2020">2020年</option>
+            <option value="2019">2019年</option>
+            <option value="2018">2018年</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="scheduleArea">
+        <div class="chartHeader clearfixPC">
+          <div class="sortWrapper clearfix">
+            <p class="sortName">実施月</p>
+            <select class="monthSelect">
+              <option value="monthAll">全て</option>
+              <option value="m_01">1月</option>
+              <option value="m_02">2月</option>
+              <option value="m_03">3月</option>
+              <option value="m_04">4月</option>
+              <option value="m_05">5月</option>
+              <option value="m_06">6月</option>
+              <option value="m_07">7月</option>
+              <option value="m_08">8月</option>
+              <option value="m_09">9月</option>
+              <option value="m_10">10月</option>
+              <option value="m_11">11月</option>
+              <option value="m_12">12月</option>
+            </select>
+          </div>
+
+          <div class="sortWrapper clearfix">
+            <p class="sortName">開催場</p>
+            <select class="courseSelect">
+              <option value="courseAll">全て</option>
+              <option value="obi">帯広ばんえい</option>
+              <option value="monb">門別</option>
+              <option value="mori">盛岡</option>
+              <option value="mizu">水沢</option>
+              <option value="uraw">浦和</option>
+              <option value="funa">船橋</option>
+              <option value="ooi">大井</option>
+              <option value="kawa">川崎</option>
+              <option value="kana">金沢</option>
+              <option value="kasa">笠松</option>
+              <option value="nago">名古屋</option>
+              <option value="sono">園田</option>
+              <option value="hime">姫路</option>
+              <option value="kout">高知</option>
+              <option value="saga">佐賀</option>
+              <option value="iwat">★岩手</option>
+              <option value="nank">★南関東</option>
+              <option value="touk">★東海</option>
+              <option value="hyou">★兵庫</option>
+            </select>
+          </div>
+
+          <div class="sortWrapper clearfix">
+            <p class="sortName">馬齢・条件</p>
+            <!--全レース-->
+            <select class="ageSelect">
+              <option value="raceAll">全て</option>
+              <option value="age_2">2歳限定</option>
+              <option value="age_3">3歳限定</option>
+              <option value="age_4">4歳限定</option>
+              <option value="age_5">5歳限定</option>
+              <option value="over3">3・4歳以上（全て）</option>
+              <option value="over1600">3・4歳以上（1580m以上）</option>
+              <option value="under1500">3・4歳以上（1580m未満）</option>
+              <option value="age_3-4">3・4（4・5）歳限定</option>
+            </select>
+
+            <!--帯広ばんえい以外-->
+            <select class="normalSelect">
+              <option value="raceAll">全て</option>
+              <option value="age_2">2歳限定</option>
+              <option value="age_3">3歳限定</option>
+              <option value="over3">3・4歳以上（全て）</option>
+              <option value="over1600">3・4歳以上（1580m以上）</option>
+              <option value="under1500">3・4歳以上（1580m未満）</option>
+            </select>
+
+
+            <!--帯広ばんえい専用-->
+            <select class="obiSelect">
+              <option value="obiAll">全て</option>
+              <option value="age_2">2歳限定</option>
+              <option value="age_3">3歳限定</option>
+              <option value="age_4">4歳限定</option>
+              <option value="age_5">5歳限定</option>
+              <option value="age_3-4">3・4（4・5）歳限定</option>
+              <option value="over3">3・4歳以上（全て）</option>
+            </select>
+          </div>
+
+          <div class="sortWrapper clearfix">
+            <p class="sortName">格・シリーズ</p>
+            <select class="classSelect">
+              <option value="classAll">全て</option>
+              <option value="class_GI">GⅠ</option>
+              <option value="class_JpnI">JpnⅠ</option>
+              <option value="class_JpnII">JpnⅡ</option>
+              <option value="class_JpnIII">JpnⅢ</option>
+              <option value="class_GDJ">GDJ</option>
+              <option value="class_3SS">3SS</option>
+              <option value="class_DS">DS</option>
+              <option value="class_SSS">SSS</option>
+              <option value="class_3YO">3YO</option>
+              <option value="class_mirai">未来</option>
+              <option value="class_BG1">BG1</option>
+              <option value="class_BG2">BG2</option>
+              <option value="class_BG3">BG3</option>
+              <option value="class_H1">H1</option>
+              <option value="class_H2">H2</option>
+              <option value="class_H3">H3</option>
+              <option value="class_M1">M1</option>
+              <option value="class_M2">M2</option>
+              <option value="class_M3">M3</option>
+              <option value="class_SI">SⅠ</option>
+              <option value="class_SII">SⅡ</option>
+              <option value="class_SIII">SⅢ</option>
+              <option value="class_SPI">SPⅠ</option>
+              <option value="class_SPII">SPⅡ</option>
+              <option value="class_SPIII">SPⅢ</option>
+              <option value="class_JsI">重賞Ⅰ</option>
+              <option value="class_JsII">重賞Ⅱ</option>
+              <option value="class_JsIII">重賞Ⅲ</option>
+            </select>
+          </div>
+
+          <div class="sortWrapper clearfix">
+            <p class="sortName">牝馬限定</p>
+            <label class="checkBox">
+              <input type="checkbox" name="mareOnly" disabled>
+            </label>
+          </div>
+        </div>
+        
+        <div class="chartBody_wrap">
+        <div class="chartBody js-scrollable">
+
+
+<div id="month_01" class="cellCol">
+<ul class="race cell clearfix">
+
+<li class="obi obi over3 under1500 BG1 display">	
+	
+<p class="date">1/2</p>	
+<p class="dayoftheweek">土</p>	
+<p class="name">帯広記念</p>	
+<div class="class">	
+<p class="icon --other">BG1</p>	
+</div>	
+<p class="area">帯広</p>	
+<p class="course">200m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="nank kawa over3 over1600 SIII display">	
+	
+<p class="date">1/2</p>	
+<p class="dayoftheweek">土</p>	
+<p class="name">川崎マイラーズ</p>	
+<div class="class">	
+<p class="icon --other">SⅢ</p>	
+</div>	
+<p class="area">川崎</p>	
+<p class="course">1600m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="hyou sono over3 over1600 JsI display">	
+	
+<p class="date">1/2</p>	
+<p class="dayoftheweek">土</p>	
+<p class="name">新春賞</p>	
+<div class="class">	
+<p class="icon --other">重賞Ⅰ</p>	
+</div>	
+<p class="area">園田</p>	
+<p class="course">1870m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="obi obi age_5 BG1 display">	
+	
+<p class="date">1/3</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">天馬賞</p>	
+<div class="class">	
+<p class="icon --other">BG1</p>	
+</div>	
+<p class="area">帯広</p>	
+<p class="course">200m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="touk nago over3 over1600 SPI display">	
+	
+<p class="date">1/5</p>	
+<p class="dayoftheweek">火</p>	
+<p class="name">名古屋記念</p>	
+<div class="class">	
+<p class="icon --other">SPⅠ</p>	
+</div>	
+<p class="area">名古屋</p>	
+<p class="course">1700m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="nank uraw age_3 SIII display">	
+	
+<p class="date">1/7</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">ニューイヤーカップ</p>	
+<div class="class">	
+<p class="icon --other">SⅢ</p>	
+</div>	
+<p class="area">浦和</p>	
+<p class="course">1500m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="saga saga age_3 display">	
+	
+<p class="date">1/7</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">佐賀若駒賞</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">佐賀</p>	
+<p class="course">1750m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="touk nago age_3 SPII display">	
+	
+<p class="date">1/14</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">新春ペガサスカップ</p>	
+<div class="class">	
+<p class="icon --other">SPⅡ</p>	
+</div>	
+<p class="area">名古屋</p>	
+<p class="course">1700m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="hyou sono over3 over1600 JsI mare display">	
+	
+<p class="date">1/14</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">コウノトリ賞</p>	
+<div class="class">	
+<p class="icon --other">重賞Ⅰ</p>	
+</div>	
+<p class="area">園田</p>	
+<p class="course">1870m</p>	
+<div class="mare"><p class="icon --mare">牝馬</p></div>	
+	
+	
+</li>	
+	
+	
+<li class="saga saga over3 under1500 display">	
+	
+<p class="date">1/16</p>	
+<p class="dayoftheweek">土</p>	
+<p class="name">ゴールドスプリント</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">佐賀</p>	
+<p class="course">1300m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="kout kout over3 under1500 display">	
+	
+<p class="date">1/17</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">大高坂賞</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">高知</p>	
+<p class="course">1400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="nank funa age_3 JpnIII DG display">	
+	
+<p class="date">1/20</p>	
+<p class="dayoftheweek">水</p>	
+<p class="name">ブルーバードカップ</p>	
+<div class="class">	
+<p class="icon --grade">JpnⅢ</p>	
+</div>	
+<p class="area">船橋</p>	
+<p class="course">1800m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="nank funa over3 over1600 SIII display">	
+	
+<p class="date">1/21</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">報知グランプリカップ</p>	
+<div class="class">	
+<p class="icon --other">SⅢ</p>	
+</div>	
+<p class="area">船橋</p>	
+<p class="course">1800m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="touk kasa over3 over1600 SPII display">	
+	
+<p class="date">1/21</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">白銀争覇</p>	
+<div class="class">	
+<p class="icon --other">SPⅡ</p>	
+</div>	
+<p class="area">笠松</p>	
+<p class="course">1900m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="hyou hime age_3 JsII mare display">	
+	
+<p class="date">1/21</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">兵庫クイーンセレクション</p>	
+<div class="class">	
+<p class="icon --other">重賞Ⅱ</p>	
+</div>	
+<p class="area">姫路</p>	
+<p class="course">1400m</p>	
+<div class="mare"><p class="icon --mare">牝馬</p></div>	
+	
+	
+</li>	
+	
+	
+<li class="saga saga age_3 mare display">	
+	
+<p class="date">1/24</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">花吹雪賞</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">佐賀</p>	
+<p class="course">1800m</p>	
+<div class="mare"><p class="icon --mare">牝馬</p></div>	
+	
+	
+</li>	
+	
+	
+<li class="nank ooi over3 over1600 SII display">	
+	
+<p class="date">1/27</p>	
+<p class="dayoftheweek">水</p>	
+<p class="name">金盃</p>	
+<div class="class">	
+<p class="icon --other">SⅡ</p>	
+</div>	
+<p class="area">大井</p>	
+<p class="course">2600m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="touk nago over3 under1500 SPI display">	
+	
+<p class="date">1/28</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">梅見月杯</p>	
+<div class="class">	
+<p class="icon --other">SPⅠ</p>	
+</div>	
+<p class="area">名古屋</p>	
+<p class="course">1500m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="obi obi over3 under1500 BG1 mare display">	
+	
+<p class="date">1/31</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">ヒロインズカップ</p>	
+<div class="class">	
+<p class="icon --other">BG1</p>	
+</div>	
+<p class="area">帯広</p>	
+<p class="course">200m</p>	
+<div class="mare"><p class="icon --mare">牝馬</p></div>	
+	
+	
+</li>	
+	
+	
+<li class="kout kout over3 under1500 display">	
+	
+<p class="date">1/31</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">黒潮スプリンターズカップ</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">高知</p>	
+<p class="course">1300m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+
+</ul>
+</div>
+
+<div id="month_02" class="cellCol">
+<ul class="race cell clearfix">
+
+<li class="nank kawa over3 over1600 SIII display">	
+	
+<p class="date">2/3</p>	
+<p class="dayoftheweek">水</p>	
+<p class="name">報知オールスターカップ</p>	
+<div class="class">	
+<p class="icon --other">SⅢ</p>	
+</div>	
+<p class="area">川崎</p>	
+<p class="course">2100m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="touk kasa age_3 SPIII display">	
+	
+<p class="date">2/5</p>	
+<p class="dayoftheweek">金</p>	
+<p class="name">ゴールドジュニア</p>	
+<div class="class">	
+<p class="icon --other">SPⅢ</p>	
+</div>	
+<p class="area">笠松</p>	
+<p class="course">1580m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="obi obi age_3 BG2 display">	
+	
+<p class="date">2/7</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">翔雲賞</p>	
+<div class="class">	
+<p class="icon --other">BG2</p>	
+</div>	
+<p class="area">帯広</p>	
+<p class="course">200m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="nank funa over3 over1600 JpnIII DG mare display">	
+	
+<p class="date">2/10</p>	
+<p class="dayoftheweek">水</p>	
+<p class="name">クイーン賞</p>	
+<div class="class">	
+<p class="icon --grade">JpnⅢ</p>	
+</div>	
+<p class="area">船橋</p>	
+<p class="course">1800m</p>	
+<div class="mare"><p class="icon --mare">牝馬</p></div>	
+	
+	
+</li>	
+	
+	
+<li class="hyou hime over3 under1500 JsI display">	
+	
+<p class="date">2/11</p>	
+<p class="dayoftheweek">祝木</p>	
+<p class="name">兵庫ウインターカップ</p>	
+<div class="class">	
+<p class="icon --other">重賞Ⅰ</p>	
+</div>	
+<p class="area">姫路</p>	
+<p class="course">1400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="saga saga over3 over1600 JpnIII DG display">	
+	
+<p class="date">2/11</p>	
+<p class="dayoftheweek">祝木</p>	
+<p class="name">佐賀記念</p>	
+<div class="class">	
+<p class="icon --grade">JpnⅢ</p>	
+</div>	
+<p class="area">佐賀</p>	
+<p class="course">2000m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="obi obi age_3 BG2 mare display">	
+	
+<p class="date">2/14</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">黒ユリ賞</p>	
+<div class="class">	
+<p class="icon --other">BG2</p>	
+</div>	
+<p class="area">帯広</p>	
+<p class="course">200m</p>	
+<div class="mare"><p class="icon --mare">牝馬</p></div>	
+	
+	
+</li>	
+	
+	
+<li class="kout kout over3 over1600 display">	
+	
+<p class="date">2/14</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">だるま夕日賞</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">高知</p>	
+<p class="course">1600m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="nank ooi age_3 JpnIII DG display">	
+	
+<p class="date">2/17</p>	
+<p class="dayoftheweek">水</p>	
+<p class="name">雲取賞</p>	
+<div class="class">	
+<p class="icon --grade">JpnⅢ</p>	
+</div>	
+<p class="area">大井</p>	
+<p class="course">1800m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="touk kasa over3 over1600 SPI mare display">	
+	
+<p class="date">2/18</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">ブルーリボンマイル</p>	
+<div class="class">	
+<p class="icon --other">SPⅠ</p>	
+</div>	
+<p class="area">笠松</p>	
+<p class="course">1580m</p>	
+<div class="mare"><p class="icon --mare">牝馬</p></div>	
+	
+	
+</li>	
+	
+	
+<li class="hyou hime age_3 JsII display">	
+	
+<p class="date">2/18</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">兵庫ユースカップ</p>	
+<div class="class">	
+<p class="icon --other">重賞Ⅱ</p>	
+</div>	
+<p class="area">姫路</p>	
+<p class="course">1400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="obi obi over3 under1500 BG2 display">	
+	
+<p class="date">2/21</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">チャンピオンカップ</p>	
+<div class="class">	
+<p class="icon --other">BG2</p>	
+</div>	
+<p class="area">帯広</p>	
+<p class="course">200m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="kout kout over3 over1600 mare display">	
+	
+<p class="date">2/21</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">レジーナディンヴェルノ賞</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">高知</p>	
+<p class="course">1900m</p>	
+<div class="mare"><p class="icon --mare">牝馬</p></div>	
+	
+	
+</li>	
+	
+	
+<li class="touk nago over3 under1500 JpnIII DG display">	
+	
+<p class="date">2/23</p>	
+<p class="dayoftheweek">祝火</p>	
+<p class="name">かきつばた記念</p>	
+<div class="class">	
+<p class="icon --grade">JpnⅢ</p>	
+</div>	
+<p class="area">名古屋</p>	
+<p class="course">1500m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="hyou hime age_3 JsI display">	
+	
+<p class="date">2/23</p>	
+<p class="dayoftheweek">祝火</p>	
+<p class="name">兵庫若駒賞</p>	
+<div class="class">	
+<p class="icon --other">重賞Ⅰ</p>	
+</div>	
+<p class="area">姫路</p>	
+<p class="course">1800m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="nank uraw age_3 SII mare display">	
+	
+<p class="date">2/24</p>	
+<p class="dayoftheweek">水</p>	
+<p class="name">ユングフラウ賞</p>	
+<div class="class">	
+<p class="icon --other">SⅡ</p>	
+</div>	
+<p class="area">浦和</p>	
+<p class="course">1400m</p>	
+<div class="mare"><p class="icon --mare">牝馬</p></div>	
+	
+	
+</li>	
+	
+	
+<li class="touk nago age_3 SPI display">	
+	
+<p class="date">2/25</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">スプリングカップ</p>	
+<div class="class">	
+<p class="icon --other">SPⅠ</p>	
+</div>	
+<p class="area">名古屋</p>	
+<p class="course">1700m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="saga saga age_3 display">	
+	
+<p class="date">2/25</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">たんぽぽ賞</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">佐賀</p>	
+<p class="course">1400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="kout kout over3 under1500 display">	
+	
+<p class="date">2/28</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">御厨人窟賞</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">高知</p>	
+<p class="course">1400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+
+</ul>
+</div>
+
+<div id="month_03" class="cellCol">
+<ul class="race cell clearfix">
+
+<li class="nank kawa age_3 SIII display">	
+	
+<p class="date">3/3</p>	
+<p class="dayoftheweek">水</p>	
+<p class="name">ネクストスター東日本</p>	
+<div class="class">	
+<p class="icon --other">SⅢ</p>	
+</div>	
+<p class="area">川崎</p>	
+<p class="course">1400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="touk kasa age_3 SPII display">	
+	
+<p class="date">3/3</p>	
+<p class="dayoftheweek">水</p>	
+<p class="name">ジュニアグローリー</p>	
+<div class="class">	
+<p class="icon --other">SPⅡ</p>	
+</div>	
+<p class="area">笠松</p>	
+<p class="course">1400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="obi obi age_3-4 BG3 display">	
+	
+<p class="date">3/7</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">ポプラ賞</p>	
+<div class="class">	
+<p class="icon --other">BG3</p>	
+</div>	
+<p class="area">帯広</p>	
+<p class="course">200m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="kout kout age_3 display">	
+	
+<p class="date">3/7</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">土佐春花賞</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">高知</p>	
+<p class="course">1300m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="saga saga age_3 display">	
+	
+<p class="date">3/7</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">飛燕賞</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">佐賀</p>	
+<p class="course">1400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="iwat mizu age_3 M2 display"> 
+  
+<p class="date">3/8</p> 
+<p class="dayoftheweek">月</p> 
+<p class="name">スプリングカップ</p>  
+<div class="class"> 
+<p class="icon --other">M2</p>  
+</div>  
+<p class="area">水沢</p>  
+<p class="course">1400m</p> 
+<div class="mare"></div>  
+  
+  
+</li> 
+  
+  
+<li class="nank funa over3 over1600 JpnII DG display">	
+	
+<p class="date">3/10</p>	
+<p class="dayoftheweek">水</p>	
+<p class="name">ダイオライト記念</p>	
+<div class="class">	
+<p class="icon --grade">JpnⅡ</p>	
+</div>	
+<p class="area">船橋</p>	
+<p class="course">2400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="nank ooi over3 under1500 SIII display">	
+	
+<p class="date">3/11</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">フジノウェーブ記念</p>	
+<div class="class">	
+<p class="icon --other">SⅢ</p>	
+</div>	
+<p class="area">大井</p>	
+<p class="course">1400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="touk nago over3 under1500 SPI mare display">	
+	
+<p class="date">3/11</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">若草賞土古記念</p>	
+<div class="class">	
+<p class="icon --other">SPⅠ</p>	
+</div>	
+<p class="area">名古屋</p>	
+<p class="course">1500m</p>	
+<div class="mare"><p class="icon --mare">牝馬</p></div>	
+	
+	
+</li>	
+	
+	
+<li class="hyou hime over3 over1600 JsI display">	
+	
+<p class="date">3/11</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">白鷺賞</p>	
+<div class="class">	
+<p class="icon --other">重賞Ⅰ</p>	
+</div>	
+<p class="area">姫路</p>	
+<p class="course">2000m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="obi obi age_3 BG1 display">	
+	
+<p class="date">3/14</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">イレネー記念</p>	
+<div class="class">	
+<p class="icon --other">BG1</p>	
+</div>	
+<p class="area">帯広</p>	
+<p class="course">200m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="iwat mizu over3 over1600 M3 display">	
+	
+<p class="date">3/14</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">駒形賞</p>	
+<div class="class">	
+<p class="icon --other">M3</p>	
+</div>	
+<p class="area">水沢</p>	
+<p class="course">1600m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="saga saga over3 under1500 display">	
+	
+<p class="date">3/14</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">九州クラウン</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">佐賀</p>	
+<p class="course">1400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="nank uraw age_3 SI mare display">	
+	
+<p class="date">3/17</p>	
+<p class="dayoftheweek">水</p>	
+<p class="name">桜花賞</p>	
+<div class="class">	
+<p class="icon --other">SⅠ</p>	
+</div>	
+<p class="area">浦和</p>	
+<p class="course">1500m</p>	
+<div class="mare"><p class="icon --mare">牝馬</p></div>	
+	
+	
+</li>	
+	
+	
+<li class="kout kout over3 under1500 JpnIII DG display">	
+	
+<p class="date">3/17</p>	
+<p class="dayoftheweek">水</p>	
+<p class="name">黒船賞</p>	
+<div class="class">	
+<p class="icon --grade">JpnⅢ</p>	
+</div>	
+<p class="area">高知</p>	
+<p class="course">1400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="kana kana over3 under1500 display">	
+	
+<p class="date">3/18</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">2027年金沢競馬開幕記念</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">金沢</p>	
+<p class="course">1500m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="touk kasa over3 over1600 SPII display">	
+	
+<p class="date">3/18</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">マーチカップ</p>	
+<div class="class">	
+<p class="icon --other">SPⅡ</p>	
+</div>	
+<p class="area">笠松</p>	
+<p class="course">1580m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="obi obi over3 under1500 BG1 display">	
+	
+<p class="date">3/21</p>	
+<p class="dayoftheweek">祝日</p>	
+<p class="name">ばんえい記念</p>	
+<div class="class">	
+<p class="icon --other">BG1</p>	
+</div>	
+<p class="area">帯広</p>	
+<p class="course">200m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="iwat mizu age_3 M2 mare display">	
+	
+<p class="date">3/22</p>	
+<p class="dayoftheweek">休月</p>	
+<p class="name">あやめ賞</p>	
+<div class="class">	
+<p class="icon --other">M2</p>	
+</div>	
+<p class="area">水沢</p>	
+<p class="course">1400m</p>	
+<div class="mare"><p class="icon --mare">牝馬</p></div>	
+	
+	
+</li>	
+	
+	
+<li class="nank ooi age_3 JpnII DG display">	
+	
+<p class="date">3/24</p>	
+<p class="dayoftheweek">水</p>	
+<p class="name">京浜盃</p>	
+<div class="class">	
+<p class="icon --grade">JpnⅡ</p>	
+</div>	
+<p class="area">大井</p>	
+<p class="course">1700m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="touk nago age_3 display">	
+	
+<p class="date">3/25</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">ネクストスター中日本</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">名古屋</p>	
+<p class="course">1400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="hyou sono age_3 JsI display">	
+	
+<p class="date">3/25</p>	
+<p class="dayoftheweek">木</p>	
+<p class="name">ネクストスター西日本</p>	
+<div class="class">	
+<p class="icon --other">重賞Ⅰ</p>	
+</div>	
+<p class="area">園田</p>	
+<p class="course">1400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="iwat mizu over3 under1500 M3 display">	
+	
+<p class="date">3/28</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">白嶺賞</p>	
+<div class="class">	
+<p class="icon --other">M3</p>	
+</div>	
+<p class="area">水沢</p>	
+<p class="course">1400m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="kana kana over3 over1600 display">	
+	
+<p class="date">3/28</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">尾山御坊賞</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">金沢</p>	
+<p class="course">1700m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="saga saga over3 over1600 display">	
+	
+<p class="date">3/28</p>	
+<p class="dayoftheweek">日</p>	
+<p class="name">はがくれ大賞典</p>	
+<div class="class">	
+	
+</div>	
+<p class="area">佐賀</p>	
+<p class="course">2000m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+	
+	
+<li class="nank funa over3 over1600 SI display">	
+	
+<p class="date">3/31</p>	
+<p class="dayoftheweek">水</p>	
+<p class="name">京成盃グランドマイラーズ</p>	
+<div class="class">	
+<p class="icon --other">SⅠ</p>	
+</div>	
+<p class="area">船橋</p>	
+<p class="course">1600m</p>	
+<div class="mare"></div>	
+	
+	
+</li>	
+
+
+
+</ul>
+</div>
+
+
+<div id="month_04" class="cellCol">
+<ul class="race cell clearfix">
+
+</ul>
+</div>
+
+
+<div id="month_05" class="cellCol">
+<ul class="race cell clearfix">
+
+</ul>
+</div>
+
+
+<div id="month_06" class="cellCol">
+<ul class="race cell clearfix">
+
+</ul>
+</div>
+
+
+<div id="month_07" class="cellCol">
+<ul class="race cell clearfix">
+
+</ul>
+</div>
+
+
+<div id="month_08" class="cellCol">
+<ul class="race cell clearfix">
+
+</ul>
+</div>
+
+
+<div id="month_09" class="cellCol">
+<ul class="race cell clearfix">
+
+</ul>
+</div>
+
+
+<div id="month_10" class="cellCol">
+<ul class="race cell clearfix">
+
+</ul>
+</div>
+
+
+<div id="month_11" class="cellCol">
+<ul class="race cell clearfix">
+
+</ul>
+</div>
+
+
+<div id="month_12" class="cellCol">
+<ul class="race cell clearfix">
+
+</ul>
+</div>
+
+
+</div></div>
+
+
+      </div>
+    </div>
+  </article>
+
+</div>
+
+<!--ページトップへ戻る-->
+<div class="backBtn"></div>
+<div id="footer" class="footer"></div>
+<script type="text/javascript" src="../js/scrollhint.js"></script>
+<script type="text/javascript" src="../js/gradedrace_2023-.js?date=20240401"></script>
+
+</body>
+</html>
+
+

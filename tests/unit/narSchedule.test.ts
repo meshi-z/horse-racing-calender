@@ -2,6 +2,7 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import os from 'node:os';
 import {
   loadNarRaceMaster,
   normalizeNarGrade,
@@ -10,6 +11,7 @@ import {
   parseNarScheduleHtml,
   parseNarDirtGradeScheduleHtml,
   mergeNarSchedules,
+  ensureNarHtml,
 } from '../../scripts/lib/nar-schedule';
 import { kanaToHepburn, romanizeJapaneseRaceName } from '../../scripts/lib/hepburn';
 
@@ -389,6 +391,65 @@ describe('NAR Schedule Parser (nar-schedule.ts)', () => {
       for (const r of merged) {
         expect(r.date).toMatch(/^2027-\d{2}-\d{2}$/);
         expect(r.name.en).not.toMatch(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/);
+      }
+    });
+
+    it('片方のソースだけ開催日が変更されても同一競馬場・同一レース名は重複登録されず、異場同名レースは両方保持されること', () => {
+      const baseRace = {
+        date: '2027-05-27',
+        dayOfWeek: '木',
+        name: { ja: 'オグリキャップ記念', en: 'Oguri Cap Kinen' },
+        grade: 'local_grade' as const,
+        rawGrade: 'SP1',
+        course: { ja: '笠松', en: 'Kasamatsu' },
+        distance: 1400,
+        track_type: 'dirt' as const,
+        sex_constraint: 'none' as const,
+        age_constraint: '3yo_and_up' as const,
+        default_time_jst: '16:30',
+        organization: 'nar' as const,
+      };
+      const primary = [
+        { ...baseRace, date: '2027-05-28' }, // 年間スケジュール側で日程変更
+        { ...baseRace, date: '2027-02-25', name: { ja: 'スプリングカップ', en: 'Spring Cup' }, course: { ja: '名古屋', en: 'Nagoya' } },
+        { ...baseRace, date: '2027-03-08', name: { ja: 'スプリングカップ', en: 'Spring Cup' }, course: { ja: '水沢', en: 'Mizusawa' } },
+      ];
+      const dirtGrade = [
+        { ...baseRace, date: '2027-05-27' }, // 旧日程のダートグレード一覧
+      ];
+
+      const merged = mergeNarSchedules(primary, dirtGrade);
+      expect(merged.filter((r) => r.name.ja === 'オグリキャップ記念')).toHaveLength(1);
+      expect(merged.find((r) => r.name.ja === 'オグリキャップ記念')?.date).toBe('2027-05-28');
+      expect(merged.filter((r) => r.name.ja === 'スプリングカップ')).toHaveLength(2);
+    });
+
+    it('ensureNarHtml が force: true 時に cachePath のみを更新し fallbackFixturePath を上書きしないこと', async () => {
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nar-cache-test-'));
+      try {
+        const cachePath = path.join(tmpDir, 'src-data', 'nar_schedule_2027.html');
+        const fixturePath = path.join(tmpDir, 'fixtures', 'nar_schedule_2027.html');
+        fs.mkdirSync(path.dirname(fixturePath), { recursive: true });
+        fs.writeFileSync(fixturePath, '<html>fixture-original</html>', 'utf8');
+
+        // force: false かつ cachePath 未存在時は fallbackFixturePath から読み取る
+        const fromFallback = await ensureNarHtml(cachePath, async () => '<html>live</html>', {
+          force: false,
+          fallbackFixturePath: fixturePath,
+        });
+        expect(fromFallback).toBe('<html>fixture-original</html>');
+        expect(fs.existsSync(cachePath)).toBe(false);
+
+        // force: true 時は fetcher から取得して cachePath のみに保存し、fixturePath は不変
+        const fromLive = await ensureNarHtml(cachePath, async () => '<html>live-updated</html>', {
+          force: true,
+          fallbackFixturePath: fixturePath,
+        });
+        expect(fromLive).toBe('<html>live-updated</html>');
+        expect(fs.readFileSync(cachePath, 'utf8')).toBe('<html>live-updated</html>');
+        expect(fs.readFileSync(fixturePath, 'utf8')).toBe('<html>fixture-original</html>');
+      } finally {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
       }
     });
   });

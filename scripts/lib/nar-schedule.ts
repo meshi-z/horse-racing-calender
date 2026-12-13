@@ -359,13 +359,16 @@ export function mergeNarSchedules(
   primarySchedule: ParsedNarRace[],
   dirtGradeSchedule: ParsedNarRace[]
 ): ParsedNarRace[] {
-  const seen = new Set(primarySchedule.map((r) => `${r.date}_${r.name.ja}`));
+  const seenDateName = new Set(primarySchedule.map((r) => `${r.date}_${r.name.ja}`));
+  const seenCourseName = new Set(primarySchedule.map((r) => `${r.course.ja}_${r.name.ja}`));
   const merged = [...primarySchedule];
 
   for (const r of dirtGradeSchedule) {
-    const key = `${r.date}_${r.name.ja}`;
-    if (!seen.has(key)) {
-      seen.add(key);
+    const dateKey = `${r.date}_${r.name.ja}`;
+    const courseKey = `${r.course.ja}_${r.name.ja}`;
+    if (!seenDateName.has(dateKey) && !seenCourseName.has(courseKey)) {
+      seenDateName.add(dateKey);
+      seenCourseName.add(courseKey);
       merged.push(r);
     }
   }
@@ -373,11 +376,7 @@ export function mergeNarSchedules(
   return merged.sort((a, b) => a.date.localeCompare(b.date));
 }
 
-/**
- * NAR公式サイトからスケジュールHTMLを取得
- */
-export async function fetchNarScheduleHtml(year = 2026): Promise<string> {
-  const url = `https://www.keiba.go.jp/gradedrace/schedule_${year}.html`;
+async function fetchNarUtf8Html(url: string, label: string): Promise<string> {
   const res = await fetchWithRetry(url, {
     headers: {
       'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
@@ -385,28 +384,53 @@ export async function fetchNarScheduleHtml(year = 2026): Promise<string> {
   });
 
   if (!res.ok) {
-    throw new Error(`Failed to fetch NAR schedule from ${url}: HTTP ${res.status}`);
+    throw new Error(`Failed to fetch ${label} from ${url}: HTTP ${res.status}`);
   }
 
-  const buf = await res.arrayBuffer();
-  return new TextDecoder('utf-8').decode(buf);
+  return new TextDecoder('utf-8').decode(await res.arrayBuffer());
+}
+
+/**
+ * NAR公式サイトからスケジュールHTMLを取得
+ */
+export async function fetchNarScheduleHtml(year = 2026): Promise<string> {
+  return fetchNarUtf8Html(`https://www.keiba.go.jp/gradedrace/schedule_${year}.html`, 'NAR schedule');
 }
 
 /**
  * NAR公式サイトからダートグレード競走年間一覧HTMLを取得
  */
 export async function fetchNarDirtGradeScheduleHtml(year = 2026): Promise<string> {
-  const url = `https://www.keiba.go.jp/dirtgraderace/${year}/racelist/`;
-  const res = await fetchWithRetry(url, {
-    headers: {
-      'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-    },
-  });
+  return fetchNarUtf8Html(`https://www.keiba.go.jp/dirtgraderace/${year}/racelist/`, 'NAR dirt grade racelist');
+}
 
-  if (!res.ok) {
-    throw new Error(`Failed to fetch NAR dirt grade racelist from ${url}: HTTP ${res.status}`);
+/**
+ * src/data/ 配下のビルド用キャッシュHTMLを解決（未存在または force 指定時は公式から取得して src/data/ のみ更新し、tests/fixtures/ は上書きしない）
+ */
+export async function ensureNarHtml(
+  cachePath: string,
+  fetcher: () => Promise<string>,
+  options: { force?: boolean; fallbackFixturePath?: string; optional?: boolean } = {}
+): Promise<string> {
+  const { force = false, fallbackFixturePath, optional = false } = options;
+
+  if (!force && fs.existsSync(cachePath)) {
+    return fs.readFileSync(cachePath, 'utf8');
+  }
+  if (!force && fallbackFixturePath && fs.existsSync(fallbackFixturePath)) {
+    return fs.readFileSync(fallbackFixturePath, 'utf8');
   }
 
-  const buf = await res.arrayBuffer();
-  return new TextDecoder('utf-8').decode(buf);
+  try {
+    const html = await fetcher();
+    fs.mkdirSync(path.dirname(cachePath), { recursive: true });
+    fs.writeFileSync(cachePath, html, 'utf8');
+    return html;
+  } catch (err) {
+    if (optional) {
+      console.warn(`[NAR Schedule] Optional source unavailable: ${(err as Error).message}`);
+      return '';
+    }
+    throw err;
+  }
 }

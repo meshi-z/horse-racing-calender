@@ -13,7 +13,7 @@
 | **原語・対応言語 (`languages`)** | `ja`, `en` | 日本語およびヘボン式/カタカナ辞書英名 |
 | **レースID採番ルール (`id`)** | `{YYYY}-nar-{grade_code}-{index}` | 例: `2026-nar-jpn1-01`, `2026-nar-s1-01` |
 | **格付け体系 (`grades`)** | `G1`, `Jpn1`〜`Jpn3`, `S1`〜`S3`, `local_grade` | 国際G1、ダートグレード、南関、地区重賞 |
-| **マスタファイルパス** | `src/data/nar_race_master.json` | 日英辞書、ヘボン式例外、競馬場デフォルト発走時刻 |
+| **マスタファイルパス** | `src/data/nar_race_master.json`, `src/data/nar_schedule_2027.html`, `src/data/nar_racelist_2027.html` | 日英辞書、ヘボン式例外、競馬場デフォルト発走時刻、公式HTMLキャッシュ |
 | **生成・ビルドモジュール** | `scripts/lib/nar-schedule.ts`, `scripts/parse-races.ts` | 公式スケジュールHTMLスクレイパーと統合 |
 
 ---

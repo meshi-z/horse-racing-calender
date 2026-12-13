@@ -49,4 +49,19 @@ describe('parse-races race winner preservation', () => {
     const map = extractRaceWinnersMap(invalidRaces);
     expect(map.has('2026-jra-g1-01')).toBe(false);
   });
+
+  it('日付_競馬場_レース名 の複合キーでも勝ち馬を保持でき、異場同名や連番IDずれ時にも混同しないこと', () => {
+    const map = extractRaceWinnersMap([
+      {
+        id: '2027-nar-local-26',
+        name: { ja: 'スプリングカップ' },
+        course: { ja: '名古屋' },
+        date: '2027-02-25',
+        winner: { name: { ja: 'テストホースA' } },
+      },
+    ]);
+
+    expect(map.get('2027-02-25_名古屋_スプリングカップ')?.name.ja).toBe('テストホースA');
+    expect(map.get('2027-03-08_水沢_スプリングカップ')).toBeUndefined();
+  });
 });
