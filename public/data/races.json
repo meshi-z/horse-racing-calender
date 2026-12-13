@@ -60833,6 +60833,110 @@
     }
   },
   {
+    "id": "2027-nar-local-01",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "帯広記念",
+      "en": "Obihiro Kinen"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-02",
+    "start_time": "2027-01-02T10:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "帯広",
+      "en": "Obihiro"
+    },
+    "distance": 200,
+    "track_type": "banei",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-02",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "新春賞",
+      "en": "Shinshun Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-02",
+    "start_time": "2027-01-02T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "園田",
+      "en": "Sonoda"
+    },
+    "distance": 1870,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-s3-01",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "川崎マイラーズ",
+      "en": "Kawasaki Milers"
+    },
+    "grade": "S3",
+    "date": "2027-01-02",
+    "start_time": "2027-01-02T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "川崎",
+      "en": "Kawasaki"
+    },
+    "distance": 1600,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-03",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "天馬賞",
+      "en": "Temma Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-03",
+    "start_time": "2027-01-03T10:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "帯広",
+      "en": "Obihiro"
+    },
+    "distance": 200,
+    "track_type": "banei",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-01",
     "organization": "jra",
     "country_code": "JP",
@@ -60880,6 +60984,84 @@
     "track_type": "turf",
     "sex_constraint": "none",
     "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-04",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "名古屋記念",
+      "en": "Nagoya Kinen"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-05",
+    "start_time": "2027-01-05T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "名古屋",
+      "en": "Nagoya"
+    },
+    "distance": 1700,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-s3-02",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ニューイヤーカップ",
+      "en": "New Year Cup"
+    },
+    "grade": "S3",
+    "date": "2027-01-07",
+    "start_time": "2027-01-07T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "浦和",
+      "en": "Urawa"
+    },
+    "distance": 1500,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-05",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "佐賀若駒賞",
+      "en": "Saga Wakakoma Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-07",
+    "start_time": "2027-01-07T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "佐賀",
+      "en": "Saga"
+    },
+    "distance": 1750,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
     "handicap": {
       "code": "set_weight",
       "ja": "別定",
@@ -60941,6 +61123,84 @@
     }
   },
   {
+    "id": "2027-nar-local-06",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "新春ペガサスカップ",
+      "en": "Shinshun Pegasus Cup"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-14",
+    "start_time": "2027-01-14T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "名古屋",
+      "en": "Nagoya"
+    },
+    "distance": 1700,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-07",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "コウノトリ賞",
+      "en": "Konotori Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-14",
+    "start_time": "2027-01-14T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "園田",
+      "en": "Sonoda"
+    },
+    "distance": 1870,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-08",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ゴールドスプリント",
+      "en": "Gold Sprint"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-16",
+    "start_time": "2027-01-16T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "佐賀",
+      "en": "Saga"
+    },
+    "distance": 1300,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-05",
     "organization": "jra",
     "country_code": "JP",
@@ -60992,6 +61252,136 @@
       "code": "handicap",
       "ja": "ハンデ",
       "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-nar-local-09",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "大高坂賞",
+      "en": "Otakasaka Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-17",
+    "start_time": "2027-01-17T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "高知",
+      "en": "Kochi"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-01",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ブルーバードカップ",
+      "en": "Blue Bird Cup"
+    },
+    "grade": "Jpn3",
+    "date": "2027-01-20",
+    "start_time": "2027-01-20T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "船橋",
+      "en": "Funabashi"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-10",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "白銀争覇",
+      "en": "Hakugin Soha"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-21",
+    "start_time": "2027-01-21T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "笠松",
+      "en": "Kasamatsu"
+    },
+    "distance": 1900,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-11",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "兵庫クイーンセレクション",
+      "en": "Hyogo Queen Selection"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-21",
+    "start_time": "2027-01-21T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "姫路",
+      "en": "Himeji"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-s3-03",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "報知グランプリカップ",
+      "en": "Hochi Grand Prix Cup"
+    },
+    "grade": "S3",
+    "date": "2027-01-21",
+    "start_time": "2027-01-21T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "船橋",
+      "en": "Funabashi"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
     }
   },
   {
@@ -61076,6 +61466,84 @@
     }
   },
   {
+    "id": "2027-nar-local-12",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "花吹雪賞",
+      "en": "Hanafubuki Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-24",
+    "start_time": "2027-01-24T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "佐賀",
+      "en": "Saga"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-s2-01",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "金盃",
+      "en": "Kimhai"
+    },
+    "grade": "S2",
+    "date": "2027-01-27",
+    "start_time": "2027-01-27T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 2600,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-13",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "梅見月杯",
+      "en": "Umemizuki Hai"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-28",
+    "start_time": "2027-01-28T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "名古屋",
+      "en": "Nagoya"
+    },
+    "distance": 1500,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-08",
     "organization": "jra",
     "country_code": "JP",
@@ -61130,6 +61598,110 @@
     }
   },
   {
+    "id": "2027-nar-local-14",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ヒロインズカップ",
+      "en": "Heroines Cup"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-31",
+    "start_time": "2027-01-31T10:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "帯広",
+      "en": "Obihiro"
+    },
+    "distance": 200,
+    "track_type": "banei",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-15",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "黒潮スプリンターズカップ",
+      "en": "Kuroshio Sprinters Cup"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-31",
+    "start_time": "2027-01-31T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "高知",
+      "en": "Kochi"
+    },
+    "distance": 1300,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-s3-04",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "報知オールスターカップ",
+      "en": "Hochi Allstar Cup"
+    },
+    "grade": "S3",
+    "date": "2027-02-03",
+    "start_time": "2027-02-03T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "川崎",
+      "en": "Kawasaki"
+    },
+    "distance": 2100,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-16",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ゴールドジュニア",
+      "en": "Gold Junior"
+    },
+    "grade": "local_grade",
+    "date": "2027-02-05",
+    "start_time": "2027-02-05T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "笠松",
+      "en": "Kasamatsu"
+    },
+    "distance": 1580,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-10",
     "organization": "jra",
     "country_code": "JP",
@@ -61177,6 +61749,110 @@
     "track_type": "turf",
     "sex_constraint": "none",
     "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-17",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "翔雲賞",
+      "en": "Shoun Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-02-07",
+    "start_time": "2027-02-07T10:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "帯広",
+      "en": "Obihiro"
+    },
+    "distance": 200,
+    "track_type": "banei",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-02",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "クイーン賞",
+      "en": "Queen Sho"
+    },
+    "grade": "Jpn3",
+    "date": "2027-02-10",
+    "start_time": "2027-02-10T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "船橋",
+      "en": "Funabashi"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-18",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "兵庫ウインターカップ",
+      "en": "Hyogo Winter Cup"
+    },
+    "grade": "local_grade",
+    "date": "2027-02-11",
+    "start_time": "2027-02-11T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "姫路",
+      "en": "Himeji"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-03",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "佐賀記念",
+      "en": "Saga Kinen"
+    },
+    "grade": "Jpn3",
+    "date": "2027-02-11",
+    "start_time": "2027-02-11T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "佐賀",
+      "en": "Saga"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
     "handicap": {
       "code": "set_weight",
       "ja": "別定",
@@ -61285,6 +61961,136 @@
     "track_type": "turf",
     "sex_constraint": "none",
     "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-19",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "黒ユリ賞",
+      "en": "Kuroyuri Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-02-14",
+    "start_time": "2027-02-14T10:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "帯広",
+      "en": "Obihiro"
+    },
+    "distance": 200,
+    "track_type": "banei",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-20",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "だるま夕日賞",
+      "en": "Daruma Yuhi Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-02-14",
+    "start_time": "2027-02-14T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "高知",
+      "en": "Kochi"
+    },
+    "distance": 1600,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-04",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "雲取賞",
+      "en": "Kumotori Sho"
+    },
+    "grade": "Jpn3",
+    "date": "2027-02-17",
+    "start_time": "2027-02-17T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-21",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ブルーリボンマイル",
+      "en": "Blue Ribbon Mile"
+    },
+    "grade": "local_grade",
+    "date": "2027-02-18",
+    "start_time": "2027-02-18T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "笠松",
+      "en": "Kasamatsu"
+    },
+    "distance": 1580,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-22",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "兵庫ユースカップ",
+      "en": "Hyogo Youth Cup"
+    },
+    "grade": "local_grade",
+    "date": "2027-02-18",
+    "start_time": "2027-02-18T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "姫路",
+      "en": "Himeji"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
     "handicap": {
       "code": "set_weight",
       "ja": "別定",
@@ -61401,6 +62207,188 @@
     }
   },
   {
+    "id": "2027-nar-local-23",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "チャンピオンカップ",
+      "en": "Champion Cup"
+    },
+    "grade": "local_grade",
+    "date": "2027-02-21",
+    "start_time": "2027-02-21T10:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "帯広",
+      "en": "Obihiro"
+    },
+    "distance": 200,
+    "track_type": "banei",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-24",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "レジーナディンヴェルノ賞",
+      "en": "Regina d'Inverno Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-02-21",
+    "start_time": "2027-02-21T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "高知",
+      "en": "Kochi"
+    },
+    "distance": 1900,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-05",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "かきつばた記念",
+      "en": "Kakitsubata Kinen"
+    },
+    "grade": "Jpn3",
+    "date": "2027-02-23",
+    "start_time": "2027-02-23T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "名古屋",
+      "en": "Nagoya"
+    },
+    "distance": 1500,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-25",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "兵庫若駒賞",
+      "en": "Hyogo Wakakoma Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-02-23",
+    "start_time": "2027-02-23T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "姫路",
+      "en": "Himeji"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-s2-02",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ユングフラウ賞",
+      "en": "Jungfrau Sho"
+    },
+    "grade": "S2",
+    "date": "2027-02-24",
+    "start_time": "2027-02-24T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "浦和",
+      "en": "Urawa"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-26",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "スプリングカップ",
+      "en": "Spring Cup"
+    },
+    "grade": "local_grade",
+    "date": "2027-02-25",
+    "start_time": "2027-02-25T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "名古屋",
+      "en": "Nagoya"
+    },
+    "distance": 1700,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-27",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "たんぽぽ賞",
+      "en": "Tampopo Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-02-25",
+    "start_time": "2027-02-25T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "佐賀",
+      "en": "Saga"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-16",
     "organization": "jra",
     "country_code": "JP",
@@ -61482,6 +62470,84 @@
     }
   },
   {
+    "id": "2027-nar-local-28",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "御厨人窟賞",
+      "en": "Mikurado Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-02-28",
+    "start_time": "2027-02-28T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "高知",
+      "en": "Kochi"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-29",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ジュニアグローリー",
+      "en": "Junior Glory"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-03",
+    "start_time": "2027-03-03T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "笠松",
+      "en": "Kasamatsu"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-s3-05",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ネクストスター東日本",
+      "en": "Next Star Higashinihon"
+    },
+    "grade": "S3",
+    "date": "2027-03-03",
+    "start_time": "2027-03-03T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "川崎",
+      "en": "Kawasaki"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g2-07",
     "organization": "jra",
     "country_code": "JP",
@@ -61536,6 +62602,84 @@
     }
   },
   {
+    "id": "2027-nar-local-30",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ポプラ賞",
+      "en": "Poplar Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-07",
+    "start_time": "2027-03-07T10:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "帯広",
+      "en": "Obihiro"
+    },
+    "distance": 200,
+    "track_type": "banei",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-31",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "土佐春花賞",
+      "en": "Tosa Shunka Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-07",
+    "start_time": "2027-03-07T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "高知",
+      "en": "Kochi"
+    },
+    "distance": 1300,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-32",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "飛燕賞",
+      "en": "Hien Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-07",
+    "start_time": "2027-03-07T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "佐賀",
+      "en": "Saga"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-17",
     "organization": "jra",
     "country_code": "JP",
@@ -61556,6 +62700,136 @@
     "track_type": "turf",
     "sex_constraint": "filly_and_mare",
     "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-33",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "スプリングカップ",
+      "en": "Spring Cup"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-08",
+    "start_time": "2027-03-08T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "水沢",
+      "en": "Mizusawa"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn2-01",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ダイオライト記念",
+      "en": "Diolite Kinen"
+    },
+    "grade": "Jpn2",
+    "date": "2027-03-10",
+    "start_time": "2027-03-10T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "船橋",
+      "en": "Funabashi"
+    },
+    "distance": 2400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-34",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "若草賞土古記念",
+      "en": "Wakakusa Sho Donko Kinen"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-11",
+    "start_time": "2027-03-11T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "名古屋",
+      "en": "Nagoya"
+    },
+    "distance": 1500,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-35",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "白鷺賞",
+      "en": "Hakuro Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-11",
+    "start_time": "2027-03-11T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "姫路",
+      "en": "Himeji"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-s3-06",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "フジノウェーブ記念",
+      "en": "Fujino Wave Kinen"
+    },
+    "grade": "S3",
+    "date": "2027-03-11",
+    "start_time": "2027-03-11T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
     "handicap": {
       "code": "set_weight",
       "ja": "別定",
@@ -61644,6 +62918,188 @@
     }
   },
   {
+    "id": "2027-nar-local-37",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "駒形賞",
+      "en": "Komagata Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-14",
+    "start_time": "2027-03-14T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "水沢",
+      "en": "Mizusawa"
+    },
+    "distance": 1600,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-36",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "イレネー記念",
+      "en": "Irene Kinen"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-14",
+    "start_time": "2027-03-14T10:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "帯広",
+      "en": "Obihiro"
+    },
+    "distance": 200,
+    "track_type": "banei",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-38",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "九州クラウン",
+      "en": "Kyushu Crown"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-14",
+    "start_time": "2027-03-14T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "佐賀",
+      "en": "Saga"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-s1-01",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "桜花賞",
+      "en": "Oka Sho"
+    },
+    "grade": "S1",
+    "date": "2027-03-17",
+    "start_time": "2027-03-17T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "浦和",
+      "en": "Urawa"
+    },
+    "distance": 1500,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-06",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "黒船賞",
+      "en": "Kurofune Sho"
+    },
+    "grade": "Jpn3",
+    "date": "2027-03-17",
+    "start_time": "2027-03-17T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "高知",
+      "en": "Kochi"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-39",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "2027年金沢競馬開幕記念",
+      "en": "2027 Kanazawa Keiba Kaimaku Kinen"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-18",
+    "start_time": "2027-03-18T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "金沢",
+      "en": "Kanazawa"
+    },
+    "distance": 1500,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-40",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "マーチカップ",
+      "en": "March Cup"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-18",
+    "start_time": "2027-03-18T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "笠松",
+      "en": "Kasamatsu"
+    },
+    "distance": 1580,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-18",
     "organization": "jra",
     "country_code": "JP",
@@ -61725,6 +63181,32 @@
     }
   },
   {
+    "id": "2027-nar-local-41",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ばんえい記念",
+      "en": "Banei Kinen"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-21",
+    "start_time": "2027-03-21T10:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "帯広",
+      "en": "Obihiro"
+    },
+    "distance": 200,
+    "track_type": "banei",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-20",
     "organization": "jra",
     "country_code": "JP",
@@ -61745,6 +63227,110 @@
     "track_type": "turf",
     "sex_constraint": "filly_and_mare",
     "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-42",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "あやめ賞",
+      "en": "Ayame Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-22",
+    "start_time": "2027-03-22T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "水沢",
+      "en": "Mizusawa"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn2-02",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "京浜盃",
+      "en": "Keihin Hai"
+    },
+    "grade": "Jpn2",
+    "date": "2027-03-24",
+    "start_time": "2027-03-24T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 1700,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-43",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ネクストスター中日本",
+      "en": "Next Star Nakanihon"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-25",
+    "start_time": "2027-03-25T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "名古屋",
+      "en": "Nagoya"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-44",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ネクストスター西日本",
+      "en": "Next Star Nishinihon"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-25",
+    "start_time": "2027-03-25T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "園田",
+      "en": "Sonoda"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
     "handicap": {
       "code": "set_weight",
       "ja": "別定",
@@ -61861,6 +63447,110 @@
     }
   },
   {
+    "id": "2027-nar-local-45",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "白嶺賞",
+      "en": "Hakurei Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-28",
+    "start_time": "2027-03-28T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "水沢",
+      "en": "Mizusawa"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-46",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "尾山御坊賞",
+      "en": "Oyama Gobo Sho"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-28",
+    "start_time": "2027-03-28T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "金沢",
+      "en": "Kanazawa"
+    },
+    "distance": 1700,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-47",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "はがくれ大賞典",
+      "en": "Hagakure Daishoten"
+    },
+    "grade": "local_grade",
+    "date": "2027-03-28",
+    "start_time": "2027-03-28T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "佐賀",
+      "en": "Saga"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-s1-02",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "京成盃グランドマイラーズ",
+      "en": "Keisei Hai Grand Milers"
+    },
+    "grade": "S1",
+    "date": "2027-03-31",
+    "start_time": "2027-03-31T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "船橋",
+      "en": "Funabashi"
+    },
+    "distance": 1600,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-24",
     "organization": "jra",
     "country_code": "JP",
@@ -61943,6 +63633,58 @@
     }
   },
   {
+    "id": "2027-nar-jpn1-01",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "川崎記念",
+      "en": "Kawasaki Kinen"
+    },
+    "grade": "Jpn1",
+    "date": "2027-04-07",
+    "start_time": "2027-04-07T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "川崎",
+      "en": "Kawasaki"
+    },
+    "distance": 2100,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-07",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "兵庫女王盃",
+      "en": "Hyogo Jo-o Hai"
+    },
+    "grade": "Jpn3",
+    "date": "2027-04-08",
+    "start_time": "2027-04-08T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "園田",
+      "en": "Sonoda"
+    },
+    "distance": 1870,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g2-14",
     "organization": "jra",
     "country_code": "JP",
@@ -62022,6 +63764,32 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-08",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "東京スプリント",
+      "en": "Tokyo Sprint"
+    },
+    "grade": "Jpn3",
+    "date": "2027-04-14",
+    "start_time": "2027-04-14T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 1200,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
     }
   },
   {
@@ -62216,6 +63984,32 @@
     }
   },
   {
+    "id": "2027-nar-jpn1-02",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "羽田盃",
+      "en": "Haneda Hai"
+    },
+    "grade": "Jpn1",
+    "date": "2027-04-29",
+    "start_time": "2027-04-29T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g2-18",
     "organization": "jra",
     "country_code": "JP",
@@ -62298,6 +64092,84 @@
     }
   },
   {
+    "id": "2027-nar-jpn2-03",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "名古屋グランプリ",
+      "en": "Nagoya Grand Prix"
+    },
+    "grade": "Jpn2",
+    "date": "2027-05-03",
+    "start_time": "2027-05-03T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "名古屋",
+      "en": "Nagoya"
+    },
+    "distance": 2100,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn1-03",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "かしわ記念",
+      "en": "Kashiwa Kinen"
+    },
+    "grade": "Jpn1",
+    "date": "2027-05-04",
+    "start_time": "2027-05-04T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "船橋",
+      "en": "Funabashi"
+    },
+    "distance": 1600,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-nar-jpn2-04",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "兵庫チャンピオンシップ",
+      "en": "Hyogo Championship"
+    },
+    "grade": "Jpn2",
+    "date": "2027-05-05",
+    "start_time": "2027-05-05T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "園田",
+      "en": "Sonoda"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-28",
     "organization": "jra",
     "country_code": "JP",
@@ -62376,6 +64248,32 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-nar-jpn2-05",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "エンプレス杯",
+      "en": "Empress Hai"
+    },
+    "grade": "Jpn2",
+    "date": "2027-05-12",
+    "start_time": "2027-05-12T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "川崎",
+      "en": "Kawasaki"
+    },
+    "distance": 2100,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
     }
   },
   {
@@ -62512,6 +64410,32 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-nar-local-48",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "オグリキャップ記念",
+      "en": "Oguri Cap Kinen"
+    },
+    "grade": "local_grade",
+    "date": "2027-05-27",
+    "start_time": "2027-05-27T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "笠松",
+      "en": "Kasamatsu"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
     }
   },
   {
@@ -62652,6 +64576,32 @@
     }
   },
   {
+    "id": "2027-nar-jpn1-04",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "東京ダービー",
+      "en": "Tokyo Derby"
+    },
+    "grade": "Jpn1",
+    "date": "2027-06-09",
+    "start_time": "2027-06-09T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-jg3-03",
     "organization": "jra",
     "country_code": "JP",
@@ -62707,6 +64657,32 @@
     }
   },
   {
+    "id": "2027-nar-jpn2-06",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "関東オークス",
+      "en": "Kanto Oaks"
+    },
+    "grade": "Jpn2",
+    "date": "2027-06-16",
+    "start_time": "2027-06-16T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "川崎",
+      "en": "Kawasaki"
+    },
+    "distance": 2100,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-33",
     "organization": "jra",
     "country_code": "JP",
@@ -62752,6 +64728,32 @@
     },
     "distance": 1600,
     "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn1-05",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "さきたま杯",
+      "en": "Sakitama Hai"
+    },
+    "grade": "Jpn1",
+    "date": "2027-06-23",
+    "start_time": "2027-06-23T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "浦和",
+      "en": "Urawa"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
     "sex_constraint": "none",
     "age_constraint": "3yo_and_up",
     "handicap": {
@@ -62815,6 +64817,32 @@
     }
   },
   {
+    "id": "2027-nar-jpn1-06",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "帝王賞",
+      "en": "Teio Sho"
+    },
+    "grade": "Jpn1",
+    "date": "2027-06-30",
+    "start_time": "2027-06-30T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-jra-jg3-04",
     "organization": "jra",
     "country_code": "JP",
@@ -62861,6 +64889,32 @@
     "distance": 1200,
     "track_type": "turf",
     "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-09",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "スパーキングレディーカップ",
+      "en": "Sparking Lady Cup"
+    },
+    "grade": "Jpn3",
+    "date": "2027-07-07",
+    "start_time": "2027-07-07T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "川崎",
+      "en": "Kawasaki"
+    },
+    "distance": 1600,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
     "age_constraint": "3yo_and_up",
     "handicap": {
       "code": "set_weight",
@@ -62947,6 +65001,32 @@
       "code": "handicap",
       "ja": "ハンデ",
       "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-10",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "マーキュリーカップ",
+      "en": "Mercury Cup"
+    },
+    "grade": "Jpn3",
+    "date": "2027-07-19",
+    "start_time": "2027-07-19T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "盛岡",
+      "en": "Morioka"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
     }
   },
   {
@@ -63139,6 +65219,58 @@
     }
   },
   {
+    "id": "2027-nar-jpn3-11",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "クラスターカップ",
+      "en": "Cluster Cup"
+    },
+    "grade": "Jpn3",
+    "date": "2027-08-11",
+    "start_time": "2027-08-11T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "盛岡",
+      "en": "Morioka"
+    },
+    "distance": 1200,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-12",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "北海道スプリントカップ",
+      "en": "Hokkaido Sprint Cup"
+    },
+    "grade": "Jpn3",
+    "date": "2027-08-12",
+    "start_time": "2027-08-12T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "門別",
+      "en": "Mombetsu"
+    },
+    "distance": 1200,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g2-21",
     "organization": "jra",
     "country_code": "JP",
@@ -63247,6 +65379,32 @@
     }
   },
   {
+    "id": "2027-nar-jpn3-13",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ブリーダーズゴールドカップ",
+      "en": "Breeders' Gold Cup"
+    },
+    "grade": "Jpn3",
+    "date": "2027-08-26",
+    "start_time": "2027-08-26T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "門別",
+      "en": "Mombetsu"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-52",
     "organization": "jra",
     "country_code": "JP",
@@ -63298,6 +65456,58 @@
       "code": "special_weight",
       "ja": "馬齢",
       "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn2-07",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "不来方賞",
+      "en": "Kozukata Sho"
+    },
+    "grade": "Jpn2",
+    "date": "2027-08-31",
+    "start_time": "2027-08-31T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "盛岡",
+      "en": "Morioka"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-14",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "サマーチャンピオン",
+      "en": "Summer Champion"
+    },
+    "grade": "Jpn3",
+    "date": "2027-09-02",
+    "start_time": "2027-09-02T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "佐賀",
+      "en": "Saga"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
     }
   },
   {
@@ -63571,6 +65781,58 @@
     }
   },
   {
+    "id": "2027-nar-jpn3-15",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "白山大賞典",
+      "en": "Hakusan Daishoten"
+    },
+    "grade": "Jpn3",
+    "date": "2027-09-22",
+    "start_time": "2027-09-22T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "金沢",
+      "en": "Kanazawa"
+    },
+    "distance": 2100,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-16",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "オーバルスプリント",
+      "en": "Oval Sprint"
+    },
+    "grade": "Jpn3",
+    "date": "2027-09-23",
+    "start_time": "2027-09-23T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "浦和",
+      "en": "Urawa"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-56",
     "organization": "jra",
     "country_code": "JP",
@@ -63626,6 +65888,58 @@
     }
   },
   {
+    "id": "2027-nar-jpn2-08",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "日本テレビ盃",
+      "en": "Nippon TV Hai"
+    },
+    "grade": "Jpn2",
+    "date": "2027-09-29",
+    "start_time": "2027-09-29T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "船橋",
+      "en": "Funabashi"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-17",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "マリーンカップ",
+      "en": "Marine Cup"
+    },
+    "grade": "Jpn3",
+    "date": "2027-09-30",
+    "start_time": "2027-09-30T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "船橋",
+      "en": "Funabashi"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g2-29",
     "organization": "jra",
     "country_code": "JP",
@@ -63671,6 +65985,84 @@
     },
     "distance": 2400,
     "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn2-09",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "レディスプレリュード",
+      "en": "Ladies Prelude"
+    },
+    "grade": "Jpn2",
+    "date": "2027-10-05",
+    "start_time": "2027-10-05T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn1-07",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ジャパンダートクラシック",
+      "en": "Japan Dirt Classic"
+    },
+    "grade": "Jpn1",
+    "date": "2027-10-06",
+    "start_time": "2027-10-06T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-nar-jpn2-10",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "東京盃",
+      "en": "Tokyo Hai"
+    },
+    "grade": "Jpn2",
+    "date": "2027-10-07",
+    "start_time": "2027-10-07T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 1200,
+    "track_type": "dirt",
     "sex_constraint": "none",
     "age_constraint": "3yo_and_up",
     "handicap": {
@@ -63779,6 +66171,32 @@
     },
     "distance": 1400,
     "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn1-08",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "マイルチャンピオンシップ南部杯",
+      "en": "Mile Championship Nambu Hai"
+    },
+    "grade": "Jpn1",
+    "date": "2027-10-11",
+    "start_time": "2027-10-11T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "盛岡",
+      "en": "Morioka"
+    },
+    "distance": 1600,
+    "track_type": "dirt",
     "sex_constraint": "none",
     "age_constraint": "3yo_and_up",
     "handicap": {
@@ -63898,6 +66316,32 @@
     }
   },
   {
+    "id": "2027-nar-jpn3-18",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "エーデルワイス賞",
+      "en": "Edelweiss Sho"
+    },
+    "grade": "Jpn3",
+    "date": "2027-10-28",
+    "start_time": "2027-10-28T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "門別",
+      "en": "Mombetsu"
+    },
+    "distance": 1200,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-59",
     "organization": "jra",
     "country_code": "JP",
@@ -63950,6 +66394,110 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-nar-jpn1-09",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "JBCレディスクラシック",
+      "en": "JBC Ladies' Classic"
+    },
+    "grade": "Jpn1",
+    "date": "2027-11-03",
+    "start_time": "2027-11-03T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-nar-jpn1-10",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "JBCスプリント",
+      "en": "JBC Sprint"
+    },
+    "grade": "Jpn1",
+    "date": "2027-11-03",
+    "start_time": "2027-11-03T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 1200,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-nar-jpn1-11",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "JBCクラシック",
+      "en": "JBC Classic"
+    },
+    "grade": "Jpn1",
+    "date": "2027-11-03",
+    "start_time": "2027-11-03T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-19",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "JBC2歳優駿",
+      "en": "JBC Nisai Yushun"
+    },
+    "grade": "Jpn3",
+    "date": "2027-11-03",
+    "start_time": "2027-11-03T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "門別",
+      "en": "Mombetsu"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
     }
   },
   {
@@ -64225,6 +66773,58 @@
     }
   },
   {
+    "id": "2027-nar-jpn2-11",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "浦和記念",
+      "en": "Urawa Kinen"
+    },
+    "grade": "Jpn2",
+    "date": "2027-11-23",
+    "start_time": "2027-11-23T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "浦和",
+      "en": "Urawa"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn2-12",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ジャパンジュニアグランプリ",
+      "en": "Japan Junior Grand Prix"
+    },
+    "grade": "Jpn2",
+    "date": "2027-11-25",
+    "start_time": "2027-11-25T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "園田",
+      "en": "Sonoda"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-63",
     "organization": "jra",
     "country_code": "JP",
@@ -64471,6 +67071,32 @@
     }
   },
   {
+    "id": "2027-nar-jpn1-12",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "全日本2歳優駿",
+      "en": "Zen-Nippon Nisai Yushun"
+    },
+    "grade": "Jpn1",
+    "date": "2027-12-15",
+    "start_time": "2027-12-15T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "川崎",
+      "en": "Kawasaki"
+    },
+    "distance": 1600,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-68",
     "organization": "jra",
     "country_code": "JP",
@@ -64523,6 +67149,58 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-20",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "ゴールドトロフィー",
+      "en": "Gold Trophy"
+    },
+    "grade": "Jpn3",
+    "date": "2027-12-22",
+    "start_time": "2027-12-22T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "園田",
+      "en": "Sonoda"
+    },
+    "distance": 1400,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-jpn3-21",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "名古屋大賞典",
+      "en": "Nagoya Daishoten"
+    },
+    "grade": "Jpn3",
+    "date": "2027-12-23",
+    "start_time": "2027-12-23T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "名古屋",
+      "en": "Nagoya"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
     }
   },
   {
@@ -64630,6 +67308,32 @@
     "track_type": "turf",
     "sex_constraint": "colt_and_filly",
     "age_constraint": "2yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-nar-g1-01",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "東京大賞典",
+      "en": "Tokyo Daishoten"
+    },
+    "grade": "G1",
+    "date": "2027-12-29",
+    "start_time": "2027-12-29T11:05:00.000Z",
+    "is_time_confirmed": false,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
     "handicap": {
       "code": "weight_for_age",
       "ja": "定量",

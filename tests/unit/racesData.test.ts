@@ -78,17 +78,23 @@ describe('public/data/races.json integrity check', () => {
     const jra2026 = jraRaces.filter((r) => r.date.startsWith('2026-'));
     const jra2027 = jraRaces.filter((r) => r.date.startsWith('2027-'));
     const narRaces = races.filter((r) => r.organization === 'nar');
+    const nar2026 = narRaces.filter((r) => r.date.startsWith('2026-'));
+    const nar2027 = narRaces.filter((r) => r.date.startsWith('2027-'));
     const franceRaces = races.filter((r) => r.organization === 'france_galop');
 
     expect(jra2026.length).toBe(140);
     expect(jra2027.length).toBe(140);
     expect(jraRaces.length).toBe(280);
-    expect(narRaces.length).toBe(344);
+    expect(nar2026.length).toBe(344);
+    expect(nar2027.length).toBe(104);
+    expect(narRaces.length).toBe(448);
     expect(franceRaces.length).toBe(121);
 
     // ばんえい競馬の検証
     const baneiRaces = races.filter((r) => r.track_type === 'banei');
-    expect(baneiRaces.length).toBe(27);
+    expect(baneiRaces.filter((r) => r.date.startsWith('2026-')).length).toBe(27);
+    expect(baneiRaces.filter((r) => r.date.startsWith('2027-')).length).toBe(9);
+    expect(baneiRaces.length).toBe(36);
     for (const r of baneiRaces) {
       expect(r.course.ja).toBe('帯広');
       expect(r.course.en).toBe('Obihiro');
@@ -112,7 +118,7 @@ describe('public/data/races.json integrity check', () => {
     expect(australiaRaces.filter((r) => r.grade === 'G3').length).toBe(174);
   });
 
-  it('2027年度のJRA重賞データ（races-2027.json / index.json）が公式番組仕様に準拠していること (Issue #328)', () => {
+  it('2027年度のJRA・NAR重賞データ（races-2027.json / index.json）が公式番組仕様に準拠していること (Issue #328, #337)', () => {
     const shard2027Path = path.resolve(process.cwd(), 'public/data/races-2027.json');
     const indexPath = path.resolve(process.cwd(), 'public/data/index.json');
     expect(fs.existsSync(shard2027Path)).toBe(true);
@@ -121,10 +127,12 @@ describe('public/data/races.json integrity check', () => {
     const races2027 = JSON.parse(fs.readFileSync(shard2027Path, 'utf-8')) as Race[];
     const indexData = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
 
-    expect(races2027).toHaveLength(140);
+    expect(races2027).toHaveLength(244);
+    expect(races2027.filter((r) => r.organization === 'jra')).toHaveLength(140);
+    expect(races2027.filter((r) => r.organization === 'nar')).toHaveLength(104);
     expect(indexData.yearCounts['2026']).toBe(1681);
-    expect(indexData.yearCounts['2027']).toBe(140);
-    expect(indexData.totalRaces).toBe(1821);
+    expect(indexData.yearCounts['2027']).toBe(244);
+    expect(indexData.totalRaces).toBe(1925);
 
     // 未来年度のため全件未確定・winner未設定（空値原則）、リステッド(L)除外
     for (const r of races2027) {
@@ -172,5 +180,31 @@ describe('public/data/races.json integrity check', () => {
       const target = races2027.find((r) => r.name.ja === pendingName);
       expect(target?.grade, `${pendingName} should remain G3 until approved`).toBe('G3');
     }
+
+    // 2027年度 NAR 主要変更・ダートグレード検証 (Issue #337)
+    const jbcClassic = races2027.find((r) => r.name.ja === 'JBCクラシック');
+    expect(jbcClassic?.date).toBe('2027-11-03');
+    expect(jbcClassic?.course.ja).toBe('大井');
+    expect(jbcClassic?.grade).toBe('Jpn1');
+
+    const jbc2yo = races2027.find((r) => r.name.ja === 'JBC2歳優駿');
+    expect(jbc2yo?.date).toBe('2027-11-03');
+    expect(jbc2yo?.course.ja).toBe('門別');
+    expect(jbc2yo?.grade).toBe('Jpn3');
+
+    const oguri = races2027.find((r) => r.name.ja === 'オグリキャップ記念');
+    expect(oguri?.date).toBe('2027-05-27');
+    expect(oguri?.course.ja).toBe('笠松');
+    expect(oguri?.grade).toBe('local_grade');
+
+    const jpnJrGp = races2027.find((r) => r.name.ja === 'ジャパンジュニアグランプリ');
+    expect(jpnJrGp?.date).toBe('2027-11-25');
+    expect(jpnJrGp?.course.ja).toBe('園田');
+    expect(jpnJrGp?.grade).toBe('Jpn2');
+
+    const goldTrophy = races2027.find((r) => r.name.ja === 'ゴールドトロフィー');
+    expect(goldTrophy?.date).toBe('2027-12-22');
+    expect(goldTrophy?.course.ja).toBe('園田');
+    expect(goldTrophy?.grade).toBe('Jpn3');
   });
 });

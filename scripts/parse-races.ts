@@ -3,7 +3,10 @@ import path from 'node:path';
 import { ensureJraIcs } from './lib/jra-calendar';
 import {
   parseNarScheduleHtml,
+  parseNarDirtGradeScheduleHtml,
+  mergeNarSchedules,
   fetchNarScheduleHtml,
+  fetchNarDirtGradeScheduleHtml,
 } from './lib/nar-schedule';
 import { loadFranceRaceMaster, getFranceRaces } from './lib/france-races';
 import { loadUkRaceMaster, getUkRaces } from './lib/uk-races';
@@ -1205,24 +1208,49 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
   };
 }
 
-  // --- Process 2026 NAR & Overseas Races ---
-  if (years.includes(2026)) {
-    const narYear = 2026;
-    console.log('Fetching and merging NAR races...');
+  // --- Process NAR Races (Multi-year) ---
+  for (const narYear of years) {
+    console.log(`[NAR ${narYear}] Fetching and merging NAR races...`);
     let narHtml: string;
-    const narFixturePath = path.join(rootDir, 'tests', 'fixtures', 'nar_schedule_2026.html');
-    if (fs.existsSync(narFixturePath)) {
-      console.log(`[NAR Schedule] Using cached schedule: ${narFixturePath}`);
+    const narFixturePath = path.join(rootDir, 'tests', 'fixtures', `nar_schedule_${narYear}.html`);
+    if (!force && fs.existsSync(narFixturePath)) {
+      console.log(`[NAR ${narYear}] Using cached schedule: ${narFixturePath}`);
       narHtml = fs.readFileSync(narFixturePath, 'utf8');
     } else {
-      console.log('[NAR Schedule] Fetching live schedule from keiba.go.jp...');
+      console.log(`[NAR ${narYear}] Fetching live schedule from keiba.go.jp...`);
       narHtml = await fetchNarScheduleHtml(narYear);
+      if (fs.existsSync(path.dirname(narFixturePath))) {
+        fs.writeFileSync(narFixturePath, narHtml, 'utf8');
+      }
     }
 
-    const narRaces = parseNarScheduleHtml(narHtml, narYear);
+    let narRacelistHtml = '';
+    const narRacelistFixturePath = path.join(rootDir, 'tests', 'fixtures', `nar_racelist_${narYear}.html`);
+    if (!force && fs.existsSync(narRacelistFixturePath)) {
+      console.log(`[NAR ${narYear}] Using cached dirt grade racelist: ${narRacelistFixturePath}`);
+      narRacelistHtml = fs.readFileSync(narRacelistFixturePath, 'utf8');
+    } else {
+      try {
+        console.log(`[NAR ${narYear}] Fetching live dirt grade racelist from keiba.go.jp...`);
+        narRacelistHtml = await fetchNarDirtGradeScheduleHtml(narYear);
+        if (fs.existsSync(path.dirname(narRacelistFixturePath))) {
+          fs.writeFileSync(narRacelistFixturePath, narRacelistHtml, 'utf8');
+        }
+      } catch (err) {
+        console.warn(`[NAR ${narYear}] Dirt grade racelist unavailable: ${(err as Error).message}`);
+      }
+    }
+
+    const primaryNarRaces = parseNarScheduleHtml(narHtml, narYear);
+    const dirtGradeNarRaces = narRacelistHtml ? parseNarDirtGradeScheduleHtml(narRacelistHtml, narYear) : [];
+    const narRaces = mergeNarSchedules(primaryNarRaces, dirtGradeNarRaces);
     const narGradeSeqCount: Record<string, number> = {};
 
     for (const nar of narRaces) {
+      if (/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(nar.name.en)) {
+        throw new Error(`English NAR race name contains Japanese characters: "${nar.name.en}" for race "${nar.name.ja}"`);
+      }
+
       const gradeIdKey = narGradeToIdKey(nar.grade);
       narGradeSeqCount[gradeIdKey] = (narGradeSeqCount[gradeIdKey] || 0) + 1;
       const seqStr = String(narGradeSeqCount[gradeIdKey]).padStart(2, '0');
@@ -1265,7 +1293,11 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
 
       racesOutput.push(raceItem);
     }
-    console.log(`Merged ${narRaces.length} NAR races into races output.`);
+    console.log(`[NAR ${narYear}] Merged ${narRaces.length} NAR races (schedule: ${primaryNarRaces.length}, dirtgrade: ${dirtGradeNarRaces.length}).`);
+  }
+
+  // --- Process 2026 Overseas Races ---
+  if (years.includes(2026)) {
 
     // --- Process France Races ---
     console.log('Loading and merging France races...');

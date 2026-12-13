@@ -194,7 +194,9 @@ describe('France Races Pipeline and Master Data (Issue #65)', () => {
     expect(jraRaces.filter((r) => r.date.startsWith('2026-'))).toHaveLength(140);
     expect(jraRaces.filter((r) => r.date.startsWith('2027-'))).toHaveLength(140);
     expect(jraRaces).toHaveLength(280);
-    expect(narRaces).toHaveLength(344);
+    expect(narRaces.filter((r) => r.date.startsWith('2026-'))).toHaveLength(344);
+    expect(narRaces.filter((r) => r.date.startsWith('2027-'))).toHaveLength(104);
+    expect(narRaces).toHaveLength(448);
     expect(franceRaces).toHaveLength(121);
 
     expect(jraRaces.every((r) => r.country_code === 'JP')).toBe(true);

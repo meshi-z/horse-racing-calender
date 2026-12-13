@@ -8,6 +8,8 @@ import {
   normalizeNarCourse,
   normalizeNarEligibility,
   parseNarScheduleHtml,
+  parseNarDirtGradeScheduleHtml,
+  mergeNarSchedules,
 } from '../../scripts/lib/nar-schedule';
 import { kanaToHepburn, romanizeJapaneseRaceName } from '../../scripts/lib/hepburn';
 
@@ -53,6 +55,10 @@ describe('NAR Race Master (nar_race_master.json)', () => {
     expect(master.races['ビューチフルドリーマーカップ']).toBe('Beautiful Dreamer Cup');
     expect(master.races['レジーナディンヴェルノ賞']).toBe("Regina d'Inverno Sho");
     expect(master.races['ル・プランタン賞']).toBe('Le Printemps Sho');
+    expect(master.races['ジャパンジュニアグランプリ']).toBe('Japan Junior Grand Prix');
+    expect(master.races['ゴールドトロフィー']).toBe('Gold Trophy');
+    expect(master.races['2027年金沢競馬開幕記念']).toBe('2027 Kanazawa Keiba Kaimaku Kinen');
+    expect(master.races['尾山御坊賞']).toBe('Oyama Gobo Sho');
   });
 });
 
@@ -321,6 +327,68 @@ describe('NAR Schedule Parser (nar-schedule.ts)', () => {
       expect(turfRaces.length).toBeGreaterThan(0);
       for (const turf of turfRaces) {
         expect(turf.course.ja).toBe('盛岡');
+      }
+    });
+  });
+
+  describe('parseNarDirtGradeScheduleHtml & mergeNarSchedules (2027 NAR)', () => {
+    it('nar_racelist_2027.html からJRA主催重賞を除外し、NAR主催47競走のみを抽出できること', () => {
+      const racelistHtml = fs.readFileSync(
+        path.join(rootDir, 'tests', 'fixtures', 'nar_racelist_2027.html'),
+        'utf8'
+      );
+      const dgRaces = parseNarDirtGradeScheduleHtml(racelistHtml, 2027);
+
+      expect(dgRaces).toHaveLength(47);
+      expect(dgRaces.some((r) => r.name.ja === 'フェブラリーステークス')).toBe(false);
+      expect(dgRaces.some((r) => r.name.ja === 'チャンピオンズカップ')).toBe(false);
+      expect(dgRaces.some((r) => r.name.ja === 'プロキオンステークス')).toBe(false);
+
+      const tokyoDaishoten = dgRaces.find((r) => r.name.ja === '東京大賞典');
+      expect(tokyoDaishoten?.date).toBe('2027-12-29');
+      expect(tokyoDaishoten?.grade).toBe('G1');
+      expect(tokyoDaishoten?.course.ja).toBe('大井');
+
+      const oguri = dgRaces.find((r) => r.name.ja === 'オグリキャップ記念');
+      expect(oguri?.date).toBe('2027-05-27');
+      expect(oguri?.grade).toBe('local_grade');
+      expect(oguri?.course.ja).toBe('笠松');
+      expect(oguri?.distance).toBe(1400);
+
+      const jpnJr = dgRaces.find((r) => r.name.ja === 'ジャパンジュニアグランプリ');
+      expect(jpnJr?.date).toBe('2027-11-25');
+      expect(jpnJr?.grade).toBe('Jpn2');
+      expect(jpnJr?.age_constraint).toBe('2yo');
+      expect(jpnJr?.name.en).toBe('Japan Junior Grand Prix');
+
+      const queenSho = dgRaces.find((r) => r.name.ja === 'クイーン賞');
+      expect(queenSho?.sex_constraint).toBe('filly_and_mare');
+
+      const empress = dgRaces.find((r) => r.name.ja === 'エンプレス杯');
+      expect(empress?.sex_constraint).toBe('filly_and_mare');
+    });
+
+    it('nar_schedule_2027.html (65件) と nar_racelist_2027.html (47件) を重複排除統合して104件になること', () => {
+      const scheduleHtml = fs.readFileSync(
+        path.join(rootDir, 'tests', 'fixtures', 'nar_schedule_2027.html'),
+        'utf8'
+      );
+      const racelistHtml = fs.readFileSync(
+        path.join(rootDir, 'tests', 'fixtures', 'nar_racelist_2027.html'),
+        'utf8'
+      );
+
+      const scheduleRaces = parseNarScheduleHtml(scheduleHtml, 2027);
+      const dgRaces = parseNarDirtGradeScheduleHtml(racelistHtml, 2027);
+      const merged = mergeNarSchedules(scheduleRaces, dgRaces);
+
+      expect(scheduleRaces).toHaveLength(65);
+      expect(dgRaces).toHaveLength(47);
+      expect(merged).toHaveLength(104);
+
+      for (const r of merged) {
+        expect(r.date).toMatch(/^2027-\d{2}-\d{2}$/);
+        expect(r.name.en).not.toMatch(/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/);
       }
     });
   });
