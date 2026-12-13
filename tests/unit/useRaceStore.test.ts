@@ -697,17 +697,52 @@ describe('useRaceStore & filterRaces', () => {
         expect(useRaceStore.getState().selectedYear).toBe(2026);
       });
 
-      it('setYearFromScroll はスクロール再発火なしで selectedYear のみ更新すること', () => {
+      it('キャッシュヒット時の setSelectedYear でも他年度のマージ済み races が消失しないこと (Issue #331)', async () => {
+        const race2026 = mockRaces[0];
+        const race2027: Race = {
+          ...mockRaces[0],
+          id: '2027-jra-g3-01',
+          date: '2027-01-05',
+          start_time: '2027-01-05T06:45:00.000Z',
+        };
+
         useRaceStore.setState({
           selectedYear: 2026,
-          currentYearMonth: { year: 2026, month: 10 },
+          availableYears: [2026, 2027],
+          loadedYears: [2026, 2027],
+          racesByYear: { 2026: [race2026], 2027: [race2027] },
+          races: [race2026, race2027],
+          viewMode: 'calendar',
         });
 
-        useRaceStore.getState().setYearFromScroll(2027);
+        await useRaceStore.getState().setSelectedYear(2027);
 
         expect(useRaceStore.getState().selectedYear).toBe(2027);
-        // currentYearMonth は変更されないこと
-        expect(useRaceStore.getState().currentYearMonth).toEqual({ year: 2026, month: 10 });
+        // カレンダーモードでは選択年(2027)のみ、タイムラインモードへ戻した際は2026+2027の両方が保持されていること
+        expect(selectFilteredRaces(useRaceStore.getState())).toHaveLength(1);
+        useRaceStore.setState({ viewMode: 'timeline' });
+        expect(selectFilteredRaces(useRaceStore.getState())).toHaveLength(2);
+      });
+
+      it('システム日時がサポート範囲外の年に goToCurrentMonth を呼んでも未対応年度へ遷移しないこと', async () => {
+        vi.useFakeTimers();
+        vi.setSystemTime(new Date('2028-01-15T00:00:00.000Z'));
+        try {
+          useRaceStore.setState({
+            selectedYear: 2027,
+            availableYears: [2026, 2027],
+            currentYearMonth: { year: 2027, month: 12 },
+            racesByYear: { 2026: [mockRaces[0]], 2027: [] },
+          });
+
+          useRaceStore.getState().goToCurrentMonth();
+          await vi.runAllTimersAsync();
+
+          expect(useRaceStore.getState().selectedYear).toBe(2026);
+          expect(new URLSearchParams(window.location.search).get('year')).toBeNull();
+        } finally {
+          vi.useRealTimers();
+        }
       });
 
       it('selectFilteredRaces は timeline 表示時に全ロード済みレースを返し、calendar 表示時に選択年で絞り込むこと', () => {
