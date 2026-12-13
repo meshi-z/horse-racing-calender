@@ -3,7 +3,11 @@ import path from 'node:path';
 import { ensureJraIcs } from './lib/jra-calendar';
 import {
   parseNarScheduleHtml,
+  parseNarDirtGradeScheduleHtml,
+  mergeNarSchedules,
   fetchNarScheduleHtml,
+  fetchNarDirtGradeScheduleHtml,
+  ensureNarHtml,
 } from './lib/nar-schedule';
 import { loadFranceRaceMaster, getFranceRaces } from './lib/france-races';
 import { loadUkRaceMaster, getUkRaces } from './lib/uk-races';
@@ -815,6 +819,7 @@ export function extractConfirmedRaceTimesMap(
   existingRaces: Array<{
     id: string;
     name?: { ja?: string };
+    course?: { ja?: string };
     date: string;
     start_time: string;
     is_time_confirmed?: boolean;
@@ -841,9 +846,15 @@ export function extractConfirmedRaceTimesMap(
         map.set(r.id, val);
       }
       if (r.name?.ja && r.date) {
+        if (r.course?.ja) {
+          map.set(`${r.date}_${r.course.ja}_${r.name.ja}`, val);
+        }
         map.set(`${r.date}_${r.name.ja}`, val);
       }
       if (r.name?.ja && r.original_date && r.original_date !== r.date) {
+        if (r.course?.ja) {
+          map.set(`${r.original_date}_${r.course.ja}_${r.name.ja}`, val);
+        }
         map.set(`${r.original_date}_${r.name.ja}`, val);
       }
     }
@@ -853,10 +864,10 @@ export function extractConfirmedRaceTimesMap(
 
 /**
  * 既存の races.json から勝ち馬（winner）情報を抽出し、
- * レース特定用キー（ID および "日付_レース名"）から引けるマップを構築する
+ * レース特定用キー（ID、"日付_競馬場_レース名"、"日付_レース名"）から引けるマップを構築する
  */
 export function extractRaceWinnersMap(
-  existingRaces: Array<{ id: string; name?: { ja?: string }; date?: string; winner?: RaceWinner }>
+  existingRaces: Array<{ id: string; name?: { ja?: string }; course?: { ja?: string }; date?: string; winner?: RaceWinner }>
 ): Map<string, RaceWinner> {
   const map = new Map<string, RaceWinner>();
   for (const r of existingRaces) {
@@ -865,11 +876,93 @@ export function extractRaceWinnersMap(
         map.set(r.id, r.winner);
       }
       if (r.name?.ja && r.date) {
+        if (r.course?.ja) {
+          map.set(`${r.date}_${r.course.ja}_${r.name.ja}`, r.winner);
+        }
         map.set(`${r.date}_${r.name.ja}`, r.winner);
       }
     }
   }
   return map;
+}
+
+/**
+ * 動的採番ID（例: 2027-nar-local-48）がスケジュール追補等で別レースにずれた際の誤引き継ぎを防ぐため、
+ * 旧レコードと新レコードが同一レースかを検証する
+ */
+export function isCompatibleExistingRace(
+  existing: { date: string; original_date?: string; name?: { ja?: string }; course?: { ja?: string } },
+  target: { date: string; original_date?: string; name: { ja: string }; course: { ja: string } }
+): boolean {
+  const existingName = existing.name?.ja;
+  if (!existingName) return false;
+  if (existingName !== target.name.ja && !raceNameMatches(existingName, target.name.ja)) {
+    return false;
+  }
+  if (existing.course?.ja && target.course.ja && existing.course.ja !== target.course.ja) {
+    return false;
+  }
+  if (existing.date === target.date || existing.original_date === target.date || existing.date === target.original_date) {
+    return true;
+  }
+  const diffMs = Math.abs(
+    new Date(`${existing.date}T00:00:00Z`).getTime() - new Date(`${target.date}T00:00:00Z`).getTime()
+  );
+  return !isNaN(diffMs) && diffMs <= 7 * 86400000;
+}
+
+/**
+ * 連番IDがスケジュール追補等でずれた場合に、race_winners.json のキーも新IDへ付け替えて二重永続化の整合性を保つ
+ */
+export function reconcileRaceWinnersMaster(
+  winnersMaster: Record<string, RaceWinner>,
+  existingRaces: Array<{ id: string; date: string; original_date?: string; name?: { ja?: string }; course?: { ja?: string } }>,
+  newRaces: Array<{ id: string; date: string; original_date?: string; name: { ja: string }; course: { ja: string } }>
+): { reconciled: Record<string, RaceWinner>; changed: boolean } {
+  if (existingRaces.length === 0) {
+    return { reconciled: { ...winnersMaster }, changed: false };
+  }
+
+  const existingById = new Map(existingRaces.filter((r) => r.id).map((r) => [r.id, r]));
+  const newById = new Map(newRaces.map((r) => [r.id, r]));
+  const newByComposite = new Map<string, typeof newRaces[number]>();
+
+  for (const r of newRaces) {
+    newByComposite.set(`${r.date}_${r.course.ja}_${r.name.ja}`, r);
+    newByComposite.set(`${r.date}_${r.name.ja}`, r);
+    if (r.original_date && r.original_date !== r.date) {
+      newByComposite.set(`${r.original_date}_${r.course.ja}_${r.name.ja}`, r);
+      newByComposite.set(`${r.original_date}_${r.name.ja}`, r);
+    }
+  }
+
+  const reconciled: Record<string, RaceWinner> = {};
+  let changed = false;
+
+  for (const [oldId, winner] of Object.entries(winnersMaster)) {
+    const oldRace = existingById.get(oldId);
+    const sameIdNewRace = newById.get(oldId);
+
+    if (!oldRace || (sameIdNewRace && isCompatibleExistingRace(oldRace, sameIdNewRace))) {
+      reconciled[oldId] = winner;
+      continue;
+    }
+
+    const oldName = oldRace.name?.ja || '';
+    const oldCourse = oldRace.course?.ja || '';
+    const movedRace =
+      (oldCourse && newByComposite.get(`${oldRace.date}_${oldCourse}_${oldName}`)) ||
+      (oldCourse && oldRace.original_date && newByComposite.get(`${oldRace.original_date}_${oldCourse}_${oldName}`)) ||
+      newByComposite.get(`${oldRace.date}_${oldName}`) ||
+      (oldRace.original_date ? newByComposite.get(`${oldRace.original_date}_${oldName}`) : undefined);
+
+    if (movedRace && isCompatibleExistingRace(oldRace, movedRace)) {
+      reconciled[movedRace.id] = winner;
+    }
+    changed = true;
+  }
+
+  return { reconciled, changed };
 }
 
 /**
@@ -898,6 +991,7 @@ async function main() {
 
   // 既存の races.json がある場合は確定済み発走予定時刻・勝ち馬・公式URL等を引き継ぐ
   let existingRacesList: RaceOutput[] = [];
+  const existingById = new Map<string, RaceOutput>();
   let confirmedTimesMap = new Map<string, ConfirmedRaceTimeRecord>();
   let raceWinnersMap = new Map<string, RaceWinner>();
   const existingOfficialUrlsMap = new Map<string, string>();
@@ -909,8 +1003,19 @@ async function main() {
         confirmedTimesMap = extractConfirmedRaceTimesMap(existingRaces);
         raceWinnersMap = extractRaceWinnersMap(existingRaces);
         for (const r of existingRaces) {
-          if (r.id && r.official_url) {
-            existingOfficialUrlsMap.set(r.id, r.official_url);
+          if (r.id) {
+            existingById.set(r.id, r);
+          }
+          if (r.official_url) {
+            if (r.id) {
+              existingOfficialUrlsMap.set(r.id, r.official_url);
+            }
+            if (r.date && r.name?.ja) {
+              if (r.course?.ja) {
+                existingOfficialUrlsMap.set(`${r.date}_${r.course.ja}_${r.name.ja}`, r.official_url);
+              }
+              existingOfficialUrlsMap.set(`${r.date}_${r.name.ja}`, r.official_url);
+            }
           }
         }
         console.log(`Preserving confirmed race times and winners from existing races.json.`);
@@ -1051,10 +1156,17 @@ async function main() {
       let startTimeUtc = toIsoUtc(finalDate, defaultTimeJst);
       let isTimeConfirmed = false;
 
+      const oldJraForId = existingById.get(id);
+      const validJraById =
+        !oldJraForId || isCompatibleExistingRace(oldJraForId, { date: finalDate, name: { ja: ics.cleanName }, course: { ja: ics.course } })
+          ? confirmedTimesMap.get(id)
+          : undefined;
       const confirmedInfo =
-        confirmedTimesMap.get(id) ||
+        confirmedTimesMap.get(`${finalDate}_${ics.course}_${ics.cleanName}`) ||
+        confirmedTimesMap.get(`${ics.date}_${ics.course}_${ics.cleanName}`) ||
         confirmedTimesMap.get(`${finalDate}_${ics.cleanName}`) ||
-        confirmedTimesMap.get(`${ics.date}_${ics.cleanName}`);
+        confirmedTimesMap.get(`${ics.date}_${ics.cleanName}`) ||
+        validJraById;
       if (confirmedInfo) {
         if (!hasYearHtml && confirmedInfo.is_rescheduled && confirmedInfo.date) {
           finalDate = confirmedInfo.date;
@@ -1205,37 +1317,62 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
   };
 }
 
-  // --- Process 2026 NAR & Overseas Races ---
-  if (years.includes(2026)) {
-    const narYear = 2026;
-    console.log('Fetching and merging NAR races...');
-    let narHtml: string;
-    const narFixturePath = path.join(rootDir, 'tests', 'fixtures', 'nar_schedule_2026.html');
-    if (fs.existsSync(narFixturePath)) {
-      console.log(`[NAR Schedule] Using cached schedule: ${narFixturePath}`);
-      narHtml = fs.readFileSync(narFixturePath, 'utf8');
-    } else {
-      console.log('[NAR Schedule] Fetching live schedule from keiba.go.jp...');
-      narHtml = await fetchNarScheduleHtml(narYear);
-    }
+  // --- Process NAR Races (Multi-year) ---
+  for (const narYear of years) {
+    console.log(`[NAR ${narYear}] Fetching and merging NAR races...`);
+    const narHtml = await ensureNarHtml(
+      path.join(rootDir, 'src', 'data', `nar_schedule_${narYear}.html`),
+      () => fetchNarScheduleHtml(narYear),
+      { force, fallbackFixturePath: path.join(rootDir, 'tests', 'fixtures', `nar_schedule_${narYear}.html`) }
+    );
+    const narRacelistHtml = await ensureNarHtml(
+      path.join(rootDir, 'src', 'data', `nar_racelist_${narYear}.html`),
+      () => fetchNarDirtGradeScheduleHtml(narYear),
+      { force, fallbackFixturePath: path.join(rootDir, 'tests', 'fixtures', `nar_racelist_${narYear}.html`), optional: true }
+    );
 
-    const narRaces = parseNarScheduleHtml(narHtml, narYear);
+    const primaryNarRaces = parseNarScheduleHtml(narHtml, narYear);
+    const dirtGradeNarRaces = narRacelistHtml ? parseNarDirtGradeScheduleHtml(narRacelistHtml, narYear) : [];
+    const narRaces = mergeNarSchedules(primaryNarRaces, dirtGradeNarRaces);
     const narGradeSeqCount: Record<string, number> = {};
 
     for (const nar of narRaces) {
+      if (/[\u3040-\u30ff\u3400-\u4dbf\u4e00-\u9fff]/.test(nar.name.en)) {
+        throw new Error(`English NAR race name contains Japanese characters: "${nar.name.en}" for race "${nar.name.ja}"`);
+      }
+
       const gradeIdKey = narGradeToIdKey(nar.grade);
       narGradeSeqCount[gradeIdKey] = (narGradeSeqCount[gradeIdKey] || 0) + 1;
       const seqStr = String(narGradeSeqCount[gradeIdKey]).padStart(2, '0');
       const id = `${narYear}-nar-${gradeIdKey}-${seqStr}`;
 
+      let finalNarDate = nar.date;
+      let originalNarDate = nar.date;
+      let isNarRescheduled = false;
       const defaultTimeJst = nar.default_time_jst;
-      let startTimeUtc = toIsoUtc(nar.date, defaultTimeJst);
+      let startTimeUtc = toIsoUtc(finalNarDate, defaultTimeJst);
       let isTimeConfirmed = false;
 
-      const confirmedInfo = confirmedTimesMap.get(id) || confirmedTimesMap.get(`${nar.date}_${nar.name.ja}`);
+      const oldNarForId = existingById.get(id);
+      const validNarById =
+        !oldNarForId || isCompatibleExistingRace(oldNarForId, { date: nar.date, name: nar.name, course: nar.course })
+          ? confirmedTimesMap.get(id)
+          : undefined;
+      const confirmedInfo =
+        confirmedTimesMap.get(`${nar.date}_${nar.course.ja}_${nar.name.ja}`) ||
+        confirmedTimesMap.get(`${nar.date}_${nar.name.ja}`) ||
+        validNarById;
       if (confirmedInfo) {
-        startTimeUtc = confirmedInfo.start_time;
-        isTimeConfirmed = confirmedInfo.is_time_confirmed;
+        if (confirmedInfo.is_rescheduled && confirmedInfo.date) {
+          finalNarDate = confirmedInfo.date;
+          isNarRescheduled = true;
+          originalNarDate = confirmedInfo.original_date || nar.date;
+          startTimeUtc = toIsoUtc(finalNarDate, defaultTimeJst);
+        }
+        if (confirmedInfo.is_time_confirmed) {
+          startTimeUtc = confirmedInfo.start_time;
+          isTimeConfirmed = true;
+        }
       }
 
       const handicap = determineNarHandicap(nar.name.ja, nar.grade, nar.course.ja);
@@ -1249,9 +1386,10 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
           en: nar.name.en,
         },
         grade: nar.grade,
-        date: nar.date,
+        date: finalNarDate,
         start_time: startTimeUtc,
         is_time_confirmed: isTimeConfirmed,
+        ...(isNarRescheduled ? { is_rescheduled: true, original_date: originalNarDate } : {}),
         course: {
           ja: nar.course.ja,
           en: nar.course.en,
@@ -1265,7 +1403,11 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
 
       racesOutput.push(raceItem);
     }
-    console.log(`Merged ${narRaces.length} NAR races into races output.`);
+    console.log(`[NAR ${narYear}] Merged ${narRaces.length} NAR races (schedule: ${primaryNarRaces.length}, dirtgrade: ${dirtGradeNarRaces.length}).`);
+  }
+
+  // --- Process 2026 Overseas Races ---
+  if (years.includes(2026)) {
 
     // --- Process France Races ---
     console.log('Loading and merging France races...');
@@ -1322,17 +1464,43 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
     console.log(`Merged ${australiaRaces.length} Australia races into races output.`);
   }
 
-  // --- Merge Winners & Official URLs ---
+  // --- Reconcile race_winners.json IDs on dynamic ID shift & Merge Winners / Official URLs ---
+  const { reconciled: reconciledWinnersMaster, changed: winnersMasterChanged } = reconcileRaceWinnersMaster(
+    raceWinnersMaster,
+    existingRacesList,
+    racesOutput
+  );
+  if (winnersMasterChanged) {
+    const winnersPath = path.join(rootDir, 'src', 'data', 'race_winners.json');
+    fs.writeFileSync(winnersPath, `${JSON.stringify(reconciledWinnersMaster, null, 2)}\n`, 'utf-8');
+    console.log(`Reconciled shifted race IDs in ${winnersPath}.`);
+  }
+
   let winnerCount = 0;
   for (const race of racesOutput) {
-    const winnerFromMaster = raceWinnersMaster[race.id];
-    const winnerFromExisting = raceWinnersMap.get(race.id) || (race.name?.ja && race.date ? raceWinnersMap.get(`${race.date}_${race.name.ja}`) : undefined);
+    const oldForId = existingById.get(race.id);
+    const idIsSameRace = !oldForId || isCompatibleExistingRace(oldForId, race);
+    const compositeCourseKey = `${race.date}_${race.course.ja}_${race.name.ja}`;
+    const origCompositeCourseKey = race.original_date ? `${race.original_date}_${race.course.ja}_${race.name.ja}` : '';
+    const compositeNameKey = `${race.date}_${race.name.ja}`;
+
+    const winnerFromMaster = reconciledWinnersMaster[race.id];
+    const winnerFromExisting =
+      raceWinnersMap.get(compositeCourseKey) ||
+      (origCompositeCourseKey ? raceWinnersMap.get(origCompositeCourseKey) : undefined) ||
+      raceWinnersMap.get(compositeNameKey) ||
+      (idIsSameRace ? raceWinnersMap.get(race.id) : undefined);
     const winner = winnerFromMaster || winnerFromExisting;
     if (winner) {
       race.winner = winner;
       winnerCount++;
     }
-    const existingOfficialUrl = existingOfficialUrlsMap.get(race.id);
+
+    const existingOfficialUrl =
+      existingOfficialUrlsMap.get(compositeCourseKey) ||
+      (origCompositeCourseKey ? existingOfficialUrlsMap.get(origCompositeCourseKey) : undefined) ||
+      existingOfficialUrlsMap.get(compositeNameKey) ||
+      (idIsSameRace ? existingOfficialUrlsMap.get(race.id) : undefined);
     if (!race.official_url && existingOfficialUrl) {
       race.official_url = existingOfficialUrl;
     }

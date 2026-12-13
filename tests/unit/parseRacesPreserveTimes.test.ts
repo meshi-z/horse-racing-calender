@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import {
   extractConfirmedRaceTimesMap,
+  isCompatibleExistingRace,
   resolveJraFallbackCondition,
   parseIcs,
   VALID_JRA_GRADES,
@@ -205,5 +206,42 @@ describe('parse-races confirmed race time preservation', () => {
     expect(parsedIcs).toHaveLength(1);
     expect(parsedIcs[0].grade).toBe('L');
     expect(VALID_JRA_GRADES.has(parsedIcs[0].grade)).toBe(false);
+  });
+
+  it('連番IDがずれて別レースになった場合でも isCompatibleExistingRace が誤引き継ぎを防ぎ、複合キーで元レースを特定できること', () => {
+    const oldOguri = {
+      id: '2027-nar-local-48',
+      name: { ja: 'オグリキャップ記念' },
+      course: { ja: '笠松' },
+      date: '2027-05-27',
+      start_time: '2027-05-27T07:35:00.000Z',
+      is_time_confirmed: true,
+    };
+    const newKikusui = {
+      date: '2027-04-02',
+      name: { ja: '菊水賞' },
+      course: { ja: '園田' },
+    };
+    const nagoyaSpring = {
+      date: '2027-02-25',
+      name: { ja: 'スプリングカップ' },
+      course: { ja: '名古屋' },
+    };
+    const mizusawaSpring = {
+      date: '2027-03-08',
+      name: { ja: 'スプリングカップ' },
+      course: { ja: '水沢' },
+    };
+
+    expect(isCompatibleExistingRace(oldOguri, newKikusui)).toBe(false);
+    expect(isCompatibleExistingRace(nagoyaSpring, mizusawaSpring)).toBe(false);
+    // 同日または7日以内の異場同名レースでも false を返すこと
+    expect(isCompatibleExistingRace(nagoyaSpring, { date: '2027-02-25', name: { ja: 'スプリングカップ' }, course: { ja: '水沢' } })).toBe(false);
+    expect(isCompatibleExistingRace(nagoyaSpring, { date: '2027-02-28', name: { ja: 'スプリングカップ' }, course: { ja: '水沢' } })).toBe(false);
+    expect(isCompatibleExistingRace(oldOguri, { date: '2027-05-27', name: { ja: 'オグリキャップ記念' }, course: { ja: '笠松' } })).toBe(true);
+    expect(isCompatibleExistingRace(oldOguri, { date: '2027-05-28', name: { ja: 'オグリキャップ記念' }, course: { ja: '笠松' } })).toBe(true);
+
+    const map = extractConfirmedRaceTimesMap([oldOguri]);
+    expect(map.get('2027-05-27_笠松_オグリキャップ記念')?.start_time).toBe('2027-05-27T07:35:00.000Z');
   });
 });

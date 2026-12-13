@@ -247,6 +247,28 @@ describe('update-race-times script (Provider Architecture)', () => {
         expect(targets).toHaveLength(1);
         expect(targets[0].id).toBe('2026-nar-test-01');
       });
+
+      it('年末年始を跨ぐウィンドウで複数年度（2026・2027）のダートグレード一覧を両方参照し、出馬表巡回は重複実行しないこと', async () => {
+        const narSyutsuba = await import('../../scripts/lib/nar-syutsuba');
+        const spy = vi.spyOn(narSyutsuba, 'fetchNarConfirmedRaceTimes').mockResolvedValue([]);
+        try {
+          const fetcher = new NarRaceTimeFetcher();
+          const crossYearTargets: RaceOutput[] = [
+            { ...mockInitialRaces[3], id: '2026-nar-g1-01', date: '2026-12-29' },
+            { ...mockInitialRaces[3], id: '2027-nar-local-01', date: '2027-01-02' },
+          ];
+
+          await fetcher.fetchConfirmedTimes(crossYearTargets);
+
+          expect(spy).toHaveBeenCalledTimes(2);
+          expect(spy.mock.calls[0][0]?.year).toBe(2026);
+          expect(spy.mock.calls[0][0]?.targetRaces).toHaveLength(2);
+          expect(spy.mock.calls[1][0]?.year).toBe(2027);
+          expect(spy.mock.calls[1][0]?.targetRaces).toHaveLength(0);
+        } finally {
+          spy.mockRestore();
+        }
+      });
     });
 
     beforeEach(() => {

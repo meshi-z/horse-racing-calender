@@ -13,7 +13,7 @@
 | **原語・対応言語 (`languages`)** | `ja`, `en` | 日本語およびヘボン式/カタカナ辞書英名 |
 | **レースID採番ルール (`id`)** | `{YYYY}-nar-{grade_code}-{index}` | 例: `2026-nar-jpn1-01`, `2026-nar-s1-01` |
 | **格付け体系 (`grades`)** | `G1`, `Jpn1`〜`Jpn3`, `S1`〜`S3`, `local_grade` | 国際G1、ダートグレード、南関、地区重賞 |
-| **マスタファイルパス** | `src/data/nar_race_master.json` | 日英辞書、ヘボン式例外、競馬場デフォルト発走時刻 |
+| **マスタファイルパス** | `src/data/nar_race_master.json`, `src/data/nar_schedule_2027.html`, `src/data/nar_racelist_2027.html` | 日英辞書、ヘボン式例外、競馬場デフォルト発走時刻、公式HTMLキャッシュ |
 | **生成・ビルドモジュール** | `scripts/lib/nar-schedule.ts`, `scripts/parse-races.ts` | 公式スケジュールHTMLスクレイパーと統合 |
 
 ---
@@ -22,9 +22,9 @@
 
 | 分類 | ソース元 / URL | 取得形式 | 用途 |
 | :--- | :--- | :--- | :--- |
-| **年間日程 / カレンダー** | `https://www.keiba.go.jp/gradedrace/schedule_{YYYY}.html` | HTML | 年間重賞実施スケジュール（全地区・ばんえい） |
+| **年間日程 / カレンダー** | `https://www.keiba.go.jp/gradedrace/schedule_{YYYY}.html` | HTML | 年間重賞実施スケジュール（全地区・ばんえい。地方競馬の年度切替4月前は1〜3月分を先行公開） |
 | **格付け・出走条件** | NAR公式競走体系・出走条件規定 | Web / PDF | グレード、出走資格、斤量、距離、馬場 |
-| **ダートグレード確定時刻** | `https://www.keiba.go.jp/dirtgraderace/{YYYY}/racelist/` | HTML | ダートグレード競走年間日程・公式確定時刻 |
+| **ダートグレード年間日程・確定時刻** | `https://www.keiba.go.jp/dirtgraderace/{YYYY}/racelist/` | HTML | 通年ダートグレード競走・JRA交流主要競走の日程補完（JRA主催分は除外し `schedule_{YYYY}.html` と重複排除統合）および公式確定時刻 |
 | **地方各場当日出馬表** | `https://www.keiba.go.jp/KeibaWeb/TodayRaceInfo/RaceList?k_raceDate={YYYY/MM/DD}&k_babaCode={Code}` | HTML | 全地方競馬場の当日確定発走時刻 |
 | **過去実績補完データ** | `scripts/backfill-nar-past-times.ts` | スクリプト | 過去NAR全重賞の出馬表アーカイブバックフィル |
 

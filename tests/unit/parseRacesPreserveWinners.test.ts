@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { extractRaceWinnersMap } from '../../scripts/parse-races';
+import { extractRaceWinnersMap, reconcileRaceWinnersMaster } from '../../scripts/parse-races';
 
 describe('parse-races race winner preservation', () => {
   it('winner を持つレースのみ抽出し、ID および 日付_レース名 をキーとするマップを生成すること', () => {
@@ -48,5 +48,60 @@ describe('parse-races race winner preservation', () => {
 
     const map = extractRaceWinnersMap(invalidRaces);
     expect(map.has('2026-jra-g1-01')).toBe(false);
+  });
+
+  it('日付_競馬場_レース名 の複合キーでも勝ち馬を保持でき、異場同名や連番IDずれ時にも混同しないこと', () => {
+    const map = extractRaceWinnersMap([
+      {
+        id: '2027-nar-local-26',
+        name: { ja: 'スプリングカップ' },
+        course: { ja: '名古屋' },
+        date: '2027-02-25',
+        winner: { name: { ja: 'テストホースA' } },
+      },
+    ]);
+
+    expect(map.get('2027-02-25_名古屋_スプリングカップ')?.name.ja).toBe('テストホースA');
+    expect(map.get('2027-03-08_水沢_スプリングカップ')).toBeUndefined();
+  });
+
+  it('連番IDがずれた際、reconcileRaceWinnersMaster が race_winners.json のキーを新IDへ移行し、2回目の再ビルドでも誤混入しないこと', () => {
+    const initialWinnersMaster = {
+      '2027-nar-local-48': { name: { ja: 'オグリウィナー' } },
+    };
+    const oldRaces = [
+      {
+        id: '2027-nar-local-48',
+        date: '2027-05-27',
+        name: { ja: 'オグリキャップ記念' },
+        course: { ja: '笠松' },
+      },
+    ];
+    const newRacesAfterSpringAppend = [
+      {
+        id: '2027-nar-local-48',
+        date: '2027-04-02',
+        name: { ja: '菊水賞' },
+        course: { ja: '園田' },
+      },
+      {
+        id: '2027-nar-local-83',
+        date: '2027-05-27',
+        name: { ja: 'オグリキャップ記念' },
+        course: { ja: '笠松' },
+      },
+    ];
+
+    // 1回目の再ビルド: local-48 から local-83 へ付け替わる
+    const first = reconcileRaceWinnersMaster(initialWinnersMaster, oldRaces, newRacesAfterSpringAppend);
+    expect(first.changed).toBe(true);
+    expect(first.reconciled['2027-nar-local-48']).toBeUndefined();
+    expect(first.reconciled['2027-nar-local-83']?.name.ja).toBe('オグリウィナー');
+
+    // 2回目の再ビルド: 更新後の状態でも菊水賞 (local-48) に勝ち馬が混入せず、変更なし (changed: false) となる
+    const second = reconcileRaceWinnersMaster(first.reconciled, newRacesAfterSpringAppend, newRacesAfterSpringAppend);
+    expect(second.changed).toBe(false);
+    expect(second.reconciled['2027-nar-local-48']).toBeUndefined();
+    expect(second.reconciled['2027-nar-local-83']?.name.ja).toBe('オグリウィナー');
   });
 });

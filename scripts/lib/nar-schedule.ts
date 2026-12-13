@@ -248,10 +248,135 @@ export function parseNarScheduleHtml(
 }
 
 /**
- * NAR公式サイトからスケジュールHTMLを取得
+ * NAR公式ダートグレード競走年間一覧（https://www.keiba.go.jp/dirtgraderace/{YYYY}/racelist/）のHTMLをパースし、
+ * NAR主催競走のみを ParsedNarRace 形式で抽出（JRA主催重賞は除外）
  */
-export async function fetchNarScheduleHtml(year = 2026): Promise<string> {
-  const url = `https://www.keiba.go.jp/gradedrace/schedule_${year}.html`;
+export function parseNarDirtGradeScheduleHtml(
+  html: string,
+  year = 2026,
+  masterData?: NarRaceMasterData
+): ParsedNarRace[] {
+  const master = masterData || loadNarRaceMaster();
+  const races: ParsedNarRace[] = [];
+
+  const itemRegex = /<li[^>]*class=["'][^"']*js-item[^"']*["']([^>]*)>([\s\S]*?)<\/li>/gi;
+  let m: RegExpExecArray | null;
+
+  while ((m = itemRegex.exec(html)) !== null) {
+    const attrs = m[1] || '';
+    const inner = m[2] || '';
+
+    // 日付・曜日 (例: <p>1月20日(水)</p>, <p>2月11日(祝木)</p>)
+    const dateMatch = inner.match(/<p[^>]*>\s*(\d{1,2})月\s*(\d{1,2})日(?:\(([^)]*)\))?[^<]*<\/p>/);
+    if (!dateMatch) continue;
+    const month = dateMatch[1].padStart(2, '0');
+    const day = dateMatch[2].padStart(2, '0');
+    const date = `${year}-${month}-${day}`;
+    const rawDow = (dateMatch[3] || '').trim();
+    const dayOfWeek = rawDow ? rawDow.slice(-1) : '';
+
+    // レース名・グレードクラス (例: <h4 class="jpn3">ブルーバードカップ</h4>)
+    const h4Match = inner.match(/<h4[^>]*class=["']([^"']*)["'][^>]*>([\s\S]*?)<\/h4>/i);
+    if (!h4Match) continue;
+    const h4Class = h4Match[1].trim().toLowerCase();
+    const nameJa = h4Match[2].replace(/<[^>]+>/g, '').trim();
+    if (!nameJa) continue;
+
+    // 競馬場・距離 (例: <p>船橋 左1800m 20:05発走予定</p>, <p>笠松 右1400m<span class="notes"></span></p>)
+    let areaJa = '';
+    let rawCourse = '';
+    const pMatches = inner.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi);
+    for (const pm of pMatches) {
+      const text = pm[1].replace(/<[^>]+>/g, '').trim();
+      if (/^\d{1,2}月\s*\d{1,2}日/.test(text)) continue;
+      const cm = text.match(/^([^\s]+)\s+([^\s]*?\d+m)/);
+      if (cm) {
+        areaJa = cm[1].trim();
+        rawCourse = cm[2].trim();
+        break;
+      }
+    }
+
+    // NAR登録15競馬場以外（東京・京都・中山等のJRA主催ダート重賞）は除外
+    const venueInfo = master.venues[areaJa];
+    if (!venueInfo) continue;
+
+    let grade: ParsedNarRace['grade'] = 'local_grade';
+    let rawGrade = h4Match[1].trim();
+    if (h4Class === 'g1' || nameJa === '東京大賞典') {
+      grade = 'G1';
+      rawGrade = 'GⅠ';
+    } else if (h4Class === 'jpn1') {
+      grade = 'Jpn1';
+      rawGrade = 'JpnⅠ';
+    } else if (h4Class === 'jpn2') {
+      grade = 'Jpn2';
+      rawGrade = 'JpnⅡ';
+    } else if (h4Class === 'jpn3') {
+      grade = 'Jpn3';
+      rawGrade = 'JpnⅢ';
+    }
+
+    const { track_type, distance } = normalizeNarCourse(rawCourse, areaJa);
+    const sex_constraint: ParsedNarRace['sex_constraint'] = attrs.includes('mare') ? 'filly_and_mare' : 'none';
+    const age_constraint: ParsedNarRace['age_constraint'] = attrs.includes('age_2')
+      ? '2yo'
+      : attrs.includes('age_3')
+      ? '3yo'
+      : '3yo_and_up';
+    const nameEn = master.races[nameJa] || romanizeJapaneseRaceName(nameJa);
+
+    races.push({
+      date,
+      dayOfWeek,
+      name: {
+        ja: nameJa,
+        en: nameEn,
+      },
+      grade,
+      rawGrade,
+      course: {
+        ja: areaJa,
+        en: venueInfo.en,
+      },
+      distance,
+      track_type,
+      sex_constraint,
+      age_constraint,
+      default_time_jst: venueInfo.default_time_jst,
+      organization: 'nar',
+    });
+  }
+
+  return races.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+/**
+ * 年間重賞スケジュール（schedule_{YYYY}.html）をベースに、
+ * 未掲載期間のダートグレード競走一覧（dirtgraderace/{YYYY}/racelist/）を重複排除して統合
+ */
+export function mergeNarSchedules(
+  primarySchedule: ParsedNarRace[],
+  dirtGradeSchedule: ParsedNarRace[]
+): ParsedNarRace[] {
+  const seenDateName = new Set(primarySchedule.map((r) => `${r.date}_${r.name.ja}`));
+  const seenCourseName = new Set(primarySchedule.map((r) => `${r.course.ja}_${r.name.ja}`));
+  const merged = [...primarySchedule];
+
+  for (const r of dirtGradeSchedule) {
+    const dateKey = `${r.date}_${r.name.ja}`;
+    const courseKey = `${r.course.ja}_${r.name.ja}`;
+    if (!seenDateName.has(dateKey) && !seenCourseName.has(courseKey)) {
+      seenDateName.add(dateKey);
+      seenCourseName.add(courseKey);
+      merged.push(r);
+    }
+  }
+
+  return merged.sort((a, b) => a.date.localeCompare(b.date));
+}
+
+async function fetchNarUtf8Html(url: string, label: string): Promise<string> {
   const res = await fetchWithRetry(url, {
     headers: {
       'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
@@ -259,9 +384,53 @@ export async function fetchNarScheduleHtml(year = 2026): Promise<string> {
   });
 
   if (!res.ok) {
-    throw new Error(`Failed to fetch NAR schedule from ${url}: HTTP ${res.status}`);
+    throw new Error(`Failed to fetch ${label} from ${url}: HTTP ${res.status}`);
   }
 
-  const buf = await res.arrayBuffer();
-  return new TextDecoder('utf-8').decode(buf);
+  return new TextDecoder('utf-8').decode(await res.arrayBuffer());
+}
+
+/**
+ * NAR公式サイトからスケジュールHTMLを取得
+ */
+export async function fetchNarScheduleHtml(year = 2026): Promise<string> {
+  return fetchNarUtf8Html(`https://www.keiba.go.jp/gradedrace/schedule_${year}.html`, 'NAR schedule');
+}
+
+/**
+ * NAR公式サイトからダートグレード競走年間一覧HTMLを取得
+ */
+export async function fetchNarDirtGradeScheduleHtml(year = 2026): Promise<string> {
+  return fetchNarUtf8Html(`https://www.keiba.go.jp/dirtgraderace/${year}/racelist/`, 'NAR dirt grade racelist');
+}
+
+/**
+ * src/data/ 配下のビルド用キャッシュHTMLを解決（未存在または force 指定時は公式から取得して src/data/ のみ更新し、tests/fixtures/ は上書きしない）
+ */
+export async function ensureNarHtml(
+  cachePath: string,
+  fetcher: () => Promise<string>,
+  options: { force?: boolean; fallbackFixturePath?: string; optional?: boolean } = {}
+): Promise<string> {
+  const { force = false, fallbackFixturePath, optional = false } = options;
+
+  if (!force && fs.existsSync(cachePath)) {
+    return fs.readFileSync(cachePath, 'utf8');
+  }
+  if (!force && fallbackFixturePath && fs.existsSync(fallbackFixturePath)) {
+    return fs.readFileSync(fallbackFixturePath, 'utf8');
+  }
+
+  try {
+    const html = await fetcher();
+    fs.mkdirSync(path.dirname(cachePath), { recursive: true });
+    fs.writeFileSync(cachePath, html, 'utf8');
+    return html;
+  } catch (err) {
+    if (optional) {
+      console.warn(`[NAR Schedule] Optional source unavailable: ${(err as Error).message}`);
+      return '';
+    }
+    throw err;
+  }
 }

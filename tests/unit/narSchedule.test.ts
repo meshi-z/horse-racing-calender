@@ -2,12 +2,16 @@ import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import os from 'node:os';
 import {
   loadNarRaceMaster,
   normalizeNarGrade,
   normalizeNarCourse,
   normalizeNarEligibility,
   parseNarScheduleHtml,
+  parseNarDirtGradeScheduleHtml,
+  mergeNarSchedules,
+  ensureNarHtml,
 } from '../../scripts/lib/nar-schedule';
 import { kanaToHepburn, romanizeJapaneseRaceName } from '../../scripts/lib/hepburn';
 
@@ -53,6 +57,10 @@ describe('NAR Race Master (nar_race_master.json)', () => {
     expect(master.races['ビューチフルドリーマーカップ']).toBe('Beautiful Dreamer Cup');
     expect(master.races['レジーナディンヴェルノ賞']).toBe("Regina d'Inverno Sho");
     expect(master.races['ル・プランタン賞']).toBe('Le Printemps Sho');
+    expect(master.races['ジャパンジュニアグランプリ']).toBe('Japan Junior Grand Prix');
+    expect(master.races['ゴールドトロフィー']).toBe('Gold Trophy');
+    expect(master.races['2027年金沢競馬開幕記念']).toBe('2027 Kanazawa Keiba Kaimaku Kinen');
+    expect(master.races['尾山御坊賞']).toBe('Oyama Gobo Sho');
   });
 });
 
@@ -321,6 +329,158 @@ describe('NAR Schedule Parser (nar-schedule.ts)', () => {
       expect(turfRaces.length).toBeGreaterThan(0);
       for (const turf of turfRaces) {
         expect(turf.course.ja).toBe('盛岡');
+      }
+    });
+  });
+
+  describe('parseNarDirtGradeScheduleHtml & mergeNarSchedules (2027 NAR)', () => {
+    const mockRacelistHtml = `
+      <ul>
+        <li class="js-item" data-cate="age_3" data-subcate='["east"]'>
+          <p>1月20日(水)</p>
+          <h4 class="jpn3">ブルーバードカップ</h4>
+          <p>船橋 左1800m 20:05発走予定</p>
+        </li>
+        <li class="js-item" data-cate="over_1600" data-subcate='["east"]'>
+          <p>2月21日(日)</p>
+          <h4 class="g1">フェブラリーステークス</h4>
+          <p>東京 左1600m</p>
+        </li>
+        <li class="js-item" data-cate="over_1600" data-subcate='["east","mare"]'>
+          <p>2月10日(水)</p>
+          <h4 class="jpn3">クイーン賞</h4>
+          <p>船橋 左1800m</p>
+        </li>
+        <li class="js-item" data-cate="over_1600" data-subcate='["east"],[mare]'>
+          <p>5月12日(水)</p>
+          <h4 class="jpn2">エンプレス杯</h4>
+          <p>川崎 左2100m</p>
+        </li>
+        <li class="js-item special_yellow" data-cate="under_1500" data-subcate='["west"]'>
+          <p>5月27日(木)</p>
+          <h4 class="j_n_kouryu">オグリキャップ記念</h4>
+          <p>笠松 右1400m<span class="notes"></span></p>
+        </li>
+        <li class="js-item" data-cate="age_2" data-subcate='["west"]'>
+          <p>11月25日(木)</p>
+          <h4 class="jpn2">ジャパンジュニアグランプリ</h4>
+          <p>園田 右1400m</p>
+        </li>
+        <li class="js-item" data-cate="over_1600" data-subcate='["east"]'>
+          <p>12月29日(水)</p>
+          <h4 class="g1">東京大賞典</h4>
+          <p>大井 右2000m</p>
+        </li>
+      </ul>
+    `;
+
+    it('ダートグレード一覧HTMLからJRA主催重賞を除外し、NAR主催競走・出走条件・改称名を正しく抽出できること', () => {
+      const dgRaces = parseNarDirtGradeScheduleHtml(mockRacelistHtml, 2027);
+
+      expect(dgRaces).toHaveLength(6);
+      expect(dgRaces.some((r) => r.name.ja === 'フェブラリーステークス')).toBe(false);
+
+      const tokyoDaishoten = dgRaces.find((r) => r.name.ja === '東京大賞典');
+      expect(tokyoDaishoten?.date).toBe('2027-12-29');
+      expect(tokyoDaishoten?.grade).toBe('G1');
+      expect(tokyoDaishoten?.course.ja).toBe('大井');
+
+      const oguri = dgRaces.find((r) => r.name.ja === 'オグリキャップ記念');
+      expect(oguri?.date).toBe('2027-05-27');
+      expect(oguri?.grade).toBe('local_grade');
+      expect(oguri?.course.ja).toBe('笠松');
+      expect(oguri?.distance).toBe(1400);
+
+      const jpnJr = dgRaces.find((r) => r.name.ja === 'ジャパンジュニアグランプリ');
+      expect(jpnJr?.date).toBe('2027-11-25');
+      expect(jpnJr?.grade).toBe('Jpn2');
+      expect(jpnJr?.age_constraint).toBe('2yo');
+      expect(jpnJr?.name.en).toBe('Japan Junior Grand Prix');
+
+      expect(dgRaces.find((r) => r.name.ja === 'ブルーバードカップ')?.age_constraint).toBe('3yo');
+      expect(dgRaces.find((r) => r.name.ja === 'クイーン賞')?.sex_constraint).toBe('filly_and_mare');
+      expect(dgRaces.find((r) => r.name.ja === 'エンプレス杯')?.sex_constraint).toBe('filly_and_mare');
+    });
+
+    it('年間スケジュール側とダートグレード一覧側を重複排除して統合できること', () => {
+      const mockScheduleQ1Html = `
+        <ul>
+          <li class="obi obi over3 under1500 BG1 display">
+            <p class="date">1/2</p><p class="dayoftheweek">土</p><p class="name">帯広記念</p>
+            <div class="class"><p class="icon --other">BG1</p></div><p class="area">帯広</p><p class="course">200m</p><div class="mare"></div>
+          </li>
+          <li class="nank funa age_3 JpnIII DG display">
+            <p class="date">1/20</p><p class="dayoftheweek">水</p><p class="name">ブルーバードカップ</p>
+            <div class="class"><p class="icon --grade">JpnⅢ</p></div><p class="area">船橋</p><p class="course">1800m</p><div class="mare"></div>
+          </li>
+        </ul>
+      `;
+
+      const scheduleRaces = parseNarScheduleHtml(mockScheduleQ1Html, 2027);
+      const dgRaces = parseNarDirtGradeScheduleHtml(mockRacelistHtml, 2027);
+      const merged = mergeNarSchedules(scheduleRaces, dgRaces);
+
+      // 2件 + 6件 - 重複1件(ブルーバードカップ) = 7件
+      expect(merged).toHaveLength(7);
+      expect(merged.filter((r) => r.name.ja === 'ブルーバードカップ')).toHaveLength(1);
+    });
+
+    it('片方のソースだけ開催日が変更されても同一競馬場・同一レース名は重複登録されず、異場同名レースは両方保持されること', () => {
+      const baseRace = {
+        date: '2027-05-27',
+        dayOfWeek: '木',
+        name: { ja: 'オグリキャップ記念', en: 'Oguri Cap Kinen' },
+        grade: 'local_grade' as const,
+        rawGrade: 'SP1',
+        course: { ja: '笠松', en: 'Kasamatsu' },
+        distance: 1400,
+        track_type: 'dirt' as const,
+        sex_constraint: 'none' as const,
+        age_constraint: '3yo_and_up' as const,
+        default_time_jst: '16:30',
+        organization: 'nar' as const,
+      };
+      const primary = [
+        { ...baseRace, date: '2027-05-28' }, // 年間スケジュール側で日程変更
+        { ...baseRace, date: '2027-02-25', name: { ja: 'スプリングカップ', en: 'Spring Cup' }, course: { ja: '名古屋', en: 'Nagoya' } },
+        { ...baseRace, date: '2027-03-08', name: { ja: 'スプリングカップ', en: 'Spring Cup' }, course: { ja: '水沢', en: 'Mizusawa' } },
+      ];
+      const dirtGrade = [
+        { ...baseRace, date: '2027-05-27' }, // 旧日程のダートグレード一覧
+      ];
+
+      const merged = mergeNarSchedules(primary, dirtGrade);
+      expect(merged.filter((r) => r.name.ja === 'オグリキャップ記念')).toHaveLength(1);
+      expect(merged.find((r) => r.name.ja === 'オグリキャップ記念')?.date).toBe('2027-05-28');
+      expect(merged.filter((r) => r.name.ja === 'スプリングカップ')).toHaveLength(2);
+    });
+
+    it('ensureNarHtml が force: true 時に cachePath のみを更新し fallbackFixturePath を上書きしないこと', async () => {
+      const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'nar-cache-test-'));
+      try {
+        const cachePath = path.join(tmpDir, 'src-data', 'nar_schedule_2027.html');
+        const fixturePath = path.join(tmpDir, 'fixtures', 'nar_schedule_2027.html');
+        fs.mkdirSync(path.dirname(fixturePath), { recursive: true });
+        fs.writeFileSync(fixturePath, '<html>fixture-original</html>', 'utf8');
+
+        // force: false かつ cachePath 未存在時は fallbackFixturePath から読み取る
+        const fromFallback = await ensureNarHtml(cachePath, async () => '<html>live</html>', {
+          force: false,
+          fallbackFixturePath: fixturePath,
+        });
+        expect(fromFallback).toBe('<html>fixture-original</html>');
+        expect(fs.existsSync(cachePath)).toBe(false);
+
+        // force: true 時は fetcher から取得して cachePath のみに保存し、fixturePath は不変
+        const fromLive = await ensureNarHtml(cachePath, async () => '<html>live-updated</html>', {
+          force: true,
+          fallbackFixturePath: fixturePath,
+        });
+        expect(fromLive).toBe('<html>live-updated</html>');
+        expect(fs.readFileSync(cachePath, 'utf8')).toBe('<html>live-updated</html>');
+        expect(fs.readFileSync(fixturePath, 'utf8')).toBe('<html>fixture-original</html>');
+      } finally {
+        fs.rmSync(tmpDir, { recursive: true, force: true });
       }
     });
   });
