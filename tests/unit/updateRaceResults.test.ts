@@ -512,6 +512,49 @@ describe('update-race-results', () => {
       expect(parsed[0].winner.jockey).toBe('J McDonald');
       expect(parsed[0].winner.time).toBe('2:00.00');
     });
+
+    it('1着セルに写真判定アイコンがあり2着馬番が1の場合でも、2着馬ではなく1着馬とレース名を正しく抽出できること (Issue #345)', () => {
+      const mockHtml = `
+        <div class="race_tab">
+          <table>
+            <thead><tr class="bg_blue"><td>RACE 8 (274)</td></tr></thead>
+            <tbody class="f_fs13">
+              <tr><td>Group One - 2000M</td><td>Going :</td><td>GOOD</td></tr>
+              <tr><td>THE LONGINES HONG KONG CUP</td><td>Course :</td><td>TURF</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <table class="table_bd">
+          <tbody class="f_fs12">
+            <tr>
+              <td><a href="//racing.hkjc.com/finishphoto"><img src="/icon.png" /></a>&nbsp;1</td>
+              <td>11</td>
+              <td><a href="/horse">MASSIVE SOVEREIGN</a>&nbsp;(J208)</td>
+              <td><a href="/jockey">Z Purton</a></td>
+              <td>126</td>
+              <td>2:00.94</td>
+            </tr>
+            <tr>
+              <td><a href="//racing.hkjc.com/finishphoto"><img src="/icon.png" /></a>&nbsp;2</td>
+              <td>1</td>
+              <td><a href="/horse">ALMAQAM</a>&nbsp;(M912)</td>
+              <td><a href="/jockey">K Shoemark</a></td>
+              <td>126</td>
+              <td>2:00.95</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+
+      const parsed = parseHkjcResultHtml(mockHtml);
+      expect(parsed).toHaveLength(1);
+      expect(parsed[0].raceNo).toBe(8);
+      expect(parsed[0].raceNameEn).toBe('THE LONGINES HONG KONG CUP');
+      expect(parsed[0].winner.horseNameEn).toBe('MASSIVE SOVEREIGN');
+      expect(parsed[0].winner.horseNumber).toBe(11);
+      expect(parsed[0].winner.jockey).toBe('Z Purton');
+      expect(parsed[0].winner.time).toBe('2:00.94');
+    });
   });
 
   describe('updateRaceResults 統合動作と早期終了ガード', () => {
@@ -682,10 +725,184 @@ describe('update-race-results', () => {
       expect(result.updatedCount).toBe(1);
       const updated = result.updatedRaces[0].winner;
       expect(updated.name.en).toBe('Ka Ying Rising');
-      expect(updated.name.zh).toBe('香港短途錦標');
+      expect(updated.name.zh).toBeUndefined();
       expect(updated.jockey?.en).toBe('Z Purton');
       expect(updated.horse_number).toBe(1);
       expect(updated.time).toBe('1:08.50');
+    });
+
+    it('HkjcRaceResultFetcherがSporting Lifeの同日複数重賞から香港ヴァーズと香港カップを誤マッチせず、正しい香港カップの結果を取得すること (Issue #345)', async () => {
+      const hkCupRace: RaceOutput = {
+        id: '2026-hk-g1-15',
+        organization: 'hkjc',
+        country_code: 'HK',
+        name: { ja: '香港カップ', en: 'LONGINES Hong Kong Cup', zh: '浪琴香港盃' } as any,
+        grade: 'G1',
+        date: '2026-12-13',
+        start_time: '2026-12-13T08:50:00.000Z',
+        is_time_confirmed: true,
+        course: { ja: 'シャティン', en: 'Sha Tin' },
+        distance: 2000,
+        track_type: 'turf',
+        sex_constraint: 'none',
+        age_constraint: '3yo_and_up',
+        handicap: { code: 'weight_for_age', ja: '定量', en: 'Weight for Age' },
+      };
+
+      fs.writeFileSync(tmpRacesPath, JSON.stringify([hkCupRace], null, 2), 'utf8');
+
+      const slHtml = `
+        <script id="__NEXT_DATA__" type="application/json">${JSON.stringify({
+          props: {
+            pageProps: {
+              meetings: [
+                {
+                  meeting_summary: { course: { name: 'Sha Tin' } },
+                  races: [
+                    { name: 'Golden Sixty Handicap' },
+                    { name: 'Vengeance Of Rain Handicap' },
+                    { name: 'Romantic Warrior Handicap' },
+                    { name: 'The Longines Hong Kong Vase - Group 1' },
+                    { name: 'The Longines Hong Kong Sprint - Group 1' },
+                    { name: 'Jim And Tonic Handicap' },
+                    { name: 'The Longines Hong Kong Mile - Group 1' },
+                    { name: 'The Longines Hong Kong Cup - Group 1' },
+                  ],
+                },
+              ],
+            },
+          },
+        })}</script>
+      `;
+
+      const makeHkHtml = (raceNo: number, raceName: string, horse: string, no: number, jockey: string, time: string) => `
+        <div class="race_tab">
+          <table>
+            <thead><tr class="bg_blue"><td>RACE ${raceNo} (270)</td></tr></thead>
+            <tbody class="f_fs13">
+              <tr><td>${raceName}</td><td>Course :</td><td>TURF</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <table class="table_bd">
+          <tr><td>1</td><td>${no}</td><td>${horse}</td><td>${jockey}</td><td>126</td><td>${time}</td></tr>
+        </table>
+      `;
+
+      const makeHkZhHtml = (raceNo: number, raceNameZh: string, horseZh: string, no: number, jockeyZh: string, time: string) => `
+        <div class="race_tab">
+          <table>
+            <thead><tr class="bg_blue"><td>第 ${raceNo} 場 (274)</td></tr></thead>
+            <tbody class="f_fs13">
+              <tr><td>${raceNameZh}</td><td>賽道 :</td><td>草地</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <table class="table_bd">
+          <tr><td>1</td><td>${no}</td><td>${horseZh}</td><td>${jockeyZh}</td><td>126</td><td>${time}</td></tr>
+        </table>
+      `;
+
+      const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes('sportinglife.com')) {
+          return new Response(slHtml, { status: 200 });
+        }
+        if (url.includes('English/Racing/LocalResults.aspx') && url.includes('RaceNo=8')) {
+          return new Response(makeHkHtml(8, 'THE LONGINES HONG KONG CUP', 'MASSIVE SOVEREIGN', 11, 'Z Purton', '2:00.94'), { status: 200 });
+        }
+        if (url.includes('Chinese/Racing/LocalResults.aspx') && url.includes('RaceNo=8')) {
+          return new Response(makeHkZhHtml(8, '浪琴香港盃', '大至尊', 11, '潘頓', '2:00.94'), { status: 200 });
+        }
+        if (url.includes('English/Racing/LocalResults.aspx') && url.includes('RaceNo=4')) {
+          return new Response(makeHkHtml(4, 'THE LONGINES HONG KONG VASE', 'NUMBERS', 2, 'K C Leung', '2:26.53'), { status: 200 });
+        }
+        return new Response('Not Found', { status: 404 });
+      });
+
+      try {
+        const { HkjcRaceResultFetcher } = await import('../../scripts/update-race-results');
+        const fetcher = new HkjcRaceResultFetcher();
+        const result = await updateRaceResults({
+          racesPath: tmpRacesPath,
+          winnersMasterPath: tmpWinnersMasterPath,
+          refDate: '2026-12-13',
+          refTimeIso: '2026-12-13T10:00:00.000Z',
+          providers: [fetcher],
+        });
+
+        expect(result.updatedCount).toBe(1);
+        const updated = result.updatedRaces[0].winner;
+        expect(updated.name.en).toBe('MASSIVE SOVEREIGN');
+        expect(updated.name.zh).toBe('大至尊');
+        expect(updated.horse_number).toBe(11);
+      } finally {
+        fetchSpy.mockRestore();
+      }
+    });
+
+    it('HkjcRaceResultFetcherが一致レースを発見できない場合、indexHtml(Race 1)へ無条件フォールバックせず空値を維持すること (Issue #345)', async () => {
+      const hkCupRace: RaceOutput = {
+        id: '2026-hk-g1-15',
+        organization: 'hkjc',
+        country_code: 'HK',
+        name: { ja: '香港カップ', en: 'LONGINES Hong Kong Cup', zh: '浪琴香港盃' } as any,
+        grade: 'G1',
+        date: '2026-12-13',
+        start_time: '2026-12-13T08:50:00.000Z',
+        is_time_confirmed: true,
+        course: { ja: 'シャティン', en: 'Sha Tin' },
+        distance: 2000,
+        track_type: 'turf',
+        sex_constraint: 'none',
+        age_constraint: '3yo_and_up',
+        handicap: { code: 'weight_for_age', ja: '定量', en: 'Weight for Age' },
+      };
+
+      fs.writeFileSync(tmpRacesPath, JSON.stringify([hkCupRace], null, 2), 'utf8');
+
+      // ページ内のナビゲーション等に "LONGINES HONG KONG CUP" の文字列を含みつつ、実際のレースは Race 1 の別レース
+      const race1Html = `
+        <nav>Upcoming: LONGINES HONG KONG CUP</nav>
+        <div class="race_tab">
+          <table>
+            <thead><tr class="bg_blue"><td>RACE 1 (267)</td></tr></thead>
+            <tbody class="f_fs13">
+              <tr><td>GOLDEN SIXTY HANDICAP</td><td>Course :</td><td>TURF</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <table class="table_bd">
+          <tr><td>1</td><td>5</td><td>OTHER HORSE</td><td>A Jockey</td><td>120</td><td>1:22.00</td></tr>
+        </table>
+      `;
+
+      const fetchSpy = vi.spyOn(globalThis, 'fetch').mockImplementation(async (input: RequestInfo | URL) => {
+        const url = String(input);
+        if (url.includes('sportinglife.com')) {
+          return new Response('<html></html>', { status: 200 });
+        }
+        if (url.includes('LocalResults.aspx')) {
+          return new Response(race1Html, { status: 200 });
+        }
+        return new Response('Not Found', { status: 404 });
+      });
+
+      try {
+        const { HkjcRaceResultFetcher } = await import('../../scripts/update-race-results');
+        const fetcher = new HkjcRaceResultFetcher();
+        const result = await updateRaceResults({
+          racesPath: tmpRacesPath,
+          winnersMasterPath: tmpWinnersMasterPath,
+          refDate: '2026-12-13',
+          refTimeIso: '2026-12-13T10:00:00.000Z',
+          providers: [fetcher],
+        });
+
+        expect(result.updatedCount).toBe(0);
+      } finally {
+        fetchSpy.mockRestore();
+      }
     });
 
     it('UsRaceResultFetcher経由で米国公式リザルトを取得し、保存されること (Issue #167)', async () => {

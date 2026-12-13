@@ -257,60 +257,118 @@ export interface HkjcParsedResult {
   };
 }
 
+function decodeHkjcHtmlEntities(str: string): string {
+  return str
+    .replace(/&nbsp;/gi, ' ')
+    .replace(/&amp;/gi, '&')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&quot;/gi, '"')
+    .replace(/&lt;/gi, '<')
+    .replace(/&gt;/gi, '>')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+/**
+ * HKJC LocalResults.aspx のレース情報ブロック (<div class="race_tab">) から
+ * レース番号とレース名（英語・繁体字中文）を抽出する
+ */
+export function extractHkjcResultRaceMeta(html: string): {
+  raceNo?: number;
+  raceNameEn?: string;
+  raceNameZh?: string;
+} {
+  const raceTabMatch = html.match(/<div[^>]*class=["'][^"']*\brace_tab\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i);
+  const scope = raceTabMatch ? raceTabMatch[1] : html;
+
+  let raceNo: number | undefined;
+  const enNoMatch = scope.match(/RACE\s*(\d+)/i);
+  const zhNoMatch = scope.match(/第\s*(\d+)\s*場/);
+  if (enNoMatch) {
+    raceNo = parseInt(enNoMatch[1], 10);
+  } else if (zhNoMatch) {
+    raceNo = parseInt(zhNoMatch[1], 10);
+  }
+
+  let raceNameEn: string | undefined;
+  let raceNameZh: string | undefined;
+
+  const trMatches = scope.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi);
+  for (const trMatch of trMatches) {
+    const tdTexts = Array.from(trMatch[1].matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)).map((m) =>
+      decodeHkjcHtmlEntities(m[1].replace(/<[^>]+>/g, ''))
+    );
+    if (tdTexts.length >= 2) {
+      const label = tdTexts[1];
+      if (/^Course\s*:/i.test(label) && tdTexts[0]) {
+        raceNameEn = tdTexts[0];
+        break;
+      }
+      if (/^賽道\s*[:：]/.test(label) && tdTexts[0]) {
+        raceNameZh = tdTexts[0];
+        break;
+      }
+    }
+  }
+
+  return { raceNo, raceNameEn, raceNameZh };
+}
+
 export function parseHkjcResultHtml(html: string): HkjcParsedResult[] {
   const results: HkjcParsedResult[] = [];
+  const meta = extractHkjcResultRaceMeta(html);
 
-  // HKJC 結果テーブルの各行 (<tr ...> ... <td>01</td> ... <td>1</td> ... <td>Romantic Warrior</td> ... </tr>)
-  const trMatches = html.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi);
+  // table_bd が存在する場合は結果テーブル内のみを対象にする（ヘッダー/他テーブルの誤パース防止）
+  const tableMatch = html.match(/<table[^>]*class=["'][^"']*\btable_bd\b[^"']*["'][^>]*>([\s\S]*?)<\/table>/i);
+  const tableScope = tableMatch ? tableMatch[1] : html;
+
+  // HKJC 結果テーブルの各行 (先頭セル Pla. が "1" または "01" の行のみを 1着として抽出)
+  const trMatches = tableScope.matchAll(/<tr[^>]*>([\s\S]*?)<\/tr>/gi);
 
   for (const trMatch of trMatches) {
     const row = trMatch[1];
-
-    // 着順 1 または 01
-    const rankMatch =
-      row.match(/<td[^>]*class=["'][^"']*(?:place|rank)[^"']*["'][^>]*>\s*(?:1|01)\s*<\/td>/i) ||
-      row.match(/<td[^>]*>\s*(?:1|01)\s*<\/td>/i);
-    if (!rankMatch) continue;
-
-    // 各 td セルを抽出
     const tdMatches = Array.from(row.matchAll(/<td[^>]*>([\s\S]*?)<\/td>/gi)).map((m) =>
-      m[1].replace(/<[^>]+>/g, '').trim()
+      decodeHkjcHtmlEntities(m[1].replace(/<[^>]+>/g, ''))
     );
 
-    if (tdMatches.length >= 4) {
-      // 典型的なHKJC構造: [0]=着順(01), [1]=馬番(1), [2]=馬名, [3]=騎手 ... 末尾近くにタイム
-      const horseNumber = parseInt(tdMatches[1], 10);
-      const horseName = tdMatches[2];
-      const jockey = tdMatches[3];
+    if (tdMatches.length < 4) continue;
 
-      let time: string | undefined;
-      for (const td of tdMatches) {
-        if (/^\d{1,2}\.\d{2}\.\d{2}$/.test(td) || /^\d{1,2}:\d{2}\.\d{2}$/.test(td)) {
-          time = td.replace(/^(\d{1,2})\.(\d{2})\.(\d{2})$/, '$1:$2.$3');
-          break;
-        }
-      }
+    // 1列目 (Pla.) が着順 1 または 01 の行のみ対象（写真判定アイコン<img>を含む場合もタグ除去で "1" になる）
+    const placing = tdMatches[0];
+    if (placing !== '1' && placing !== '01') continue;
 
-      if (horseName) {
-        const cleanHorseName = horseName
-          .replace(/&nbsp;/gi, ' ')
-          .replace(/\s*\([A-Z0-9]+\)\s*$/, '')
-          .replace(/\s+/g, ' ')
-          .trim();
-        const cleanJockey = jockey
-          ? jockey.replace(/&nbsp;/gi, ' ').replace(/\s+/g, ' ').trim()
-          : undefined;
+    // 典型的なHKJC構造: [0]=着順(1/01), [1]=馬番(11), [2]=馬名, [3]=騎手 ... 末尾近くにタイム
+    const horseNumber = parseInt(tdMatches[1], 10);
+    const horseName = tdMatches[2];
+    const jockey = tdMatches[3];
 
-        results.push({
-          winner: {
-            horseNameEn: cleanHorseName,
-            horseNumber: !isNaN(horseNumber) ? horseNumber : undefined,
-            jockey: cleanJockey,
-            time,
-          },
-        });
+    let time: string | undefined;
+    for (const td of tdMatches) {
+      if (/^\d{1,2}\.\d{2}\.\d{2}$/.test(td) || /^\d{1,2}:\d{2}\.\d{2}$/.test(td)) {
+        time = td.replace(/^(\d{1,2})\.(\d{2})\.(\d{2})$/, '$1:$2.$3');
         break;
       }
+    }
+
+    if (horseName) {
+      const cleanHorseName = horseName
+        .replace(/\s*\([A-Z0-9]+\)\s*$/, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+      const cleanJockey = jockey ? jockey.replace(/\s+/g, ' ').trim() : undefined;
+
+      results.push({
+        raceNo: meta.raceNo,
+        raceNameEn: meta.raceNameEn,
+        raceNameZh: meta.raceNameZh,
+        winner: {
+          horseNameEn: cleanHorseName,
+          horseNumber: !isNaN(horseNumber) ? horseNumber : undefined,
+          jockey: cleanJockey,
+          time,
+        },
+      });
+      break;
     }
   }
 
