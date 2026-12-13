@@ -315,6 +315,7 @@ export const TimelineDateSection = React.memo(function TimelineDateSection({
     <section
       ref={sectionRef}
       id={`section-date-${date}`}
+      data-testid={!isVisible ? `timeline-placeholder-${date}` : undefined}
       aria-labelledby={`heading-date-${date}`}
       aria-label={!isVisible ? formattedDate : undefined}
       style={{
@@ -374,13 +375,7 @@ export const TimelineDateSection = React.memo(function TimelineDateSection({
             ))}
           </div>
         </>
-      ) : (
-        <div
-          data-testid={`timeline-placeholder-${date}`}
-          style={{ minHeight: `${totalEstimatedHeight}px` }}
-          aria-hidden="true"
-        />
-      )}
+      ) : null}
     </section>
   );
 });
