@@ -3,7 +3,7 @@ import path from 'node:path';
 import type { RaceOutput, RaceWinner } from './parse-races';
 import { fetchWithRetry, raceNameMatches, decodeShiftJis } from './lib/jra-syutsuba';
 import { frenchRaceMatches } from './lib/france-syutsuba';
-import { ukRaceMatches } from './lib/uk-syutsuba';
+import { hkRaceMatches } from './lib/hk-syutsuba';
 import {
   parseJraRaceResultHtml,
   buildJraRaceWinner,
@@ -636,6 +636,16 @@ export class HkjcRaceResultFetcher implements RaceResultFetcher {
     return targets.filter((r) => r.organization === this.organization);
   }
 
+  private matchesParsedHkjcRace(parsedList: ReturnType<typeof parseHkjcResultHtml>, target: RaceOutput, allowWithoutMeta: boolean): boolean {
+    if (parsedList.length === 0) return false;
+    const first = parsedList[0];
+    const extractedName = first.raceNameEn || first.raceNameZh;
+    if (!extractedName) {
+      return allowWithoutMeta;
+    }
+    return hkRaceMatches(target.name.en || '', extractedName, (target.name as { zh?: string }).zh);
+  }
+
   async fetchResultRecords(targetRaces: RaceOutput[]): Promise<Map<string, RaceResultRecord>> {
     const results = new Map<string, RaceResultRecord>();
     if (targetRaces.length === 0) return results;
@@ -644,6 +654,7 @@ export class HkjcRaceResultFetcher implements RaceResultFetcher {
       let htmlEn: string | null = null;
       let htmlZh: string | null = null;
       let matchedRaceNo: string | null = null;
+      const isFixtureMode = Boolean(this.fixtures && (this.fixtures[target.id] || this.fixtures[target.date]));
 
       if (this.fixtures && this.fixtures[target.id]) {
         htmlEn = this.fixtures[target.id];
@@ -654,7 +665,7 @@ export class HkjcRaceResultFetcher implements RaceResultFetcher {
         try {
           const urlDate = target.date.replace(/-/g, '/');
 
-          // Sporting Life の当日ミーティング情報から RaceNo を事前推定（超高速ピンポイントフェッチ）
+          // Sporting Life の当日ミーティング情報から RaceNo を事前推定（hkRaceMatches で厳密照合）
           let guessedRaceNo: string | null = null;
           try {
             const slUrl = `https://www.sportinglife.com/racing/results/${target.date}`;
@@ -670,8 +681,7 @@ export class HkjcRaceResultFetcher implements RaceResultFetcher {
                 if (hkMeeting) {
                   for (let idx = 0; idx < (hkMeeting.races || []).length; idx++) {
                     const rc = hkMeeting.races[idx];
-                    const targetEn = (target.name.en || '').toUpperCase();
-                    if (targetEn && ukRaceMatches(targetEn, rc.name || '')) {
+                    if (target.name.en && hkRaceMatches(target.name.en, rc.name || '', (target.name as { zh?: string }).zh)) {
                       guessedRaceNo = String(idx + 1);
                       break;
                     }
@@ -683,38 +693,44 @@ export class HkjcRaceResultFetcher implements RaceResultFetcher {
             // Sporting Life pre-check fails silently
           }
 
-          matchedRaceNo = guessedRaceNo;
-
-          if (matchedRaceNo) {
-            // ピンポイントで該当 RaceNo の英語・中文ページのみを取得
-            const raceUrl = `https://racing.hkjc.com/racing/information/English/Racing/LocalResults.aspx?RaceDate=${urlDate}&RaceNo=${matchedRaceNo}`;
+          if (guessedRaceNo) {
+            const raceUrl = `https://racing.hkjc.com/racing/information/English/Racing/LocalResults.aspx?RaceDate=${urlDate}&RaceNo=${guessedRaceNo}`;
             const raceRes = await fetchWithRetry(raceUrl, undefined, 2, 500, 10000);
             if (raceRes.ok) {
-              htmlEn = await raceRes.text();
+              const candidateHtml = await raceRes.text();
+              const parsedCandidate = parseHkjcResultHtml(candidateHtml);
+              if (this.matchesParsedHkjcRace(parsedCandidate, target, false)) {
+                htmlEn = candidateHtml;
+                matchedRaceNo = String(parsedCandidate[0]?.raceNo ?? guessedRaceNo);
+              }
             }
-          } else {
-            // インデックスページを取得
+          }
+
+          if (!htmlEn) {
+            // インデックスページを取得し、まずはデフォルト表示レースが対象レースか厳密照合
             const indexUrl = `https://racing.hkjc.com/racing/information/English/Racing/LocalResults.aspx?RaceDate=${urlDate}`;
             const res = await fetchWithRetry(indexUrl, undefined, 2, 500, 10000);
             if (res.ok) {
               const indexHtml = await res.text();
-              const targetEn = (target.name.en || '').toUpperCase();
-
-              // インデックスページ自体に対象レース情報が含まれているか確認
-              if (targetEn && (indexHtml.toUpperCase().includes(targetEn) || raceNameMatches(targetEn, indexHtml.toUpperCase()))) {
+              const parsedIndex = parseHkjcResultHtml(indexHtml);
+              if (this.matchesParsedHkjcRace(parsedIndex, target, false)) {
                 htmlEn = indexHtml;
+                if (parsedIndex[0]?.raceNo) {
+                  matchedRaceNo = String(parsedIndex[0].raceNo);
+                }
               } else {
-                // 重賞が開催されやすい代表的なレース番号（Race 7, 8, 9, 3, 4）のみに絞り込んで確認
+                // 重賞が開催されやすい代表的なレース番号から順に確認し、レース名一致のみ採用
                 const priorityRaceNos = ['7', '8', '9', '10', '3', '4', '2', '5', '6', '1', '11'];
                 for (const rNo of priorityRaceNos) {
+                  if (rNo === guessedRaceNo) continue;
                   const raceUrl = `https://racing.hkjc.com/racing/information/English/Racing/LocalResults.aspx?RaceDate=${urlDate}&RaceNo=${rNo}`;
                   try {
                     const raceRes = await fetchWithRetry(raceUrl, undefined, 1, 300, 5000);
                     if (raceRes.ok) {
                       const raceHtml = await raceRes.text();
-                      const upperHtml = raceHtml.toUpperCase();
-                      if (targetEn && (upperHtml.includes(targetEn) || raceNameMatches(targetEn, upperHtml))) {
-                        matchedRaceNo = rNo;
+                      const parsedRace = parseHkjcResultHtml(raceHtml);
+                      if (this.matchesParsedHkjcRace(parsedRace, target, false)) {
+                        matchedRaceNo = String(parsedRace[0]?.raceNo ?? rNo);
                         htmlEn = raceHtml;
                         break;
                       }
@@ -723,23 +739,22 @@ export class HkjcRaceResultFetcher implements RaceResultFetcher {
                     // 個別レースタイムアウト時は即次へ
                   }
                 }
-                if (!htmlEn) {
-                  htmlEn = indexHtml;
-                }
               }
             }
           }
 
-          // 中文ページの取得（RaceNo指定）
-          const zhRaceNoParam = matchedRaceNo ? `&RaceNo=${matchedRaceNo}` : '';
-          const zhUrl = `https://racing.hkjc.com/racing/information/Chinese/Racing/LocalResults.aspx?RaceDate=${urlDate}${zhRaceNoParam}`;
-          try {
-            const zhRes = await fetchWithRetry(zhUrl, undefined, 1, 500, 8000);
-            if (zhRes.ok) {
-              htmlZh = await zhRes.text();
+          // 一致したレースが見つかった場合のみ、中文ページを取得（RaceNo指定）
+          if (htmlEn) {
+            const zhRaceNoParam = matchedRaceNo ? `&RaceNo=${matchedRaceNo}` : '';
+            const zhUrl = `https://racing.hkjc.com/racing/information/Chinese/Racing/LocalResults.aspx?RaceDate=${urlDate}${zhRaceNoParam}`;
+            try {
+              const zhRes = await fetchWithRetry(zhUrl, undefined, 1, 500, 8000);
+              if (zhRes.ok) {
+                htmlZh = await zhRes.text();
+              }
+            } catch {
+              // 中文取得失敗時は英語フォールバック
             }
-          } catch {
-            // 中文取得失敗時は英語フォールバック
           }
         } catch (e) {
           console.warn(`[HKJC Results] Failed to live-fetch results for ${target.name.en || target.name.ja} (${target.date}): ${(e as Error).message}`);
@@ -748,31 +763,39 @@ export class HkjcRaceResultFetcher implements RaceResultFetcher {
 
       if (htmlEn) {
         const parsedList = parseHkjcResultHtml(htmlEn);
-        if (parsedList.length > 0) {
+        if (this.matchesParsedHkjcRace(parsedList, target, isFixtureMode)) {
           const first = parsedList[0].winner;
+          const isSameWinner = Boolean(
+            target.winner?.name?.en &&
+              target.winner.name.en.toUpperCase() === first.horseNameEn.toUpperCase()
+          );
 
-          // 中文ページから繁体字馬名・騎手名を取得
-          let zhHorseName: string | undefined = (target.name as any).zh;
-          let zhJockey: string | undefined;
+          // 中文ページから繁体字馬名・騎手名を取得（同一レースと確認できた場合のみ採用）
+          let zhHorseName: string | undefined = isSameWinner ? target.winner?.name?.zh : undefined;
+          let zhJockey: string | undefined = isSameWinner ? target.winner?.jockey?.zh : undefined;
           if (htmlZh) {
             const parsedZhList = parseHkjcResultHtml(htmlZh);
-            if (parsedZhList.length > 0 && parsedZhList[0].winner) {
+            if (
+              parsedZhList.length > 0 &&
+              parsedZhList[0].winner &&
+              this.matchesParsedHkjcRace(parsedZhList, target, isFixtureMode)
+            ) {
               zhHorseName = parsedZhList[0].winner.horseNameEn || zhHorseName;
-              zhJockey = parsedZhList[0].winner.jockey;
+              zhJockey = parsedZhList[0].winner.jockey || zhJockey;
             }
           }
 
           const winner: RaceWinner = {
             name: {
-              ja: target.winner?.name?.ja || first.horseNameEn,
+              ja: (isSameWinner ? target.winner?.name?.ja : undefined) || first.horseNameEn,
               en: first.horseNameEn,
-              zh: zhHorseName,
+              ...(zhHorseName ? { zh: zhHorseName } : {}),
             },
             jockey: first.jockey
               ? {
-                  ja: target.winner?.jockey?.ja || first.jockey,
+                  ja: (isSameWinner ? target.winner?.jockey?.ja : undefined) || first.jockey,
                   en: first.jockey,
-                  zh: zhJockey,
+                  ...(zhJockey ? { zh: zhJockey } : {}),
                 }
               : undefined,
             horse_number: first.horseNumber,
