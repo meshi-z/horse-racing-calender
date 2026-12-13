@@ -6,6 +6,11 @@
 
 ## バージョン履歴 (Version History)
 
+### Step 95: Dependabot セキュリティ脆弱性解消 (`glob` / `minimatch` の `overrides` 適用) (v2.1.2 / Issue #335) [完了]
+- **`package.json` の `overrides` 設定追加 (`package.json`, `package-lock.json`) [完了]**
+  - `vite-plugin-pwa@2.0.0` → `workbox-build@7.4.1` 経由の推移的依存関係 `glob@11.1.0` / `minimatch@10.2.6` に関する Dependabot Security Alerts（#23: `GHSA-c6wh-w8c3-cv3g` / `GHSA-3g3m-2fjr-6pw4`、#21: `GHSA-c859-jr93-m5j4`、#18: `GHSA-g3hv-75wg-m249`）を解消するため、`package.json` の `overrides` に `"glob": "^14.0.6"` を追加。
+  - `glob@14.0.9` および `minimatch@11.0.13` へ解決され、`npm audit` の既知脆弱性 0 件および PWA ビルド・テストの正常動作を確認。
+
 ### Step 94: タイムライン年度跨ぎスクロール時の URL 汚染解消・過去年度オンデマンド遡及・PWA 起動保護 (v2.1.1 / Issue #331) [完了]
 - **タイムラインの Scroll Spy 廃止と上方向（過去年度）オンデマンド遡及 (`src/features/timeline/TimelineView.tsx`) [完了]**
   - タイムラインスクロール時に `?year=2027` を URL に付与していた Scroll Spy（`setYearFromScroll`）を廃止し、年度境界ディバイダー（`year-divider-{year}`）のみを維持。
