@@ -527,13 +527,28 @@ describe("TimelineView", () => {
         expect(scrollBySpy).toHaveBeenCalledWith(0, 1200);
 
         // 同一年度内でのフィルター解除（先頭日付が若返るが minLoadedYear は変わらないケース）では scrollBy が誤発火しないこと
+        // 2026年は未ロード（前年度取得待ち）のまま、2027年内で基準セクション(3/1)を残して位置がずれる状況を再現し、
+        // 旧条件(firstDate比較)なら scrollBy が呼ばれて失敗するようにする
         scrollBySpy.mockClear();
-        const decemberOnly2026: Race[] = [crossYearRaces[crossYearRaces.length - 2]];
+        const jan2027 = crossYearRaces[crossYearRaces.length - 1];
+        const mar2027: Race = {
+          ...jan2027,
+          id: "2027-jra-g3-99",
+          date: "2027-03-01",
+          start_time: "2027-03-01T06:45:00.000Z",
+        };
         act(() => {
-          useRaceStore.setState({ loadedYears: [2026] });
+          useRaceStore.setState({ loadedYears: [2027] });
         });
-        rerender(<TimelineView races={decemberOnly2026} />);
-        rerender(<TimelineView races={mockRaces} />);
+        rerender(<TimelineView races={[mar2027]} />);
+        const anchorMar = document.getElementById("section-date-2027-03-01")!;
+        let topMar = 80;
+        vi.spyOn(anchorMar, "getBoundingClientRect").mockImplementation(
+          () => ({ top: topMar, bottom: topMar + 200, height: 200, left: 0, right: 0, width: 0, x: 0, y: topMar, toJSON: () => ({}) }) as DOMRect
+        );
+        window.dispatchEvent(new Event("scroll"));
+        topMar = 900;
+        rerender(<TimelineView races={[jan2027, mar2027]} />);
         expect(scrollBySpy).not.toHaveBeenCalled();
       } finally {
         scrollBySpy.mockRestore();

@@ -500,7 +500,7 @@ export function TimelineView({ races, className }: TimelineViewProps) {
 
   // 先頭セクションの画面内相対位置を追跡（過去年度データ先頭結合時のスクロールジャンプ抑止用）
   React.useEffect(() => {
-    if (!firstDate || typeof window === "undefined") return;
+    if (!firstDate || !prevUnloadedYear || typeof window === "undefined") return;
     const updateSnapshot = () => {
       const el = document.getElementById(`section-date-${firstDate}`);
       if (el) {
@@ -514,7 +514,7 @@ export function TimelineView({ races, className }: TimelineViewProps) {
     updateSnapshot();
     window.addEventListener("scroll", updateSnapshot, { passive: true });
     return () => window.removeEventListener("scroll", updateSnapshot);
-  }, [firstDate, minLoadedYear]);
+  }, [firstDate, minLoadedYear, prevUnloadedYear]);
 
   // 過去年度データが実際に先頭追加（minLoadedYear が減少）された際のみ、元の先頭セクションの表示位置を維持
   React.useLayoutEffect(() => {

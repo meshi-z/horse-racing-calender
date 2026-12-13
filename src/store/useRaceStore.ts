@@ -283,7 +283,6 @@ export const useRaceStore = create<RaceState>((set, get) => ({
 
     const cachedRaces = get().racesByYear[year];
     if (cachedRaces) {
-      get().addRacesForYear(year, cachedRaces);
       set({
         selectedYear: year,
         currentYearMonth: newYearMonth,

@@ -425,25 +425,32 @@ describe('useRaces hook', () => {
         json: async () => [mockRace],
       });
       globalThis.fetch = fetchMock;
+      // 実行日に依存しないよう Date のみ固定（waitFor のタイマーは実時間のまま）
+      vi.useFakeTimers({ toFake: ['Date'] });
+      vi.setSystemTime(new Date('2026-12-08T09:00:00.000Z'));
 
-      useRaceStore.setState({
-        selectedYear: 2027,
-        racesByYear: { 2026: [mockRace], 2027: [] },
-        loadedYears: [2026, 2027],
-      });
-      window.history.replaceState({}, '', '/?year=2027');
+      try {
+        useRaceStore.setState({
+          selectedYear: 2027,
+          racesByYear: { 2026: [mockRace], 2027: [] },
+          loadedYears: [2026, 2027],
+        });
+        window.history.replaceState({}, '', '/?year=2027');
 
-      const { result } = renderHook(() => useRaces());
-      await waitFor(() => expect(result.current.isLoading).toBe(false));
+        const { result } = renderHook(() => useRaces());
+        await waitFor(() => expect(result.current.isLoading).toBe(false));
 
-      act(() => {
-        window.history.replaceState({}, '', '/');
-        window.dispatchEvent(new PopStateEvent('popstate'));
-      });
+        act(() => {
+          window.history.replaceState({}, '', '/');
+          window.dispatchEvent(new PopStateEvent('popstate'));
+        });
 
-      await waitFor(() => {
-        expect(useRaceStore.getState().selectedYear).toBe(2026);
-      });
+        await waitFor(() => {
+          expect(useRaceStore.getState().selectedYear).toBe(2026);
+        });
+      } finally {
+        vi.useRealTimers();
+      }
     });
   });
 });
