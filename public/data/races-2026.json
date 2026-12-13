@@ -59271,6 +59271,20 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    },
+    "winner": {
+      "name": {
+        "ja": "NUMBERS",
+        "en": "NUMBERS",
+        "zh": "數字天文"
+      },
+      "jockey": {
+        "ja": "K C Leung",
+        "en": "K C Leung",
+        "zh": "梁家俊"
+      },
+      "horse_number": 2,
+      "time": "2:26.53"
     }
   },
   {
@@ -59298,6 +59312,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "エコロレーヴ"
+      },
+      "jockey": {
+        "ja": "T.マーカンド"
+      },
+      "horse_number": 10,
+      "time": "1:08.9"
     }
   },
   {
@@ -59356,6 +59380,20 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    },
+    "winner": {
+      "name": {
+        "ja": "KA YING RISING",
+        "en": "KA YING RISING",
+        "zh": "嘉應高昇"
+      },
+      "jockey": {
+        "ja": "Z Purton",
+        "en": "Z Purton",
+        "zh": "潘頓"
+      },
+      "horse_number": 1,
+      "time": "1:08.53"
     }
   },
   {
@@ -59386,6 +59424,20 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    },
+    "winner": {
+      "name": {
+        "ja": "LITTLE PARADISE",
+        "en": "LITTLE PARADISE",
+        "zh": "小鳥天堂"
+      },
+      "jockey": {
+        "ja": "J McDonald",
+        "en": "J McDonald",
+        "zh": "麥道朗"
+      },
+      "horse_number": 8,
+      "time": "1:33.47"
     }
   },
   {
@@ -59416,6 +59468,20 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    },
+    "winner": {
+      "name": {
+        "ja": "NUMBERS",
+        "en": "NUMBERS",
+        "zh": "數字天文"
+      },
+      "jockey": {
+        "ja": "K C Leung",
+        "en": "K C Leung",
+        "zh": "梁家俊"
+      },
+      "horse_number": 2,
+      "time": "2:26.53"
     }
   },
   {
@@ -59442,6 +59508,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "ヒマワリクン"
+      },
+      "jockey": {
+        "ja": "石川倭"
+      },
+      "horse_number": 6,
+      "time": "1:59.6"
     }
   },
   {
@@ -59468,6 +59544,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "クーアフュルスト"
+      },
+      "jockey": {
+        "ja": "吉原寛人"
+      },
+      "horse_number": 8,
+      "time": "2:10.0"
     }
   },
   {
