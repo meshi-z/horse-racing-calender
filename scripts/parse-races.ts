@@ -1436,15 +1436,6 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
     }
     console.log(`Merged ${usRaces.length} US races into races output.`);
 
-    // --- Process HK Races ---
-    console.log('Loading and merging HK races...');
-    const hkMaster = loadHkRaceMaster(rootDir);
-    const hkRaces = getHkRaces(hkMaster, confirmedTimesMap);
-    for (const hk of hkRaces) {
-      racesOutput.push(hk);
-    }
-    console.log(`Merged ${hkRaces.length} HK races into races output.`);
-
     // --- Process Ireland Races ---
     console.log('Loading and merging Ireland races...');
     const irelandMaster = loadIrelandRaceMaster(rootDir);
@@ -1462,6 +1453,19 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
       racesOutput.push(au);
     }
     console.log(`Merged ${australiaRaces.length} Australia races into races output.`);
+  }
+
+  // --- Process HK Races (2026 & 2027) ---
+  {
+    console.log('Loading and merging HK races...');
+    const hkMaster = loadHkRaceMaster(rootDir);
+    const hkRaces = getHkRaces(hkMaster, confirmedTimesMap).filter((hk) =>
+      years.includes(Number(hk.date.slice(0, 4)))
+    );
+    for (const hk of hkRaces) {
+      racesOutput.push(hk);
+    }
+    console.log(`Merged ${hkRaces.length} HK races into races output (years: ${years.join(', ')}).`);
   }
 
   // --- Reconcile race_winners.json IDs on dynamic ID shift & Merge Winners / Official URLs ---

@@ -118,7 +118,7 @@ describe('public/data/races.json integrity check', () => {
     expect(australiaRaces.filter((r) => r.grade === 'G3').length).toBe(174);
   });
 
-  it('2027年度のJRA・NAR重賞データ（races-2027.json / index.json）が公式番組仕様に準拠していること (Issue #328, #337)', () => {
+  it('2027年度のJRA・NAR・HKJC重賞データ（races-2027.json / index.json）が公式番組仕様に準拠していること (Issue #328, #337, #338)', () => {
     const shard2027Path = path.resolve(process.cwd(), 'public/data/races-2027.json');
     const indexPath = path.resolve(process.cwd(), 'public/data/index.json');
     expect(fs.existsSync(shard2027Path)).toBe(true);
@@ -127,12 +127,13 @@ describe('public/data/races.json integrity check', () => {
     const races2027 = JSON.parse(fs.readFileSync(shard2027Path, 'utf-8')) as Race[];
     const indexData = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
 
-    expect(races2027).toHaveLength(244);
+    expect(races2027).toHaveLength(266);
     expect(races2027.filter((r) => r.organization === 'jra')).toHaveLength(140);
     expect(races2027.filter((r) => r.organization === 'nar')).toHaveLength(104);
+    expect(races2027.filter((r) => r.organization === 'hkjc')).toHaveLength(22);
     expect(indexData.yearCounts['2026']).toBe(1681);
-    expect(indexData.yearCounts['2027']).toBe(244);
-    expect(indexData.totalRaces).toBe(1925);
+    expect(indexData.yearCounts['2027']).toBe(266);
+    expect(indexData.totalRaces).toBe(1947);
 
     // 未来年度のため全件未確定・winner未設定（空値原則）、リステッド(L)除外
     for (const r of races2027) {
