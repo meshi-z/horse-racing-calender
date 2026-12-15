@@ -60919,6 +60919,70 @@
     }
   },
   {
+    "id": "2027-au-g2-01",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "パースカップ",
+      "en": "Perth Cup",
+      "zh": "珀斯盃",
+      "fr": "Perth Cup"
+    },
+    "grade": "G2",
+    "date": "2027-01-01",
+    "start_time": "2027-01-01T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-01",
+    "course": {
+      "ja": "アスコット (豪)",
+      "en": "Ascot (AUS)",
+      "zh": "雅士閣 (澳洲)",
+      "fr": "Ascot (AUS)"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-01",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "LA TRICEクラシック",
+      "en": "La Trice Classic",
+      "zh": "La Trice經典賽",
+      "fr": "La Trice Classic"
+    },
+    "grade": "G3",
+    "date": "2027-01-01",
+    "start_time": "2027-01-01T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-01",
+    "course": {
+      "ja": "アスコット (豪)",
+      "en": "Ascot (AUS)",
+      "zh": "雅士閣 (澳洲)",
+      "fr": "Ascot (AUS)"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
     "id": "2027-hk-g3-01",
     "organization": "hkjc",
     "country_code": "HK",
@@ -60946,6 +61010,70 @@
       "code": "handicap",
       "ja": "ハンデ",
       "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-02",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ザ・バッファリング",
+      "en": "The Buffering",
+      "zh": "巴法林錦標",
+      "fr": "The Buffering"
+    },
+    "grade": "G3",
+    "date": "2027-01-02",
+    "start_time": "2027-01-02T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-02",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-03",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "VO ROGUEプレート",
+      "en": "Vo Rogue Plate",
+      "zh": "Vo Rogue碟",
+      "fr": "Vo Rogue Plate"
+    },
+    "grade": "G3",
+    "date": "2027-01-02",
+    "start_time": "2027-01-02T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-02",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1300,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
     }
   },
   {
@@ -61182,6 +61310,38 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-04",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "スタンディッシュハンデキャップ",
+      "en": "Standish Handicap",
+      "zh": "Standish讓賽",
+      "fr": "Standish Handicap"
+    },
+    "grade": "G3",
+    "date": "2027-01-09",
+    "start_time": "2027-01-09T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-09",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
     }
   },
   {
@@ -61561,6 +61721,102 @@
     }
   },
   {
+    "id": "2027-au-g2-02",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "STANLEY WOOTTONステークス",
+      "en": "Stanley Wootton Stakes",
+      "zh": "Stanley Wootton錦標",
+      "fr": "Stanley Wootton Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-01-22",
+    "start_time": "2027-01-22T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-22",
+    "course": {
+      "ja": "パケナム",
+      "en": "Pakenham",
+      "zh": "柏克咸",
+      "fr": "Pakenham"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g3-05",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "BLUE DIAMOND PREVIEW FILLY",
+      "en": "Blue Diamond Preview Filly",
+      "zh": "Blue Diamond Preview Filly",
+      "fr": "Blue Diamond Preview Filly"
+    },
+    "grade": "G3",
+    "date": "2027-01-23",
+    "start_time": "2027-01-23T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-23",
+    "course": {
+      "ja": "サンダウン",
+      "en": "Sandown",
+      "zh": "山當",
+      "fr": "Sandown"
+    },
+    "distance": 1000,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-06",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "MANFREDステークス",
+      "en": "Manfred Stakes",
+      "zh": "Manfred錦標",
+      "fr": "Manfred Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-01-23",
+    "start_time": "2027-01-23T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-23",
+    "course": {
+      "ja": "サンダウン",
+      "en": "Sandown",
+      "zh": "山當",
+      "fr": "Sandown"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-06",
     "organization": "jra",
     "country_code": "JP",
@@ -61747,6 +62003,198 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-07",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "CANONBURYステークス",
+      "en": "Canonbury Stakes",
+      "zh": "Canonbury錦標",
+      "fr": "Canonbury Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-01-30",
+    "start_time": "2027-01-30T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-30",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-08",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "MRC CHAIRMAN'Sステークス",
+      "en": "Mrc Chairman's Stakes",
+      "zh": "Mrc Chairman's錦標",
+      "fr": "Mrc Chairman's Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-01-30",
+    "start_time": "2027-01-30T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-30",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-09",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "GEOFFREY BELMAINEステークス",
+      "en": "Geoffrey Belmaine Stakes",
+      "zh": "Geoffrey Belmaine錦標",
+      "fr": "Geoffrey Belmaine Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-01-30",
+    "start_time": "2027-01-30T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-30",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-10",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ケヴィンヘイズステークス",
+      "en": "Kevin Hayes Stakes",
+      "zh": "奇雲希斯錦標",
+      "fr": "Kevin Hayes Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-01-30",
+    "start_time": "2027-01-30T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-30",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-11",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "FREDERICK CLISSOLDステークス",
+      "en": "Frederick Clissold Stakes",
+      "zh": "Frederick Clissold錦標",
+      "fr": "Frederick Clissold Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-01-30",
+    "start_time": "2027-01-30T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-30",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-12",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "WIDDENステークス",
+      "en": "Widden Stakes",
+      "zh": "Widden錦標",
+      "fr": "Widden Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-01-30",
+    "start_time": "2027-01-30T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-30",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
     }
   },
   {
@@ -61968,6 +62416,294 @@
     }
   },
   {
+    "id": "2027-au-g2-03",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "オータムステークス",
+      "en": "Autumn Stakes",
+      "zh": "秋季錦標",
+      "fr": "Autumn Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-02-06",
+    "start_time": "2027-02-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-06",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-04",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "BLUE DIAMOND PRELUDE C&G",
+      "en": "Blue Diamond Prelude C&g",
+      "zh": "Blue Diamond Prelude C&g",
+      "fr": "Blue Diamond Prelude C&g"
+    },
+    "grade": "G2",
+    "date": "2027-02-06",
+    "start_time": "2027-02-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-06",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-05",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "BLUE DIAMOND PRELUDE FILLY",
+      "en": "Blue Diamond Prelude Filly",
+      "zh": "Blue Diamond Prelude Filly",
+      "fr": "Blue Diamond Prelude Filly"
+    },
+    "grade": "G2",
+    "date": "2027-02-06",
+    "start_time": "2027-02-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-06",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-06",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ルビトンステークス",
+      "en": "Rubiton Stakes",
+      "zh": "Rubiton錦標",
+      "fr": "Rubiton Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-02-06",
+    "start_time": "2027-02-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-06",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-13",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "T S CARLYONカップ",
+      "en": "T S Carlyon Cup",
+      "zh": "T S Carlyon盃",
+      "fr": "T S Carlyon Cup"
+    },
+    "grade": "G3",
+    "date": "2027-02-06",
+    "start_time": "2027-02-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-06",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-14",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ESKIMO PRINCEステークス",
+      "en": "Eskimo Prince Stakes",
+      "zh": "Eskimo Prince錦標",
+      "fr": "Eskimo Prince Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-02-06",
+    "start_time": "2027-02-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-06",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-15",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ケビンヘファーナンステークス",
+      "en": "Kevin Heffernan Stakes",
+      "zh": "Kevin Heffernan錦標",
+      "fr": "Kevin Heffernan Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-02-06",
+    "start_time": "2027-02-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-06",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g3-16",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "HOBARTカップ",
+      "en": "Hobart Cup",
+      "zh": "Hobart盃",
+      "fr": "Hobart Cup"
+    },
+    "grade": "G3",
+    "date": "2027-02-07",
+    "start_time": "2027-02-07T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-07",
+    "course": {
+      "ja": "ホバート",
+      "en": "Hobart",
+      "zh": "荷巴特",
+      "fr": "Hobart"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-17",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "BOW MISTRESSトロフィー",
+      "en": "Bow Mistress Trophy",
+      "zh": "Bow Mistress獎盃",
+      "fr": "Bow Mistress Trophy"
+    },
+    "grade": "G3",
+    "date": "2027-02-07",
+    "start_time": "2027-02-07T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-07",
+    "course": {
+      "ja": "ホバート",
+      "en": "Hobart",
+      "zh": "荷巴特",
+      "fr": "Hobart"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-jra-g3-10",
     "organization": "jra",
     "country_code": "JP",
@@ -62126,6 +62862,262 @@
     }
   },
   {
+    "id": "2027-au-g1-01",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "アポロステークス",
+      "en": "Apollo Stakes",
+      "zh": "阿波羅錦標",
+      "fr": "Apollo Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-02-13",
+    "start_time": "2027-02-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-13",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g2-07",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "EXPRESSWAYステークス",
+      "en": "Expressway Stakes",
+      "zh": "Expressway錦標",
+      "fr": "Expressway Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-02-13",
+    "start_time": "2027-02-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-13",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-08",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ライトフィンガーズステークス",
+      "en": "Light Fingers Stakes",
+      "zh": "輕巧手指錦標",
+      "fr": "Light Fingers Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-02-13",
+    "start_time": "2027-02-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-13",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-18",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "THE DEBONAIR",
+      "en": "The Debonair",
+      "zh": "The Debonair",
+      "fr": "The Debonair"
+    },
+    "grade": "G3",
+    "date": "2027-02-13",
+    "start_time": "2027-02-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-13",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-19",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ディザイラブルステークス",
+      "en": "Desirable Stakes",
+      "zh": "可人兒錦標",
+      "fr": "Desirable Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-02-13",
+    "start_time": "2027-02-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-13",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-20",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "FRANCES TRESSADYステークス",
+      "en": "Frances Tressady Stakes",
+      "zh": "Frances Tressady錦標",
+      "fr": "Frances Tressady Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-02-13",
+    "start_time": "2027-02-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-13",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-21",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "タリンダートステークス",
+      "en": "Talindert Stakes",
+      "zh": "達靈德錦標",
+      "fr": "Talindert Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-02-13",
+    "start_time": "2027-02-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-13",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-22",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "TRISCAYステークス",
+      "en": "Triscay Stakes",
+      "zh": "Triscay錦標",
+      "fr": "Triscay Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-02-13",
+    "start_time": "2027-02-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-13",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
     "id": "2027-jra-jg3-01",
     "organization": "jra",
     "country_code": "JP",
@@ -62150,6 +63142,38 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g1-02",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ブラックキャビアライトニング",
+      "en": "Black Caviar Lightning",
+      "zh": "魚 itertools 閃電錦標",
+      "fr": "Black Caviar Lightning"
+    },
+    "grade": "G1",
+    "date": "2027-02-13",
+    "start_time": "2027-02-13T05:15:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-13",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
     }
   },
   {
@@ -62391,6 +63415,390 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-09",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "アンガスアルマナスステークス",
+      "en": "Angus Armanasco Stakes",
+      "zh": "Angus Armanasco錦標",
+      "fr": "Angus Armanasco Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-02-20",
+    "start_time": "2027-02-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-20",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-10",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "CAULFIELD AUTUMNクラシック",
+      "en": "Caulfield Autumn Classic",
+      "zh": "Caulfield Autumn經典賽",
+      "fr": "Caulfield Autumn Classic"
+    },
+    "grade": "G2",
+    "date": "2027-02-20",
+    "start_time": "2027-02-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-20",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-11",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ホバートビルステークス",
+      "en": "Hobartville Stakes",
+      "zh": "賀巴維爾錦標",
+      "fr": "Hobartville Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-02-20",
+    "start_time": "2027-02-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-20",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-12",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ミリーフォックスステークス",
+      "en": "Millie Fox Stakes",
+      "zh": "Millie Fox錦標",
+      "fr": "Millie Fox Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-02-20",
+    "start_time": "2027-02-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-20",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1300,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-13",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "シルバースリッパーステークス",
+      "en": "Silver Slipper Stakes",
+      "zh": "銀拖鞋錦標",
+      "fr": "Silver Slipper Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-02-20",
+    "start_time": "2027-02-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-20",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-24",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "MANNERISMステークス",
+      "en": "Mannerism Stakes",
+      "zh": "Mannerism錦標",
+      "fr": "Mannerism Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-02-20",
+    "start_time": "2027-02-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-20",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-25",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "PARRAMATTAカップ",
+      "en": "Parramatta Cup",
+      "zh": "Parramatta盃",
+      "fr": "Parramatta Cup"
+    },
+    "grade": "G3",
+    "date": "2027-02-20",
+    "start_time": "2027-02-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-20",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1900,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-26",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ゼディテイヴステークス",
+      "en": "Zeditave Stakes",
+      "zh": "Zeditave錦標",
+      "fr": "Zeditave Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-02-20",
+    "start_time": "2027-02-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-20",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g1-03",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ブルーダイヤモンドステークス",
+      "en": "Blue Diamond Stakes",
+      "zh": "藍鑽石錦標",
+      "fr": "Blue Diamond Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-02-20",
+    "start_time": "2027-02-20T04:40:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-20",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-23",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "LORD REIMSステークス",
+      "en": "Lord Reims Stakes",
+      "zh": "Lord Reims錦標",
+      "fr": "Lord Reims Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-02-20",
+    "start_time": "2027-02-20T05:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-20",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 2600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g1-04",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "フューチュリティステークス",
+      "en": "Futurity Stakes",
+      "zh": "未來錦標",
+      "fr": "Futurity Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-02-20",
+    "start_time": "2027-02-20T05:20:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-20",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g1-05",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "オークレイプレート",
+      "en": "Oakleigh Plate",
+      "zh": "渥利盾",
+      "fr": "Oakleigh Plate"
+    },
+    "grade": "G1",
+    "date": "2027-02-20",
+    "start_time": "2027-02-20T06:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-20",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
     }
   },
   {
@@ -62637,6 +64045,38 @@
     }
   },
   {
+    "id": "2027-au-g3-27",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "VAMOSステークス",
+      "en": "Vamos Stakes",
+      "zh": "Vamos錦標",
+      "fr": "Vamos Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-02-24",
+    "start_time": "2027-02-24T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-24",
+    "course": {
+      "ja": "ローンセストン",
+      "en": "Launceston",
+      "zh": "朗塞斯頓",
+      "fr": "Launceston"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-nar-s2-02",
     "organization": "nar",
     "country_code": "JP",
@@ -62712,6 +64152,262 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g1-07",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "サラウンドステークス",
+      "en": "Surround Stakes",
+      "zh": "環繞錦標",
+      "fr": "Surround Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-02-27",
+    "start_time": "2027-02-27T04:20:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-27",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-14",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ブレイミーステークス",
+      "en": "Blamey Stakes",
+      "zh": "布美錦標",
+      "fr": "Blamey Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-02-27",
+    "start_time": "2027-02-27T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-27",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-15",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "WIGGLEステークス",
+      "en": "Wiggle Stakes",
+      "zh": "Wiggle錦標",
+      "fr": "Wiggle Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-02-27",
+    "start_time": "2027-02-27T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-27",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-16",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "スカイラインステークス",
+      "en": "Skyline Stakes",
+      "zh": "Skyline錦標",
+      "fr": "Skyline Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-02-27",
+    "start_time": "2027-02-27T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-27",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-17",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "スウィートエンブレイスステークス",
+      "en": "Sweet Embrace Stakes",
+      "zh": "Sweet Embrace錦標",
+      "fr": "Sweet Embrace Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-02-27",
+    "start_time": "2027-02-27T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-27",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-28",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "リバプールシティカップ",
+      "en": "Liverpool City Cup",
+      "zh": "Liverpool City盃",
+      "fr": "Liverpool City Cup"
+    },
+    "grade": "G3",
+    "date": "2027-02-27",
+    "start_time": "2027-02-27T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-27",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1300,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g1-08",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ヴェリーエレガントステークス",
+      "en": "Verry Elleegant Stakes",
+      "zh": "雍容爾雅錦標",
+      "fr": "Verry Elleegant Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-02-27",
+    "start_time": "2027-02-27T05:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-27",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g1-06",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "オーストラリアンギニー",
+      "en": "Australian Guineas",
+      "zh": "澳洲堅尼",
+      "fr": "Australian Guineas"
+    },
+    "grade": "G1",
+    "date": "2027-02-27",
+    "start_time": "2027-02-27T05:15:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-27",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
     }
   },
   {
@@ -62934,6 +64630,486 @@
     }
   },
   {
+    "id": "2027-au-g3-29",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "NEWCASTLE NEWMARKET HCP",
+      "en": "Newcastle Newmarket Hcp",
+      "zh": "Newcastle Newmarket Hcp",
+      "fr": "Newcastle Newmarket Hcp"
+    },
+    "grade": "G3",
+    "date": "2027-03-05",
+    "start_time": "2027-03-05T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-05",
+    "course": {
+      "ja": "ニューカッスル",
+      "en": "Newcastle",
+      "zh": "紐卡素",
+      "fr": "Newcastle"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g1-10",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "カンタベリーステークス",
+      "en": "Canterbury Stakes",
+      "zh": "坎特伯雷錦標",
+      "fr": "Canterbury Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T04:20:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-06",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1300,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g1-09",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "オールスターマイル",
+      "en": "All-Star Mile",
+      "zh": "全明星一哩賽",
+      "fr": "All-Star Mile"
+    },
+    "grade": "G1",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-06",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g2-18",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "A.V KEWNEYステークス",
+      "en": "A.v Kewney Stakes",
+      "zh": "A.v Kewney錦標",
+      "fr": "A.v Kewney Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-06",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-19",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "AJC CHALLENGEステークス",
+      "en": "Ajc Challenge Stakes",
+      "zh": "Ajc Challenge錦標",
+      "fr": "Ajc Challenge Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-06",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g2-20",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "REISLING SLIPPER TRIAL",
+      "en": "Reisling Slipper Trial",
+      "zh": "Reisling Slipper Trial",
+      "fr": "Reisling Slipper Trial"
+    },
+    "grade": "G2",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-06",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-21",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "TODMAN SLIPPER TRIAL",
+      "en": "Todman Slipper Trial",
+      "zh": "Todman Slipper Trial",
+      "fr": "Todman Slipper Trial"
+    },
+    "grade": "G2",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-06",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-22",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "VRC SIRES' PRODUCEステークス",
+      "en": "Vrc Sires' Produce Stakes",
+      "zh": "Vrc Sires' Produce錦標",
+      "fr": "Vrc Sires' Produce Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-06",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-30",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ASPIRATIONクオリティ",
+      "en": "Aspiration Quality",
+      "zh": "Aspiration讓賽",
+      "fr": "Aspiration Quality"
+    },
+    "grade": "G3",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-06",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-31",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "MATRONステークス",
+      "en": "Matron Stakes",
+      "zh": "Matron錦標",
+      "fr": "Matron Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-06",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-32",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "OTTAWAステークス",
+      "en": "Ottawa Stakes",
+      "zh": "Ottawa錦標",
+      "fr": "Ottawa Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-06",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1000,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-33",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "SHAFTESBURY AVENUE HCP",
+      "en": "Shaftesbury Avenue Hcp",
+      "zh": "Shaftesbury Avenue Hcp",
+      "fr": "Shaftesbury Avenue Hcp"
+    },
+    "grade": "G3",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-06",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-34",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "WENONA GIRLハンデキャップ",
+      "en": "Wenona Girl Handicap",
+      "zh": "Wenona Girl讓賽",
+      "fr": "Wenona Girl Handicap"
+    },
+    "grade": "G3",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-06",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g1-12",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ランドウィックギニー",
+      "en": "Randwick Guineas",
+      "zh": "蘭域堅尼",
+      "fr": "Randwick Guineas"
+    },
+    "grade": "G1",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T05:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-06",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g1-11",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ニューマーケットハンデキャップ",
+      "en": "Newmarket Handicap",
+      "zh": "新市場讓賽",
+      "fr": "Newmarket Handicap"
+    },
+    "grade": "G1",
+    "date": "2027-03-06",
+    "start_time": "2027-03-06T05:15:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-06",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
     "id": "2027-jra-g2-07",
     "organization": "jra",
     "country_code": "JP",
@@ -62958,6 +65134,38 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-35",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "BLACK OPALステークス",
+      "en": "Black Opal Stakes",
+      "zh": "Black Opal錦標",
+      "fr": "Black Opal Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-07",
+    "start_time": "2027-03-07T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-07",
+    "course": {
+      "ja": "キャンベラ",
+      "en": "Canberra",
+      "zh": "坎培拉",
+      "fr": "Canberra"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
     }
   },
   {
@@ -63063,6 +65271,38 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-36",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "アデレードカップ",
+      "en": "Adelaide Cup",
+      "zh": "阿德萊德盃",
+      "fr": "Adelaide Cup"
+    },
+    "grade": "G3",
+    "date": "2027-03-08",
+    "start_time": "2027-03-08T05:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-08",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 3200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
     }
   },
   {
@@ -63223,6 +65463,262 @@
     }
   },
   {
+    "id": "2027-au-g3-37",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "KEITH F NOLANクラシック",
+      "en": "Keith F Nolan Classic",
+      "zh": "Keith F Nolan經典賽",
+      "fr": "Keith F Nolan Classic"
+    },
+    "grade": "G3",
+    "date": "2027-03-12",
+    "start_time": "2027-03-12T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-12",
+    "course": {
+      "ja": "ケンブラグランジ",
+      "en": "Kembla Grange",
+      "zh": "甘柏拉格蘭奇",
+      "fr": "Kembla Grange"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-23",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "アジャックスステークス",
+      "en": "Ajax Stakes",
+      "zh": "阿積士錦標",
+      "fr": "Ajax Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-03-13",
+    "start_time": "2027-03-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-13",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1500,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g2-24",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ピーターヤングステークス",
+      "en": "Peter Young Stakes",
+      "zh": "彼得楊錦標",
+      "fr": "Peter Young Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-03-13",
+    "start_time": "2027-03-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-13",
+    "course": {
+      "ja": "サンダウン",
+      "en": "Sandown",
+      "zh": "山當",
+      "fr": "Sandown"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g2-25",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ファーラップステークス",
+      "en": "Phar Lap Stakes",
+      "zh": "Phar Lap錦標",
+      "fr": "Phar Lap Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-03-13",
+    "start_time": "2027-03-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-13",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1500,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-38",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "マジックナイトステークス",
+      "en": "Magic Night Stakes",
+      "zh": "Magic Night錦標",
+      "fr": "Magic Night Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-13",
+    "start_time": "2027-03-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-13",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-39",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "MAURICE McCARTENステークス",
+      "en": "Maurice Mccarten Stakes",
+      "zh": "Maurice Mccarten錦標",
+      "fr": "Maurice Mccarten Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-13",
+    "start_time": "2027-03-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-13",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-40",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "パゴパゴステークス",
+      "en": "Pago Pago Stakes",
+      "zh": "Pago Pago錦標",
+      "fr": "Pago Pago Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-13",
+    "start_time": "2027-03-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-13",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-41",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "SKY HIGHステークス",
+      "en": "Sky High Stakes",
+      "zh": "Sky High錦標",
+      "fr": "Sky High Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-13",
+    "start_time": "2027-03-13T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-13",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
     "id": "2027-jra-jg2-01",
     "organization": "jra",
     "country_code": "JP",
@@ -63247,6 +65743,38 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g1-13",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "クールモアクラシック",
+      "en": "Coolmore Classic",
+      "zh": "高多芬經典賽",
+      "fr": "Coolmore Classic"
+    },
+    "grade": "G1",
+    "date": "2027-03-13",
+    "start_time": "2027-03-13T05:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-13",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1500,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
     }
   },
   {
@@ -63486,6 +66014,422 @@
     }
   },
   {
+    "id": "2027-au-g1-17",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ローズヒルギニー",
+      "en": "Rosehill Guineas",
+      "zh": "玫瑰崗堅尼",
+      "fr": "Rosehill Guineas"
+    },
+    "grade": "G1",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T03:10:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-20",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g1-16",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ランヴェットステークス",
+      "en": "Ranvet Stakes",
+      "zh": "蘭域錦標",
+      "fr": "Ranvet Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T03:45:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-20",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g1-14",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ジョージライダーステークス",
+      "en": "George Ryder Stakes",
+      "zh": "佐治萊德錦標",
+      "fr": "George Ryder Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T04:25:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-20",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1500,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g2-26",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "アリスタークラークステークス",
+      "en": "Alister Clark Stakes",
+      "zh": "奇勒錦標",
+      "fr": "Alister Clark Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-20",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-27",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "MOONEE VALLEY FILLIESクラシック",
+      "en": "Moonee Valley Fillies Classic",
+      "zh": "Moonee Valley Fillies經典賽",
+      "fr": "Moonee Valley Fillies Classic"
+    },
+    "grade": "G2",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-20",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-28",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "サンラインステークス",
+      "en": "Sunline Stakes",
+      "zh": "Sunline錦標",
+      "fr": "Sunline Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-20",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g3-42",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "TYPHOON TRACYステークス",
+      "en": "Typhoon Tracy Stakes",
+      "zh": "Typhoon Tracy錦標",
+      "fr": "Typhoon Tracy Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-20",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-43",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "BIRTHDAY CARDステークス",
+      "en": "Birthday Card Stakes",
+      "zh": "Birthday Card錦標",
+      "fr": "Birthday Card Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-20",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-44",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ダービーマンローステークス",
+      "en": "Darby Munro Stakes",
+      "zh": "達比孟羅錦標",
+      "fr": "Darby Munro Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-20",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-45",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "EPONAステークス",
+      "en": "Epona Stakes",
+      "zh": "Epona錦標",
+      "fr": "Epona Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-20",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1900,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-46",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "N E MANIONカップ",
+      "en": "N E Manion Cup",
+      "zh": "N E Manion盃",
+      "fr": "N E Manion Cup"
+    },
+    "grade": "G3",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-20",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g1-18",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ザ・ギャラクシー",
+      "en": "The Galaxy",
+      "zh": "星河大賽",
+      "fr": "The Galaxy"
+    },
+    "grade": "G1",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T05:05:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-20",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g1-15",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ゴールデンスリッパー",
+      "en": "Golden Slipper Stakes",
+      "zh": "金拖鞋大賽",
+      "fr": "Golden Slipper Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T05:45:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-20",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
     "id": "2027-jra-g3-18",
     "organization": "jra",
     "country_code": "JP",
@@ -63510,6 +66454,38 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g1-19",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ウィリアムレイドステークス",
+      "en": "William Reid Stakes",
+      "zh": "威廉烈特錦標",
+      "fr": "William Reid Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-03-20",
+    "start_time": "2027-03-20T10:15:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-20",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
     }
   },
   {
@@ -63754,6 +66730,358 @@
     }
   },
   {
+    "id": "2027-au-g1-22",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ヴァイナリースタッドステークス",
+      "en": "Vinery Stud Stakes",
+      "zh": "葡萄園育馬場錦標",
+      "fr": "Vinery Stud Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-03-27",
+    "start_time": "2027-03-27T04:20:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-27",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-29",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "エマンシペーションステークス",
+      "en": "Emancipation Stakes",
+      "zh": "Emancipation錦標",
+      "fr": "Emancipation Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-03-27",
+    "start_time": "2027-03-27T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-27",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1500,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-30",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "タロックステークス",
+      "en": "Tulloch Stakes",
+      "zh": "杜勒錦標",
+      "fr": "Tulloch Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-03-27",
+    "start_time": "2027-03-27T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-27",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-47",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ドンカスタープレリュード",
+      "en": "Doncaster Prelude",
+      "zh": "唐卡斯特預賽",
+      "fr": "Doncaster Prelude"
+    },
+    "grade": "G3",
+    "date": "2027-03-27",
+    "start_time": "2027-03-27T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-27",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1500,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-48",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ムーンバプレート",
+      "en": "Moomba Plate",
+      "zh": "蒙巴碟",
+      "fr": "Moomba Plate"
+    },
+    "grade": "G3",
+    "date": "2027-03-27",
+    "start_time": "2027-03-27T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-27",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-49",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "NEVILLE SELLWOODステークス",
+      "en": "Neville Sellwood Stakes",
+      "zh": "Neville Sellwood錦標",
+      "fr": "Neville Sellwood Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-27",
+    "start_time": "2027-03-27T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-27",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-50",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "スターキングダムステークス",
+      "en": "Star Kingdom Stakes",
+      "zh": "Star Kingdom錦標",
+      "fr": "Star Kingdom Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-27",
+    "start_time": "2027-03-27T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-27",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-51",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "T L BAILLIEU HCP",
+      "en": "T L Baillieu Hcp",
+      "zh": "T L Baillieu Hcp",
+      "fr": "T L Baillieu Hcp"
+    },
+    "grade": "G3",
+    "date": "2027-03-27",
+    "start_time": "2027-03-27T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-27",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-52",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "THOROUGHBRED BREEDERSステークス",
+      "en": "Thoroughbred Breeders Stakes",
+      "zh": "Thoroughbred Breeders錦標",
+      "fr": "Thoroughbred Breeders Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-03-27",
+    "start_time": "2027-03-27T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-27",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g1-21",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "タンクレッドステークス",
+      "en": "Tancred Stakes",
+      "zh": "鄧格錦標",
+      "fr": "Tancred Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-03-27",
+    "start_time": "2027-03-27T05:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-27",
+    "course": {
+      "ja": "ローズヒルガーデンズ",
+      "en": "Rosehill Gardens",
+      "zh": "玫瑰崗",
+      "fr": "Rosehill Gardens"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g1-20",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "オーストラリアンカップ",
+      "en": "Australian Cup",
+      "zh": "澳洲盃",
+      "fr": "Australian Cup"
+    },
+    "grade": "G1",
+    "date": "2027-03-27",
+    "start_time": "2027-03-27T05:15:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-27",
+    "course": {
+      "ja": "フレミントン",
+      "en": "Flemington",
+      "zh": "費明頓",
+      "fr": "Flemington"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-jra-g2-12",
     "organization": "jra",
     "country_code": "JP",
@@ -63967,6 +67295,358 @@
     }
   },
   {
+    "id": "2027-au-g1-24",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ATCサイアーズプロデュースステークス",
+      "en": "ATC Sires' Produce Stakes",
+      "zh": "澳洲賽馬會育馬者錦標",
+      "fr": "ATC Sires' Produce Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-04-03",
+    "start_time": "2027-04-03T03:15:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-03",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g1-23",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "オーストラリアンダービー",
+      "en": "Australian Derby",
+      "zh": "澳洲打吡",
+      "fr": "Derby Australien"
+    },
+    "grade": "G1",
+    "date": "2027-04-03",
+    "start_time": "2027-04-03T03:55:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-03",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-53",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ADRIAN KNOXステークス",
+      "en": "Adrian Knox Quality Stakes",
+      "zh": "Adrian Knox錦標",
+      "fr": "Adrian Knox Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-04-03",
+    "start_time": "2027-04-03T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-03",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-54",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "AJC CARBINE CLUBステークス",
+      "en": "Ajc Carbine Club Stakes",
+      "zh": "Ajc Carbine Club錦標",
+      "fr": "Ajc Carbine Club Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-04-03",
+    "start_time": "2027-04-03T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-03",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-55",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "AJC CHAIRMANSハンデキャップ",
+      "en": "Ajc Chairmans Handicap",
+      "zh": "Ajc Chairmans讓賽",
+      "fr": "Ajc Chairmans Handicap"
+    },
+    "grade": "G3",
+    "date": "2027-04-03",
+    "start_time": "2027-04-03T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-03",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 2600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-56",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "VATC EASTERカップ",
+      "en": "Vatc Easter Cup",
+      "zh": "Vatc Easter盃",
+      "fr": "Vatc Easter Cup"
+    },
+    "grade": "G3",
+    "date": "2027-04-03",
+    "start_time": "2027-04-03T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-03",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-57",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "キンダーガーテンステークス",
+      "en": "Kindergarten Stakes",
+      "zh": "Kindergarten錦標",
+      "fr": "Kindergarten Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-04-03",
+    "start_time": "2027-04-03T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-03",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-58",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "P J BELLステークス",
+      "en": "P J Bell Stakes",
+      "zh": "P J Bell錦標",
+      "fr": "P J Bell Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-04-03",
+    "start_time": "2027-04-03T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-03",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-59",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "VICTORIAハンデキャップ",
+      "en": "Victoria Handicap",
+      "zh": "Victoria讓賽",
+      "fr": "Victoria Handicap"
+    },
+    "grade": "G3",
+    "date": "2027-04-03",
+    "start_time": "2027-04-03T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-03",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g1-26",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "TJスミスステークス",
+      "en": "TJ Smith Stakes",
+      "zh": "史密夫錦標",
+      "fr": "TJ Smith Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-04-03",
+    "start_time": "2027-04-03T04:35:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-03",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g1-25",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ドンカスターマイル",
+      "en": "Doncaster Mile",
+      "zh": "唐加士打一哩賽",
+      "fr": "Doncaster Mile"
+    },
+    "grade": "G1",
+    "date": "2027-04-03",
+    "start_time": "2027-04-03T05:15:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-03",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
     "id": "2027-jra-g3-24",
     "organization": "jra",
     "country_code": "JP",
@@ -64018,6 +67698,38 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-60",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "WA OAKS",
+      "en": "WA Oaks",
+      "zh": "Wa Oaks",
+      "fr": "Wa Oaks"
+    },
+    "grade": "G3",
+    "date": "2027-04-03",
+    "start_time": "2027-04-03T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-03",
+    "course": {
+      "ja": "アスコット (豪)",
+      "en": "Ascot (AUS)",
+      "zh": "雅士閣 (澳洲)",
+      "fr": "Ascot (AUS)"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
     }
   },
   {
@@ -64161,6 +67873,326 @@
     }
   },
   {
+    "id": "2027-au-g1-27",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "オーストラリアンオークス",
+      "en": "Australian Oaks",
+      "zh": "澳洲橡樹大賽",
+      "fr": "Oaks d'Australie"
+    },
+    "grade": "G1",
+    "date": "2027-04-10",
+    "start_time": "2027-04-10T04:35:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-10",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g1-30",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "シドニーカップ",
+      "en": "Sydney Cup",
+      "zh": "悉尼盃",
+      "fr": "Sydney Cup"
+    },
+    "grade": "G1",
+    "date": "2027-04-10",
+    "start_time": "2027-04-10T05:15:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-10",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 3200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g2-31",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ROYAL SOVEREIGNステークス",
+      "en": "Royal Sovereign Stakes",
+      "zh": "Royal Sovereign錦標",
+      "fr": "Royal Sovereign Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-04-10",
+    "start_time": "2027-04-10T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-10",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-32",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "KEITH MACKAYハンデキャップ",
+      "en": "Keith Mackay Handicap",
+      "zh": "Keith Mackay讓賽",
+      "fr": "Keith Mackay Handicap"
+    },
+    "grade": "G2",
+    "date": "2027-04-10",
+    "start_time": "2027-04-10T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-10",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-33",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "SAPPHIREステークス",
+      "en": "Sapphire Stakes",
+      "zh": "Sapphire錦標",
+      "fr": "Sapphire Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-04-10",
+    "start_time": "2027-04-10T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-10",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-62",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ファーンヒルハンデキャップ",
+      "en": "Fernhill Handicap",
+      "zh": "蕨山讓賽",
+      "fr": "Fernhill Handicap"
+    },
+    "grade": "G3",
+    "date": "2027-04-10",
+    "start_time": "2027-04-10T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-10",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g1-28",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "クイーンエリザベスステークス",
+      "en": "Queen Elizabeth Stakes",
+      "zh": "女皇伊利沙伯錦標",
+      "fr": "Queen Elizabeth Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-04-10",
+    "start_time": "2027-04-10T05:55:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-10",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g3-61",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "AURARIAステークス",
+      "en": "Auraria Stakes",
+      "zh": "Auraria錦標",
+      "fr": "Auraria Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-04-10",
+    "start_time": "2027-04-10T06:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-10",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-64",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "R N IRWINステークス",
+      "en": "R N Irwin Stakes",
+      "zh": "R N Irwin錦標",
+      "fr": "R N Irwin Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-04-10",
+    "start_time": "2027-04-10T06:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-10",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g1-29",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "クイーンオブザターフステークス",
+      "en": "Queen of the Turf Stakes",
+      "zh": "草地女皇錦標",
+      "fr": "Queen of the Turf Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-04-10",
+    "start_time": "2027-04-10T06:35:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-10",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-jra-g2-14",
     "organization": "jra",
     "country_code": "JP",
@@ -64212,6 +68244,70 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-63",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "WATC GIMCRACKステークス",
+      "en": "Gimcrack Stakes",
+      "zh": "Watc Gimcrack錦標",
+      "fr": "Watc Gimcrack Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-04-10",
+    "start_time": "2027-04-10T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-10",
+    "course": {
+      "ja": "アスコット (豪)",
+      "en": "Ascot (AUS)",
+      "zh": "雅士閣 (澳洲)",
+      "fr": "Ascot (AUS)"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-65",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ROMAカップ",
+      "en": "Roma Cup",
+      "zh": "Roma盃",
+      "fr": "Roma Cup"
+    },
+    "grade": "G3",
+    "date": "2027-04-10",
+    "start_time": "2027-04-10T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-10",
+    "course": {
+      "ja": "アスコット (豪)",
+      "en": "Ascot (AUS)",
+      "zh": "雅士閣 (澳洲)",
+      "fr": "Ascot (AUS)"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
     }
   },
   {
@@ -64269,6 +68365,166 @@
     }
   },
   {
+    "id": "2027-au-g1-32",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "シャンペンステークス",
+      "en": "Champagne Stakes",
+      "zh": "香檳錦標",
+      "fr": "Champagne Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-04-17",
+    "start_time": "2027-04-17T05:10:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-17",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-66",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "FRANK PACKERプレート",
+      "en": "Frank Packer Plate",
+      "zh": "Frank Packer碟",
+      "fr": "Frank Packer Plate"
+    },
+    "grade": "G3",
+    "date": "2027-04-17",
+    "start_time": "2027-04-17T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-17",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-67",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ホールマークステークス",
+      "en": "Hall Mark Stakes",
+      "zh": "Hall Mark錦標",
+      "fr": "Hall Mark Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-04-17",
+    "start_time": "2027-04-17T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-17",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-68",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "J H B CARRステークス",
+      "en": "J H B Carr Stakes",
+      "zh": "J H B Carr錦標",
+      "fr": "J H B Carr Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-04-17",
+    "start_time": "2027-04-17T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-17",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-69",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "JRAプレート",
+      "en": "Japan Racing Association Plate",
+      "zh": "Japan Racing Association碟",
+      "fr": "Japan Racing Association Plate"
+    },
+    "grade": "G3",
+    "date": "2027-04-17",
+    "start_time": "2027-04-17T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-17",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
     "id": "2027-jra-jg1-01",
     "organization": "jra",
     "country_code": "JP",
@@ -64297,6 +68553,38 @@
     }
   },
   {
+    "id": "2027-au-g1-31",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "オールエイジドステークス",
+      "en": "All Aged Stakes",
+      "zh": "全齡錦標",
+      "fr": "All Aged Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-04-17",
+    "start_time": "2027-04-17T05:50:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-17",
+    "course": {
+      "ja": "ロイヤルランドウィック",
+      "en": "Royal Randwick",
+      "zh": "皇家蘭域",
+      "fr": "Royal Randwick"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-jra-g3-25",
     "organization": "jra",
     "country_code": "JP",
@@ -64321,6 +68609,38 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-70",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "WATC DERBY",
+      "en": "WATC Derby",
+      "zh": "Watc Derby",
+      "fr": "Watc Derby"
+    },
+    "grade": "G3",
+    "date": "2027-04-17",
+    "start_time": "2027-04-17T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-17",
+    "course": {
+      "ja": "アスコット (豪)",
+      "en": "Ascot (AUS)",
+      "zh": "雅士閣 (澳洲)",
+      "fr": "Ascot (AUS)"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
     }
   },
   {
@@ -64379,6 +68699,230 @@
     }
   },
   {
+    "id": "2027-au-g1-34",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ロバートサングスターステークス",
+      "en": "Robert Sangster Stakes",
+      "zh": "羅拔桑士達錦標",
+      "fr": "Robert Sangster Stakes"
+    },
+    "grade": "G1",
+    "date": "2027-04-24",
+    "start_time": "2027-04-24T05:45:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-24",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g2-35",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "QUEEN OF THE SOUTHステークス",
+      "en": "Queen of the South Stakes",
+      "zh": "Queen of the South錦標",
+      "fr": "Queen of the South Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-04-24",
+    "start_time": "2027-04-24T06:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-24",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-37",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "TOBIN BRONZEステークス",
+      "en": "Tobin Bronze Stakes",
+      "zh": "Tobin Bronze錦標",
+      "fr": "Tobin Bronze Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-04-24",
+    "start_time": "2027-04-24T06:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-24",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-71",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "BREEDERSステークス",
+      "en": "Breeders Stakes",
+      "zh": "Breeders錦標",
+      "fr": "Breeders Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-04-24",
+    "start_time": "2027-04-24T06:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-24",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-72",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "SAJC CHAIRMAN'Sステークス",
+      "en": "Sajc Chairman's Stakes",
+      "zh": "Sajc Chairman's錦標",
+      "fr": "Sajc Chairman's Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-04-24",
+    "start_time": "2027-04-24T06:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-24",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-73",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "D C MCKAYステークス",
+      "en": "D C Mckay Stakes",
+      "zh": "D C Mckay錦標",
+      "fr": "D C Mckay Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-04-24",
+    "start_time": "2027-04-24T06:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-24",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g1-33",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "オーストララシアンオークス",
+      "en": "Australasian Oaks",
+      "zh": "澳大拉西亞橡樹大賽",
+      "fr": "Australasian Oaks"
+    },
+    "grade": "G1",
+    "date": "2027-04-24",
+    "start_time": "2027-04-24T06:25:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-24",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
     "id": "2027-jra-g2-15",
     "organization": "jra",
     "country_code": "JP",
@@ -64403,6 +68947,70 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-34",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "KARRAKATTAプレート",
+      "en": "Karrakatta Plate",
+      "zh": "Karrakatta碟",
+      "fr": "Karrakatta Plate"
+    },
+    "grade": "G2",
+    "date": "2027-04-24",
+    "start_time": "2027-04-24T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-24",
+    "course": {
+      "ja": "アスコット (豪)",
+      "en": "Ascot (AUS)",
+      "zh": "雅士閣 (澳洲)",
+      "fr": "Ascot (AUS)"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-36",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ザ・クオッカ",
+      "en": "The Quokka",
+      "zh": "短尾矮袋鼠錦標",
+      "fr": "The Quokka"
+    },
+    "grade": "G2",
+    "date": "2027-04-24",
+    "start_time": "2027-04-24T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-04-24",
+    "course": {
+      "ja": "アスコット (豪)",
+      "en": "Ascot (AUS)",
+      "zh": "雅士閣 (澳洲)",
+      "fr": "Ascot (AUS)"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
     }
   },
   {
@@ -64573,6 +69181,198 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-38",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "QUEENSLANDギニー",
+      "en": "Queensland Guineas",
+      "zh": "Queensland堅尼",
+      "fr": "Queensland Guineas"
+    },
+    "grade": "G2",
+    "date": "2027-05-01",
+    "start_time": "2027-05-01T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-01",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-39",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ビクトリーステークス",
+      "en": "Victory Stakes",
+      "zh": "Victory錦標",
+      "fr": "Victory Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-05-01",
+    "start_time": "2027-05-01T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-01",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g3-74",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ホークスベリークラウン",
+      "en": "Hawkesbury Crown",
+      "zh": "Hawkesbury Crown",
+      "fr": "Hawkesbury Crown"
+    },
+    "grade": "G3",
+    "date": "2027-05-01",
+    "start_time": "2027-05-01T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-01",
+    "course": {
+      "ja": "ホークスベリー",
+      "en": "Hawkesbury",
+      "zh": "霍克斯伯里",
+      "fr": "Hawkesbury"
+    },
+    "distance": 1300,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-75",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ホークスベリーゴールドカップ",
+      "en": "Hawkesbury Gold Cup",
+      "zh": "Hawkesbury Gold盃",
+      "fr": "Hawkesbury Gold Cup"
+    },
+    "grade": "G3",
+    "date": "2027-05-01",
+    "start_time": "2027-05-01T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-01",
+    "course": {
+      "ja": "ホークスベリー",
+      "en": "Hawkesbury",
+      "zh": "霍克斯伯里",
+      "fr": "Hawkesbury"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-76",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ホークスベリーギニー",
+      "en": "Hawkesbury Guineas",
+      "zh": "Hawkesbury堅尼",
+      "fr": "Hawkesbury Guineas"
+    },
+    "grade": "G3",
+    "date": "2027-05-01",
+    "start_time": "2027-05-01T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-01",
+    "course": {
+      "ja": "ホークスベリー",
+      "en": "Hawkesbury",
+      "zh": "霍克斯伯里",
+      "fr": "Hawkesbury"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g1-35",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "サウスオーストラリアンダービー",
+      "en": "South Australian Derby",
+      "zh": "南澳打吡",
+      "fr": "Derby d'Australie du Sud"
+    },
+    "grade": "G1",
+    "date": "2027-05-01",
+    "start_time": "2027-05-01T06:15:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-01",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 2500,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
     }
   },
   {
@@ -64766,6 +69566,294 @@
     }
   },
   {
+    "id": "2027-au-g2-40",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "A D HOLLINDALEステークス",
+      "en": "A D Hollindale Stakes",
+      "zh": "A D Hollindale錦標",
+      "fr": "A D Hollindale Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-05-08",
+    "start_time": "2027-05-08T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-08",
+    "course": {
+      "ja": "ゴールドコースト",
+      "en": "Gold Coast",
+      "zh": "黃金海岸",
+      "fr": "Gold Coast"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g3-79",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ゴールドコーストブレスレット",
+      "en": "Gold Coast Bracelet",
+      "zh": "黃金海岸手鐲錦標",
+      "fr": "Gold Coast Bracelet"
+    },
+    "grade": "G3",
+    "date": "2027-05-08",
+    "start_time": "2027-05-08T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-08",
+    "course": {
+      "ja": "ゴールドコースト",
+      "en": "Gold Coast",
+      "zh": "黃金海岸",
+      "fr": "Gold Coast"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-80",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "GOLD COASTギニー",
+      "en": "Gold Coast Guineas",
+      "zh": "Gold Coast堅尼",
+      "fr": "Gold Coast Guineas"
+    },
+    "grade": "G3",
+    "date": "2027-05-08",
+    "start_time": "2027-05-08T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-08",
+    "course": {
+      "ja": "ゴールドコースト",
+      "en": "Gold Coast",
+      "zh": "黃金海岸",
+      "fr": "Gold Coast"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-82",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "KEN RUSSELL MEMORIALクラシック",
+      "en": "Ken Russell Memorial Classic",
+      "zh": "Ken Russell Memorial經典賽",
+      "fr": "Ken Russell Memorial Classic"
+    },
+    "grade": "G3",
+    "date": "2027-05-08",
+    "start_time": "2027-05-08T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-08",
+    "course": {
+      "ja": "ゴールドコースト",
+      "en": "Gold Coast",
+      "zh": "黃金海岸",
+      "fr": "Gold Coast"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-77",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "R A LEEステークス",
+      "en": "R a Lee Stakes",
+      "zh": "R a Lee錦標",
+      "fr": "R a Lee Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-05-08",
+    "start_time": "2027-05-08T06:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-08",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-78",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "NATIONALステークス",
+      "en": "National Stakes",
+      "zh": "National錦標",
+      "fr": "National Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-05-08",
+    "start_time": "2027-05-08T06:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-08",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-81",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "SA FILLIESクラシック",
+      "en": "SA Fillies Classic",
+      "zh": "Sa Fillies經典賽",
+      "fr": "Sa Fillies Classic"
+    },
+    "grade": "G3",
+    "date": "2027-05-08",
+    "start_time": "2027-05-08T06:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-08",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 2500,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-83",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "PROUD MISSステークス",
+      "en": "Proud Miss Stakes",
+      "zh": "Proud Miss錦標",
+      "fr": "Proud Miss Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-05-08",
+    "start_time": "2027-05-08T06:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-08",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g1-36",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ザ・グッドウッド",
+      "en": "The Goodwood",
+      "zh": "古活讓賽",
+      "fr": "The Goodwood"
+    },
+    "grade": "G1",
+    "date": "2027-05-08",
+    "start_time": "2027-05-08T06:15:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-08",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
     "id": "2027-jra-g3-28",
     "organization": "jra",
     "country_code": "JP",
@@ -64820,6 +69908,38 @@
     }
   },
   {
+    "id": "2027-au-g3-84",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "WATC SIRES' PRODUCE",
+      "en": "WATC Sires' Produce Stakes",
+      "zh": "Watc Sires' Produce",
+      "fr": "Watc Sires' Produce"
+    },
+    "grade": "G3",
+    "date": "2027-05-08",
+    "start_time": "2027-05-08T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-08",
+    "course": {
+      "ja": "アスコット (豪)",
+      "en": "Ascot (AUS)",
+      "zh": "雅士閣 (澳洲)",
+      "fr": "Ascot (AUS)"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
     "id": "2027-jra-g1-07",
     "organization": "jra",
     "country_code": "JP",
@@ -64844,6 +69964,38 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g3-85",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "NORTHAMステークス",
+      "en": "Northam Stakes",
+      "zh": "Northam錦標",
+      "fr": "Northam Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-05-09",
+    "start_time": "2027-05-09T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-09",
+    "course": {
+      "ja": "ノーザム",
+      "en": "Northam",
+      "zh": "諾瑟姆",
+      "fr": "Northam"
+    },
+    "distance": 1300,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
     }
   },
   {
@@ -64873,6 +70025,38 @@
     }
   },
   {
+    "id": "2027-au-g3-86",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "AJC CHAIRMANSハンデキャップ",
+      "en": "Ajc Chairmans Handicap",
+      "zh": "Ajc Chairmans讓賽",
+      "fr": "Ajc Chairmans Handicap"
+    },
+    "grade": "G3",
+    "date": "2027-05-15",
+    "start_time": "2027-05-15T04:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-15",
+    "course": {
+      "ja": "ドゥームベン",
+      "en": "Doomben",
+      "zh": "多姆奔",
+      "fr": "Doomben"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
     "id": "2027-jra-jg3-02",
     "organization": "jra",
     "country_code": "JP",
@@ -64897,6 +70081,134 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-41",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "CHAMPAGNEクラシック",
+      "en": "Champagne Classic",
+      "zh": "Champagne經典賽",
+      "fr": "Champagne Classic"
+    },
+    "grade": "G2",
+    "date": "2027-05-15",
+    "start_time": "2027-05-15T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-15",
+    "course": {
+      "ja": "ドゥームベン",
+      "en": "Doomben",
+      "zh": "多姆奔",
+      "fr": "Doomben"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-42",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "THE ROSES",
+      "en": "The Roses",
+      "zh": "The Roses",
+      "fr": "The Roses"
+    },
+    "grade": "G2",
+    "date": "2027-05-15",
+    "start_time": "2027-05-15T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-15",
+    "course": {
+      "ja": "ドゥームベン",
+      "en": "Doomben",
+      "zh": "多姆奔",
+      "fr": "Doomben"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-87",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "DARK JEWELクラシック",
+      "en": "Dark Jewel Classic",
+      "zh": "Dark Jewel經典賽",
+      "fr": "Dark Jewel Classic"
+    },
+    "grade": "G3",
+    "date": "2027-05-15",
+    "start_time": "2027-05-15T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-15",
+    "course": {
+      "ja": "スコーン",
+      "en": "Scone",
+      "zh": "斯康",
+      "fr": "Scone"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g1-37",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ドゥームベン10000",
+      "en": "Doomben 10,000",
+      "zh": "東奔一萬錦標",
+      "fr": "Doomben 10,000"
+    },
+    "grade": "G1",
+    "date": "2027-05-15",
+    "start_time": "2027-05-15T05:40:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-15",
+    "course": {
+      "ja": "ドゥームベン",
+      "en": "Doomben",
+      "zh": "多姆奔",
+      "fr": "Doomben"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
     }
   },
   {
@@ -64954,6 +70266,134 @@
     }
   },
   {
+    "id": "2027-au-g3-89",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "BRCスプリント",
+      "en": "Brc Sprint",
+      "zh": "Brc短途錦標",
+      "fr": "Brc Sprint"
+    },
+    "grade": "G3",
+    "date": "2027-05-22",
+    "start_time": "2027-05-22T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-22",
+    "course": {
+      "ja": "ドゥームベン",
+      "en": "Doomben",
+      "zh": "多姆奔",
+      "fr": "Doomben"
+    },
+    "distance": 1350,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-90",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "GLENLOGAN PARKステークス",
+      "en": "Glenlogan Park Stakes",
+      "zh": "Glenlogan Park錦標",
+      "fr": "Glenlogan Park Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-05-22",
+    "start_time": "2027-05-22T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-22",
+    "course": {
+      "ja": "ドゥームベン",
+      "en": "Doomben",
+      "zh": "多姆奔",
+      "fr": "Doomben"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-91",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ROUGH HABITプレート",
+      "en": "Rough Habit Plate",
+      "zh": "Rough Habit碟",
+      "fr": "Rough Habit Plate"
+    },
+    "grade": "G3",
+    "date": "2027-05-22",
+    "start_time": "2027-05-22T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-22",
+    "course": {
+      "ja": "ドゥームベン",
+      "en": "Doomben",
+      "zh": "多姆奔",
+      "fr": "Doomben"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g1-38",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ドゥームベンカップ",
+      "en": "Doomben Cup",
+      "zh": "東奔盃",
+      "fr": "Doomben Cup"
+    },
+    "grade": "G1",
+    "date": "2027-05-22",
+    "start_time": "2027-05-22T05:40:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-22",
+    "course": {
+      "ja": "ドゥームベン",
+      "en": "Doomben",
+      "zh": "多姆奔",
+      "fr": "Doomben"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-jra-g3-30",
     "organization": "jra",
     "country_code": "JP",
@@ -64978,6 +70418,38 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-88",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "BELMONTスプリント",
+      "en": "Belmont Sprint",
+      "zh": "Belmont短途錦標",
+      "fr": "Belmont Sprint"
+    },
+    "grade": "G3",
+    "date": "2027-05-22",
+    "start_time": "2027-05-22T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-22",
+    "course": {
+      "ja": "ベルモント (豪)",
+      "en": "Belmont (AUS)",
+      "zh": "貝蒙 (澳洲)",
+      "fr": "Belmont (AUS)"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
     }
   },
   {
@@ -65062,6 +70534,262 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g1-40",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "クイーンズランドオークス",
+      "en": "Queensland Oaks",
+      "zh": "昆士蘭橡樹大賽",
+      "fr": "Oaks du Queensland"
+    },
+    "grade": "G1",
+    "date": "2027-05-29",
+    "start_time": "2027-05-29T05:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-29",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 2200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-43",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "BRC SIRES' PRODUCE",
+      "en": "Brc Sires' Produce",
+      "zh": "Brc Sires' Produce",
+      "fr": "Brc Sires' Produce"
+    },
+    "grade": "G2",
+    "date": "2027-05-29",
+    "start_time": "2027-05-29T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-29",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g2-44",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "FRED BESTクラシック",
+      "en": "Fred Best Classic",
+      "zh": "Fred Best經典賽",
+      "fr": "Fred Best Classic"
+    },
+    "grade": "G2",
+    "date": "2027-05-29",
+    "start_time": "2027-05-29T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-29",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-92",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "GUNSYNDクラシック",
+      "en": "Gunsynd Classic",
+      "zh": "Gunsynd經典賽",
+      "fr": "Gunsynd Classic"
+    },
+    "grade": "G3",
+    "date": "2027-05-29",
+    "start_time": "2027-05-29T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-29",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
+    "id": "2027-au-g3-93",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ヘレンコグランステークス",
+      "en": "Helen Coughlan Stakes",
+      "zh": "海倫高蘭錦標",
+      "fr": "Helen Coughlan Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-05-29",
+    "start_time": "2027-05-29T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-29",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-94",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "LORD MAYOR'Sカップ",
+      "en": "Lord Mayor's Cup",
+      "zh": "Lord Mayor's盃",
+      "fr": "Lord Mayor's Cup"
+    },
+    "grade": "G3",
+    "date": "2027-05-29",
+    "start_time": "2027-05-29T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-29",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1800,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-95",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "PREMIER'Sカップ",
+      "en": "Premier's Cup",
+      "zh": "Premier's盃",
+      "fr": "Premier's Cup"
+    },
+    "grade": "G3",
+    "date": "2027-05-29",
+    "start_time": "2027-05-29T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-29",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g1-39",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "キングスフォードスミスカップ",
+      "en": "Kingsford-Smith Cup",
+      "zh": "史密夫國王盃",
+      "fr": "Kingsford-Smith Cup"
+    },
+    "grade": "G1",
+    "date": "2027-05-29",
+    "start_time": "2027-05-29T05:40:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-29",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1300,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
     }
   },
   {
@@ -65207,6 +70935,70 @@
     }
   },
   {
+    "id": "2027-au-g2-45",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "QTCカップ",
+      "en": "Qtc Cup",
+      "zh": "Qtc盃",
+      "fr": "Qtc Cup"
+    },
+    "grade": "G2",
+    "date": "2027-06-05",
+    "start_time": "2027-06-05T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-06-05",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g1-41",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "クイーンズランドダービー",
+      "en": "Queensland Derby",
+      "zh": "昆士蘭打吡",
+      "fr": "Derby du Queensland"
+    },
+    "grade": "G1",
+    "date": "2027-06-05",
+    "start_time": "2027-06-05T05:40:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-06-05",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
     "id": "2027-jra-g3-32",
     "organization": "jra",
     "country_code": "JP",
@@ -65231,6 +71023,38 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-96",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "HYPERIONステークス",
+      "en": "Hyperion Stakes",
+      "zh": "Hyperion錦標",
+      "fr": "Hyperion Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-06-05",
+    "start_time": "2027-06-05T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-06-05",
+    "course": {
+      "ja": "ベルモント (豪)",
+      "en": "Belmont (AUS)",
+      "zh": "貝蒙 (澳洲)",
+      "fr": "Belmont (AUS)"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
     }
   },
   {
@@ -65288,6 +71112,38 @@
     }
   },
   {
+    "id": "2027-au-g1-42",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "JJアトキンス",
+      "en": "J.J. Atkins",
+      "zh": "阿堅斯錦標",
+      "fr": "J.J. Atkins"
+    },
+    "grade": "G1",
+    "date": "2027-06-12",
+    "start_time": "2027-06-12T04:20:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-06-12",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
     "id": "2027-jra-jg3-03",
     "organization": "jra",
     "country_code": "JP",
@@ -65312,6 +71168,134 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-46",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "DANE RIPPERステークス",
+      "en": "Dane Ripper Stakes",
+      "zh": "Dane Ripper錦標",
+      "fr": "Dane Ripper Stakes"
+    },
+    "grade": "G2",
+    "date": "2027-06-12",
+    "start_time": "2027-06-12T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-06-12",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1300,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g2-47",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "EAGLE FARMカップ",
+      "en": "Eagle Farm Cup",
+      "zh": "Eagle Farm盃",
+      "fr": "Eagle Farm Cup"
+    },
+    "grade": "G2",
+    "date": "2027-06-12",
+    "start_time": "2027-06-12T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-06-12",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 2200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-au-g3-97",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ブリスベンカップ",
+      "en": "Brisbane Cup",
+      "zh": "布里斯本盃",
+      "fr": "Brisbane Cup"
+    },
+    "grade": "G3",
+    "date": "2027-06-12",
+    "start_time": "2027-06-12T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-06-12",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 3200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g1-43",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "ストラドブロークハンデキャップ",
+      "en": "Stradbroke Handicap",
+      "zh": "葉森讓賽 (昆士蘭)",
+      "fr": "Stradbroke Handicap"
+    },
+    "grade": "G1",
+    "date": "2027-06-12",
+    "start_time": "2027-06-12T05:40:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-06-12",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
     }
   },
   {
@@ -65366,6 +71350,38 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-98",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "STRICKLANDステークス",
+      "en": "Strickland Stakes",
+      "zh": "Strickland錦標",
+      "fr": "Strickland Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-06-19",
+    "start_time": "2027-06-19T07:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-06-19",
+    "course": {
+      "ja": "ベルモント (豪)",
+      "en": "Belmont (AUS)",
+      "zh": "貝蒙 (澳洲)",
+      "fr": "Belmont (AUS)"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
     }
   },
   {
@@ -65509,6 +71525,102 @@
     }
   },
   {
+    "id": "2027-au-g3-100",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "W J HEALYステークス",
+      "en": "W J Healy Stakes",
+      "zh": "W J Healy錦標",
+      "fr": "W J Healy Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-06-26",
+    "start_time": "2027-06-26T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-06-26",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-99",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "TATTERSALL'Sカップ",
+      "en": "Tattersall's Cup",
+      "zh": "Tattersall's盃",
+      "fr": "Tattersall's Cup"
+    },
+    "grade": "G3",
+    "date": "2027-06-26",
+    "start_time": "2027-06-26T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-06-26",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
+    "id": "2027-au-g1-44",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "タタソールズティアラ",
+      "en": "Tattersall's Tiara",
+      "zh": "達德素王冠錦標",
+      "fr": "Tattersall's Tiara"
+    },
+    "grade": "G1",
+    "date": "2027-06-26",
+    "start_time": "2027-06-26T05:40:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-06-26",
+    "course": {
+      "ja": "イーグルファーム",
+      "en": "Eagle Farm",
+      "zh": "鷹園",
+      "fr": "Eagle Farm"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-jra-g3-35",
     "organization": "jra",
     "country_code": "JP",
@@ -65616,6 +71728,38 @@
     }
   },
   {
+    "id": "2027-au-g3-101",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "SUNSHINE COASTギニー",
+      "en": "Sunshine Coast Guineas",
+      "zh": "Sunshine Coast堅尼",
+      "fr": "Sunshine Coast Guineas"
+    },
+    "grade": "G3",
+    "date": "2027-07-03",
+    "start_time": "2027-07-03T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-07-03",
+    "course": {
+      "ja": "サンシャインコースト",
+      "en": "Sunshine Coast",
+      "zh": "陽光海岸",
+      "fr": "Sunshine Coast"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
+    }
+  },
+  {
     "id": "2027-jra-g3-37",
     "organization": "jra",
     "country_code": "JP",
@@ -65669,6 +71813,38 @@
     }
   },
   {
+    "id": "2027-au-g3-102",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "SIR JOHN MONASHステークス",
+      "en": "Sir John Monash Stakes",
+      "zh": "Sir John Monash錦標",
+      "fr": "Sir John Monash Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-07-10",
+    "start_time": "2027-07-10T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-07-10",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-jra-g3-38",
     "organization": "jra",
     "country_code": "JP",
@@ -65693,6 +71869,38 @@
       "code": "handicap",
       "ja": "ハンデ",
       "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-au-g3-103",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "SAJC SIRES' PRODUCEステークス",
+      "en": "Sajc Sires' Produce Stakes",
+      "zh": "Sajc Sires' Produce錦標",
+      "fr": "Sajc Sires' Produce Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-07-17",
+    "start_time": "2027-07-17T06:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-07-17",
+    "course": {
+      "ja": "モーフェットビル",
+      "en": "Morphettville",
+      "zh": "莫費特維爾",
+      "fr": "Morphettville"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "定量",
+      "en": "Set Weights"
     }
   },
   {
@@ -65827,6 +72035,38 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-au-g3-104",
+    "organization": "racing_australia",
+    "country_code": "AU",
+    "name": {
+      "ja": "BLETCHINGLYステークス",
+      "en": "Bletchingly Stakes",
+      "zh": "Bletchingly錦標",
+      "fr": "Bletchingly Stakes"
+    },
+    "grade": "G3",
+    "date": "2027-07-31",
+    "start_time": "2027-07-31T05:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-07-31",
+    "course": {
+      "ja": "コーフィールド",
+      "en": "Caulfield",
+      "zh": "考菲爾德",
+      "fr": "Caulfield"
+    },
+    "distance": 1200,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "馬齢",
+      "en": "Weight for Age"
     }
   },
   {
