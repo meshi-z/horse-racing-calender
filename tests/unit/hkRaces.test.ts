@@ -4,7 +4,7 @@ import { loadHkRaceMaster, getHkRaces } from '../../scripts/lib/hk-races';
 describe('HK Races Pipeline and Master Data (Issue #110)', () => {
   const rootDir = process.cwd();
 
-  it('hk_race_master.json が正常にロードでき、会場情報と全35の重賞レースが含まれること', () => {
+  it('hk_race_master.json が正常にロードでき、会場情報と2026年35件・2027年22件（計57件）の重賞レースが含まれること', () => {
     const master = loadHkRaceMaster(rootDir);
     expect(master.venues).toBeDefined();
     expect(master.venues['Sha Tin']).toEqual({
@@ -18,18 +18,25 @@ describe('HK Races Pipeline and Master Data (Issue #110)', () => {
       zh: '跑馬地',
     });
 
-    expect(master.races).toHaveLength(35);
+    const races2026 = master.races.filter((r) => r.date.startsWith('2026-'));
+    const races2027 = master.races.filter((r) => r.date.startsWith('2027-'));
+    expect(races2026).toHaveLength(35);
+    expect(races2027).toHaveLength(22);
+    expect(master.races).toHaveLength(57);
   });
 
-  it('グレード別のレース数が正確であること (G1: 15, G2: 7, G3: 13)', () => {
+  it('グレード別のレース数が正確であること (2026年: G1:15, G2:7, G3:13 / 2027年前半: G1:11, G2:2, G3:9)', () => {
     const master = loadHkRaceMaster(rootDir);
-    const g1 = master.races.filter((r) => r.grade === 'G1');
-    const g2 = master.races.filter((r) => r.grade === 'G2');
-    const g3 = master.races.filter((r) => r.grade === 'G3');
+    const races2026 = master.races.filter((r) => r.date.startsWith('2026-'));
+    const races2027 = master.races.filter((r) => r.date.startsWith('2027-'));
 
-    expect(g1).toHaveLength(15);
-    expect(g2).toHaveLength(7);
-    expect(g3).toHaveLength(13);
+    expect(races2026.filter((r) => r.grade === 'G1')).toHaveLength(15);
+    expect(races2026.filter((r) => r.grade === 'G2')).toHaveLength(7);
+    expect(races2026.filter((r) => r.grade === 'G3')).toHaveLength(13);
+
+    expect(races2027.filter((r) => r.grade === 'G1')).toHaveLength(11);
+    expect(races2027.filter((r) => r.grade === 'G2')).toHaveLength(2);
+    expect(races2027.filter((r) => r.grade === 'G3')).toHaveLength(9);
   });
 
   it('全レースが型安全なスキーマ要件を満たしていること', () => {
@@ -37,14 +44,14 @@ describe('HK Races Pipeline and Master Data (Issue #110)', () => {
     const races = getHkRaces(master, new Map());
 
     for (const r of races) {
-      expect(r.id).toMatch(/^2026-hk-(g1|g2|g3)-\d{2}$/);
+      expect(r.id).toMatch(/^(2026|2027)-hk-(g1|g2|g3)-\d{2}$/);
       expect(r.organization).toBe('hkjc');
       expect(r.country_code).toBe('HK');
       expect(r.name.ja).toBeTruthy();
       expect(r.name.en).toBeTruthy();
       expect(r.name.zh).toBeTruthy();
-      expect(r.date).toMatch(/^2026-\d{2}-\d{2}$/);
-      expect(r.start_time).toMatch(/^2026-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.000Z$/);
+      expect(r.date).toMatch(/^(2026|2027)-\d{2}-\d{2}$/);
+      expect(r.start_time).toMatch(/^(2026|2027)-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.000Z$/);
       expect(typeof r.is_time_confirmed).toBe('boolean');
       expect(r.course.ja).toBeTruthy();
       expect(r.course.en).toBeTruthy();
