@@ -59634,8 +59634,8 @@
     },
     "grade": "G3",
     "date": "2026-12-19",
-    "start_time": "2026-12-19T06:40:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-19T06:45:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "中山",
       "en": "Nakayama",
@@ -59694,8 +59694,8 @@
     },
     "grade": "G1",
     "date": "2026-12-20",
-    "start_time": "2026-12-20T06:45:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-20T06:40:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "阪神",
       "en": "Hanshin",
@@ -59721,8 +59721,8 @@
     },
     "grade": "local_grade",
     "date": "2026-12-20",
-    "start_time": "2026-12-20T11:05:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-20T09:05:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "佐賀",
       "en": "Saga"
