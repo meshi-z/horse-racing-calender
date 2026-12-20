@@ -12765,5 +12765,15 @@
     },
     "horse_number": 12,
     "time": "1:32.3"
+  },
+  "2026-nar-local-242": {
+    "name": {
+      "ja": "リケアルンバ"
+    },
+    "jockey": {
+      "ja": "石川倭"
+    },
+    "horse_number": 5,
+    "time": "2:01.2"
   }
 }
