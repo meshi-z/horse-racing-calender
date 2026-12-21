@@ -60009,6 +60009,34 @@
     }
   },
   {
+    "id": "2026-uk-g1-68",
+    "organization": "bha",
+    "country_code": "GB",
+    "name": {
+      "ja": "フォームビーノービスハードル",
+      "en": "Formby Novices' Hurdle"
+    },
+    "grade": "G1",
+    "date": "2026-12-26",
+    "start_time": "2026-12-26T13:05:00.000Z",
+    "is_time_confirmed": true,
+    "is_rescheduled": false,
+    "original_date": "2026-12-26",
+    "course": {
+      "ja": "エイントリー",
+      "en": "Aintree"
+    },
+    "distance": 3382,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2026-uk-g1-69",
     "organization": "bha",
     "country_code": "GB",
@@ -60037,34 +60065,6 @@
     }
   },
   {
-    "id": "2026-uk-g1-68",
-    "organization": "bha",
-    "country_code": "GB",
-    "name": {
-      "ja": "フォームビーノービスハードル",
-      "en": "Formby Novices' Hurdle"
-    },
-    "grade": "G1",
-    "date": "2026-12-26",
-    "start_time": "2026-12-26T13:40:00.000Z",
-    "is_time_confirmed": false,
-    "is_rescheduled": false,
-    "original_date": "2026-12-26",
-    "course": {
-      "ja": "エイントリー",
-      "en": "Aintree"
-    },
-    "distance": 3382,
-    "track_type": "obstacle",
-    "sex_constraint": "none",
-    "age_constraint": "3yo_and_up",
-    "handicap": {
-      "code": "weight_for_age",
-      "ja": "定量",
-      "en": "Weight for Age"
-    }
-  },
-  {
     "id": "2026-uk-g1-70",
     "organization": "bha",
     "country_code": "GB",
@@ -60075,7 +60075,7 @@
     "grade": "G1",
     "date": "2026-12-26",
     "start_time": "2026-12-26T13:55:00.000Z",
-    "is_time_confirmed": false,
+    "is_time_confirmed": true,
     "is_rescheduled": false,
     "original_date": "2026-12-26",
     "course": {
@@ -60132,7 +60132,7 @@
     },
     "grade": "G1",
     "date": "2026-12-26",
-    "start_time": "2026-12-26T15:00:00.000Z",
+    "start_time": "2026-12-26T14:30:00.000Z",
     "is_time_confirmed": true,
     "is_rescheduled": false,
     "original_date": "2026-12-26",
@@ -60599,6 +60599,36 @@
     }
   },
   {
+    "id": "2026-ie-g1-41",
+    "organization": "hri",
+    "country_code": "IE",
+    "name": {
+      "ja": "フォヒーンノービスチェイス",
+      "en": "Faugheen Novice Chase",
+      "zh": "福軒新馬障礙賽"
+    },
+    "grade": "G1",
+    "date": "2026-12-28",
+    "start_time": "2026-12-28T13:05:00.000Z",
+    "is_time_confirmed": true,
+    "is_rescheduled": false,
+    "original_date": "2026-12-28",
+    "course": {
+      "ja": "リムリック",
+      "en": "Limerick",
+      "zh": "利默里克"
+    },
+    "distance": 3822,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2026-ie-g1-42",
     "organization": "hri",
     "country_code": "IE",
@@ -60629,36 +60659,6 @@
     }
   },
   {
-    "id": "2026-ie-g1-41",
-    "organization": "hri",
-    "country_code": "IE",
-    "name": {
-      "ja": "フォヒーンノービスチェイス",
-      "en": "Faugheen Novice Chase",
-      "zh": "福軒新馬障礙賽"
-    },
-    "grade": "G1",
-    "date": "2026-12-28",
-    "start_time": "2026-12-28T14:10:00.000Z",
-    "is_time_confirmed": false,
-    "is_rescheduled": false,
-    "original_date": "2026-12-28",
-    "course": {
-      "ja": "リムリック",
-      "en": "Limerick",
-      "zh": "利默里克"
-    },
-    "distance": 3822,
-    "track_type": "obstacle",
-    "sex_constraint": "none",
-    "age_constraint": "4yo_and_up",
-    "handicap": {
-      "code": "weight_for_age",
-      "ja": "定量",
-      "en": "Weight for Age"
-    }
-  },
-  {
     "id": "2026-ie-g1-43",
     "organization": "hri",
     "country_code": "IE",
@@ -60669,8 +60669,8 @@
     },
     "grade": "G1",
     "date": "2026-12-28",
-    "start_time": "2026-12-28T14:20:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-28T14:35:00.000Z",
+    "is_time_confirmed": true,
     "is_rescheduled": false,
     "original_date": "2026-12-28",
     "course": {
