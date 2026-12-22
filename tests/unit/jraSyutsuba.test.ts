@@ -81,8 +81,15 @@ describe('jra-syutsuba utility', () => {
       expect(raceNameMatches('朝日杯フューチュリティステークス', '朝日杯FS')).toBe(true);
       expect(raceNameMatches('東京スポーツ杯2歳ステークス', '東スポ杯2歳S')).toBe(true);
       expect(raceNameMatches('アメリカジョッキークラブカップ', 'アメリカJCC')).toBe(true);
+      expect(raceNameMatches('アメリカジョッキークラブカップ', 'AJCC')).toBe(true);
       expect(raceNameMatches('ダービー卿チャレンジトロフィー', 'ダービー卿CT')).toBe(true);
       expect(raceNameMatches('アイビスサマーダッシュ', 'アイビスサマーD')).toBe(true);
+      expect(raceNameMatches('日刊スポーツ賞中山金杯', '日刊スポ賞中山金杯')).toBe(true);
+      expect(raceNameMatches('ローレル競馬場賞中山牝馬ステークス', 'ローレル中山牝馬S')).toBe(true);
+      expect(raceNameMatches('フジテレビ賞スプリングステークス', 'フジTVスプリングS')).toBe(true);
+      expect(raceNameMatches('サンケイスポーツ杯阪神牝馬ステークス', 'サンスポ阪神牝馬S')).toBe(true);
+      expect(raceNameMatches('テレビ西日本賞北九州記念', 'TV西日本北九州記念')).toBe(true);
+      expect(raceNameMatches('ラジオNIKKEI賞', 'ラジオN賞')).toBe(true);
     });
 
     it('全く異なるレース名や空文字・1文字略号のみの場合はfalseを返すこと', () => {

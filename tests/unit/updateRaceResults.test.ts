@@ -481,6 +481,75 @@ describe('update-race-results', () => {
         globalThis.fetch = originalFetch;
       }
     });
+
+    it('同日に別競馬場の開催しか一覧にない場合は別場を誤参照せず、西暦年表記のないG1アーカイブも自動補完せず除外すること', async () => {
+      const mockTopOnlyTokyoHtml = `
+        <div class="panel">
+          <h3 class="sub_header">12月13日（日曜）</h3>
+          <div class="content">
+            <a href="#" onclick="return doAction('/JRADB/accessS.html', 'pw01srl10062026050420261213/ED');">5回中山4日</a>
+          </div>
+        </div>
+      `;
+
+      const mockNoYearG1ArchiveHtml = `
+        <div class="race_header"><div class="cell date">12月13日（日曜） 5回阪神4日</div></div>
+        <div class="result_block">
+          <h1 class="race_name">阪神ジュベナイルフィリーズ</h1>
+          <table class="result_table">
+            <tr>
+              <td>1</td><td>1</td><td class="num">1</td><td class="horse">年度不明馬</td><td class="jockey">テスト騎手</td><td class="time">1:33.0</td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      const originalFetch = globalThis.fetch;
+      const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      const fetchMock = vi.fn().mockImplementation(async (url: string, init?: RequestInit) => {
+        const body = typeof init?.body === 'string' ? init.body : '';
+        if (body.includes('cname=pw01sli00%2FAF') || body.includes('cname=pw01sli00/AF')) {
+          return new Response(Buffer.from(mockTopOnlyTokyoHtml, 'utf-8'));
+        }
+        if (url.includes('hjf2026.html')) {
+          return new Response(Buffer.from(mockNoYearG1ArchiveHtml, 'utf-8'));
+        }
+        return new Response('Not found', { status: 404 });
+      });
+      globalThis.fetch = fetchMock;
+
+      try {
+        const fetcher = new JraRaceResultFetcher();
+        const targets: RaceOutput[] = [
+          {
+            id: '2026-jra-g1-21',
+            organization: 'jra',
+            name: { ja: '阪神ジュベナイルフィリーズ', en: 'Hanshin Juvenile Fillies' },
+            grade: 'G1',
+            date: '2026-12-13',
+            start_time: '2026-12-13T06:40:00.000Z',
+            is_time_confirmed: true,
+            course: { ja: '阪神', en: 'Hanshin' },
+            distance: 1600,
+            track_type: 'turf',
+            sex_constraint: 'filly_and_mare',
+            age_constraint: '2yo',
+            handicap: { code: 'weight_for_age', ja: '馬齢', en: 'Weight for Age' },
+          },
+        ];
+
+        const records = await fetcher.fetchResultRecords(targets);
+        expect(records.has('2026-jra-g1-21')).toBe(false);
+        // 同日の中山開催ページ (pw01srl1006...) へはリクエストを送信しないこと
+        const calledBodies = fetchMock.mock.calls.map(([, init]) => String(init?.body ?? ''));
+        expect(calledBodies.some((b) => b.includes('pw01srl10062026050420261213'))).toBe(false);
+        expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('No meeting found in accessS.html'));
+        expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('Year mismatch or missing date in G1 archive'));
+      } finally {
+        warnSpy.mockRestore();
+        globalThis.fetch = originalFetch;
+      }
+    });
   });
 
   describe('parseNarRaceResultHtml & buildNarRaceWinner', () => {

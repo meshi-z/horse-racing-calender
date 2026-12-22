@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { RaceOutput, RaceWinner } from './parse-races';
-import { fetchWithRetry, raceNameMatches, decodeShiftJis, parseDateToYmd } from './lib/jra-syutsuba';
+import { fetchWithRetry, raceNameMatches, decodeShiftJis } from './lib/jra-syutsuba';
 import { frenchRaceMatches } from './lib/france-syutsuba';
 import { hkRaceMatches } from './lib/hk-syutsuba';
 import {
@@ -232,12 +232,11 @@ export class JraRaceResultFetcher implements RaceResultFetcher {
           const targetDateFormatted = target.date.replace(/-/g, '');
           const targetCourse = target.course?.ja || '';
 
-          const matchedMeeting =
-            meetings.find((m) => {
-              const dateMatch = m.date === targetDateFormatted || m.date === target.date;
-              const courseMatch = !targetCourse || m.courseJa.includes(targetCourse) || targetCourse.includes(m.courseJa);
-              return dateMatch && courseMatch;
-            }) || (!targetCourse ? meetings.find((m) => m.date === targetDateFormatted || m.date === target.date) : undefined);
+          const matchedMeeting = meetings.find((m) => {
+            const dateMatch = m.date === targetDateFormatted || m.date === target.date;
+            const courseMatch = !targetCourse || m.courseJa.includes(targetCourse) || targetCourse.includes(m.courseJa);
+            return dateMatch && courseMatch;
+          });
 
           if (!matchedMeeting) {
             console.warn(`[JRA Results] No meeting found in accessS.html for ${target.date} ${targetCourse} (${target.name.ja}, ${target.id})`);
@@ -318,9 +317,10 @@ export class JraRaceResultFetcher implements RaceResultFetcher {
 
         const html = decodeShiftJis(await res.arrayBuffer());
         const targetYear = target.date.slice(0, 4);
-        const pageDate = parseDateToYmd(html);
-        if (!pageDate || !pageDate.startsWith(targetYear)) {
-          console.warn(`[JRA Results] Year mismatch or missing date in G1 archive ${g1Url} for ${target.id} (expected ${targetYear}, got ${pageDate ?? 'none'})`);
+        const dateCellText = html.match(/<div[^>]*class=["'][^"']*\bcell\s+date\b[^"']*["'][^>]*>([\s\S]*?)<\/div>/i)?.[1] ?? html;
+        const pageYear = dateCellText.replace(/<[^>]+>/g, '').match(/(\d{4})年\s*\d{1,2}月\s*\d{1,2}日/)?.[1];
+        if (pageYear !== targetYear) {
+          console.warn(`[JRA Results] Year mismatch or missing date in G1 archive ${g1Url} for ${target.id} (expected ${targetYear}, got ${pageYear ?? 'none'})`);
           continue;
         }
 
