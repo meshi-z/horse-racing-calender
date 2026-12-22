@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { RaceOutput, RaceWinner } from './parse-races';
-import { fetchWithRetry, raceNameMatches, decodeShiftJis } from './lib/jra-syutsuba';
+import { fetchWithRetry, raceNameMatches, decodeShiftJis, parseDateToYmd } from './lib/jra-syutsuba';
 import { frenchRaceMatches } from './lib/france-syutsuba';
 import { hkRaceMatches } from './lib/hk-syutsuba';
 import {
@@ -232,13 +232,17 @@ export class JraRaceResultFetcher implements RaceResultFetcher {
           const targetDateFormatted = target.date.replace(/-/g, '');
           const targetCourse = target.course?.ja || '';
 
-          const matchedMeeting = meetings.find((m) => {
-            const dateMatch = m.date === targetDateFormatted || m.date === target.date;
-            const courseMatch = !targetCourse || m.courseJa.includes(targetCourse) || targetCourse.includes(m.courseJa);
-            return dateMatch && courseMatch;
-          }) || meetings.find((m) => m.date === targetDateFormatted);
+          const matchedMeeting =
+            meetings.find((m) => {
+              const dateMatch = m.date === targetDateFormatted || m.date === target.date;
+              const courseMatch = !targetCourse || m.courseJa.includes(targetCourse) || targetCourse.includes(m.courseJa);
+              return dateMatch && courseMatch;
+            }) || (!targetCourse ? meetings.find((m) => m.date === targetDateFormatted || m.date === target.date) : undefined);
 
-          if (!matchedMeeting) continue;
+          if (!matchedMeeting) {
+            console.warn(`[JRA Results] No meeting found in accessS.html for ${target.date} ${targetCourse} (${target.name.ja}, ${target.id})`);
+            continue;
+          }
 
           let meetingHtml = meetingHtmlCache.get(matchedMeeting.cname);
           if (!meetingHtml) {
@@ -254,6 +258,8 @@ export class JraRaceResultFetcher implements RaceResultFetcher {
               const mBuf = await meetingRes.arrayBuffer();
               meetingHtml = decodeShiftJis(mBuf);
               meetingHtmlCache.set(matchedMeeting.cname, meetingHtml);
+            } else {
+              console.warn(`[JRA Results] Meeting page HTTP ${meetingRes.status} (${matchedMeeting.cname}) for ${target.name.ja} (${target.id})`);
             }
           }
 
@@ -261,7 +267,12 @@ export class JraRaceResultFetcher implements RaceResultFetcher {
 
           const meetingRaces = parseMeetingRacesHtml(meetingHtml);
           const matchedRace = meetingRaces.find((r) => raceNameMatches(target.name.ja, r.raceName));
-          if (!matchedRace) continue;
+          if (!matchedRace) {
+            console.warn(
+              `[JRA Results] Race name mismatch in meeting ${matchedMeeting.cname} for "${target.name.ja}" (${target.id}). Candidates: ${meetingRaces.map((r) => r.raceName).join(', ')}`
+            );
+            continue;
+          }
 
           const detailUrl = `${accessUrl}?CNAME=${encodeURIComponent(matchedRace.detailCname)}`;
           const detailRes = await fetchWithRetry(detailUrl, {
@@ -277,35 +288,81 @@ export class JraRaceResultFetcher implements RaceResultFetcher {
             if (parsedList.length > 0) {
               const winner = buildJraRaceWinner(parsedList[0].winner);
               results.set(target.id, { winner });
+            } else {
+              console.warn(`[JRA Results] Could not parse winner from detail page ${matchedRace.detailCname} for ${target.name.ja} (${target.id})`);
             }
+          } else {
+            console.warn(`[JRA Results] Detail page HTTP ${detailRes.status} (${matchedRace.detailCname}) for ${target.name.ja} (${target.id})`);
           }
         }
+      } else {
+        console.warn(`[JRA Results] accessS.html returned HTTP ${topRes.status}`);
       }
     } catch (e) {
       console.warn(`[JRA Results] Failed to fetch accessS.html: ${(e as Error).message}`);
     }
 
-    // 3. フォールバック: thisweek ページ
+    // 3. フォールバックA: G1/J.G1 公式リザルトアーカイブ (JRA_G1_RESULT_URLS)
     for (const target of remainingTargets) {
       if (results.has(target.id)) continue;
+      const g1Url = JRA_G1_RESULT_URLS[target.id];
+      if (!g1Url) continue;
 
+      try {
+        const res = await fetchWithRetry(g1Url, {
+          headers: {
+            'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36',
+          },
+        });
+        if (!res.ok) continue;
+
+        const html = decodeShiftJis(await res.arrayBuffer());
+        const targetYear = target.date.slice(0, 4);
+        const pageDate = parseDateToYmd(html);
+        if (!pageDate || !pageDate.startsWith(targetYear)) {
+          console.warn(`[JRA Results] Year mismatch or missing date in G1 archive ${g1Url} for ${target.id} (expected ${targetYear}, got ${pageDate ?? 'none'})`);
+          continue;
+        }
+
+        const parsedList = parseJraRaceResultHtml(html);
+        const matchedItem = parsedList.find((item) => !item.raceName || raceNameMatches(target.name.ja, item.raceName));
+        if (matchedItem) {
+          results.set(target.id, { winner: buildJraRaceWinner(matchedItem.winner) });
+        }
+      } catch (e) {
+        console.warn(`[JRA Results] Failed G1 archive fallback for ${target.name.ja} (${target.id}): ${(e as Error).message}`);
+      }
+    }
+
+    // 4. フォールバックB: thisweek ページ（未解決ターゲットがある場合のみ1回取得）
+    const unresolvedForThisWeek = remainingTargets.filter((t) => !results.has(t.id));
+    if (unresolvedForThisWeek.length > 0) {
       try {
         const url = `${baseUrl}/keiba/thisweek/`;
         const res = await fetchWithRetry(url);
         if (res.ok) {
           const buf = await res.arrayBuffer();
           const html = decodeShiftJis(buf);
+          const explicitYearMatch = html.match(/(\d{4})年\s*\d{1,2}月\s*\d{1,2}日/);
           const parsedList = parseJraRaceResultHtml(html);
-          for (const item of parsedList) {
-            if (raceNameMatches(target.name.ja, item.raceName) || !item.raceName) {
-              const winner = buildJraRaceWinner(item.winner);
-              results.set(target.id, { winner });
-              break;
+          for (const target of unresolvedForThisWeek) {
+            if (explicitYearMatch && explicitYearMatch[1] !== target.date.slice(0, 4)) continue;
+            for (const item of parsedList) {
+              if (item.raceName && raceNameMatches(target.name.ja, item.raceName)) {
+                results.set(target.id, { winner: buildJraRaceWinner(item.winner) });
+                break;
+              }
             }
           }
         }
       } catch (e) {
-        console.warn(`[JRA Results] Failed fallback fetch for ${target.name.ja}: ${(e as Error).message}`);
+        console.warn(`[JRA Results] Failed thisweek fallback fetch: ${(e as Error).message}`);
+      }
+    }
+
+    for (const target of remainingTargets) {
+      if (!results.has(target.id)) {
+        console.warn(`[JRA Results] Unresolved winner for [${target.date}] ${target.name.ja} (${target.id})`);
       }
     }
 

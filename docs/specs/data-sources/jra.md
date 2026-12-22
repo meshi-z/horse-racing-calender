@@ -89,11 +89,13 @@
 - **実装ファイル**: `scripts/lib/jra-results.ts`, `scripts/update-race-results.ts`
 - **主要エンドポイント**:
   - JRA公式データベース（常設）: `https://www.jra.go.jp/JRADB/accessS.html`（POST `cname=pw01sli00/AF`）
-  - フォールバック（開催週展望）: `https://www.jra.go.jp/keiba/thisweek/`
+  - フォールバックA（G1/J.G1公式リザルトアーカイブ）: `https://www.jra.go.jp/datafile/seiseki/g1/{slug}/result/{slug}{YYYY}.html`（`JRA_G1_RESULT_URLS`、西暦年次照合付き）
+  - フォールバックB（開催週展望）: `https://www.jra.go.jp/keiba/thisweek/`
 - **データ取得フロー**:
   1. `accessS.html`（POST `cname=pw01sli00/AF`）を取得・Shift_JISデコードし、直近1ヶ月以上の全開催日（YYYYMMDD）および開催場別CNAME（当日開催 `pw01srl00...`、過去開催 `pw01srl10...` 等の全プレフィックスに対応）を抽出。
-  2. 対象レースの開催日・競馬場に合致する開催場ページを取得し、レース名からレース成績詳細CNAME（`pw01sde...`）を特定。レース名照合では「ステークス $\leftrightarrow$ S」「カップ $\leftrightarrow$ C」「トロフィー $\leftrightarrow$ T」「ロイヤルカップ/ロイヤルC $\leftrightarrow$ RC」「オータムハンデキャップ $\leftrightarrow$ オータムH」等の公式略称表記揺れを正規化（`raceNameMatches`）して名寄せ。
+  2. 対象レースの開催日・競馬場に合致する開催場ページを取得し、レース名からレース成績詳細CNAME（`pw01sde...`）を特定。レース名照合（`raceNameMatches`）では、JRA公式DBの9文字略競走名（「チャンピオンシップ $\leftrightarrow$ チャンピオンS」「ジュベナイルフィリーズ $\leftrightarrow$ ジュベナイルF / JF」「朝日杯フューチュリティステークス $\leftrightarrow$ 朝日フューチュリティ / 朝日杯FS」「アメリカジョッキークラブカップ $\leftrightarrow$ アメリカJCC / AJCC」「ステークス $\leftrightarrow$ S」「カップ $\leftrightarrow$ C」「トロフィー $\leftrightarrow$ T」等）および冠名略称（「KBS京都賞 $\leftrightarrow$ KBS」「ラジオNIKKEI $\leftrightarrow$ ラジオN」「東京スポーツ $\leftrightarrow$ 東スポ」等）を正規化して名寄せ。
   3. レース成績詳細ページ（`accessS.html?CNAME=pw01sde...`）を取得し、着順テーブルから 1着馬・馬番・騎手・タイムを抽出。
+  4. `accessS.html` の掲載期間外または未解決の G1/J.G1 レースは `JRA_G1_RESULT_URLS` の公式アーカイブから西暦年を検証したうえで補完し、開催場不一致・レース名不一致・未解決時は警告ログを出力して原因を追跡可能にする。
 - **特徴・堅牢性**:
   - レース当日夕方の速報反映（当日開催プレフィックス `pw01srl00` 抽出対応）はもちろん、月曜早朝に「今週の注目レース」が次週に切り替わった後（週明け）の定期バッチでも、過去開催（`pw01srl10`）の一次ソースから漏れなく自動取得可能。
   - Shift_JIS エンコーディング（`fatal: true` フォールバック付き）により文字化けを防止。

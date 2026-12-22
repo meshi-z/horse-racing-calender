@@ -337,6 +337,150 @@ describe('update-race-results', () => {
         globalThis.fetch = originalFetch;
       }
     });
+
+    it('accessS.htmlの9文字略競走名（朝日フューチュリティ等）を名寄せし、未掲載G1は公式アーカイブから年次検証付きで補完すること (Issue #358)', async () => {
+      const mockTopHtml = `
+        <div class="panel">
+          <h3 class="sub_header">12月20日（日曜）</h3>
+          <div class="content">
+            <a href="#" onclick="return doAction('/JRADB/accessS.html', 'pw01srl10062026050620261220/7A');">5回中山6日</a>
+            <a href="#" onclick="return doAction('/JRADB/accessS.html', 'pw01srl10092026050620261220/58');">5回阪神6日</a>
+          </div>
+        </div>
+      `;
+
+      const mockHanshinMeetingHtml = `
+        <table>
+          <tr>
+            <th scope="row" class="race_num"><a href="/JRADB/accessS.html?CNAME=pw01sde1009202605061020261220/86"><img alt="10レース" /></a></th>
+            <td class="race_name"><div class="stakes">ベテルギウスS</div></td>
+          </tr>
+          <tr>
+            <th scope="row" class="race_num"><a href="/JRADB/accessS.html?CNAME=pw01sde1009202605061120261220/3B"><img alt="11レース" /></a></th>
+            <td class="race_name"><div class="stakes">朝日フューチュリティ<span class="grade_icon">GI</span></div></td>
+          </tr>
+        </table>
+      `;
+
+      const mockAsahiDetailHtml = `
+        <div class="result_block">
+          <h1 class="race_name">朝日杯フューチュリティステークス</h1>
+          <table class="result_table">
+            <tr>
+              <td>1</td><td>7</td><td class="num">13</td><td class="horse">シェフザーデ</td><td>牡2</td><td>56.0</td><td class="jockey">岩田 望来</td><td class="time">1:33.7</td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      const mockMileG1ArchiveHtml = `
+        <div class="race_header"><div class="cell date">2026年11月22日（日曜） 5回京都6日</div></div>
+        <div class="result_block">
+          <h1 class="race_name">第43回 マイルチャンピオンシップ</h1>
+          <table class="result_table">
+            <tr>
+              <td>1</td><td>1</td><td class="num">1</td><td class="horse">エルデナリ</td><td>牡4</td><td>58.0</td><td class="jockey">M.バルザローナ</td><td class="time">1:31.8</td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      const mockWrongYearG1ArchiveHtml = `
+        <div class="race_header"><div class="cell date">2025年12月14日（日曜） 5回阪神4日</div></div>
+        <div class="result_block">
+          <h1 class="race_name">阪神ジュベナイルフィリーズ</h1>
+          <table class="result_table">
+            <tr>
+              <td>1</td><td>1</td><td class="num">1</td><td class="horse">過去年度馬</td><td class="jockey">テスト騎手</td><td class="time">1:33.0</td>
+            </tr>
+          </table>
+        </div>
+      `;
+
+      const originalFetch = globalThis.fetch;
+      const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
+      globalThis.fetch = vi.fn().mockImplementation(async (url: string, init?: RequestInit) => {
+        const body = typeof init?.body === 'string' ? init.body : '';
+        if (body.includes('cname=pw01sli00%2FAF') || body.includes('cname=pw01sli00/AF')) {
+          return new Response(Buffer.from(mockTopHtml, 'utf-8'));
+        }
+        if (body.includes('pw01srl10092026050620261220')) {
+          return new Response(Buffer.from(mockHanshinMeetingHtml, 'utf-8'));
+        }
+        if (url.includes('pw01sde1009202605061120261220')) {
+          return new Response(Buffer.from(mockAsahiDetailHtml, 'utf-8'));
+        }
+        if (url.includes('mile2026.html')) {
+          return new Response(Buffer.from(mockMileG1ArchiveHtml, 'utf-8'));
+        }
+        if (url.includes('hjf2026.html')) {
+          return new Response(Buffer.from(mockWrongYearG1ArchiveHtml, 'utf-8'));
+        }
+        return new Response('Not found', { status: 404 });
+      });
+
+      try {
+        const fetcher = new JraRaceResultFetcher();
+        const targets: RaceOutput[] = [
+          {
+            id: '2026-jra-g1-22',
+            organization: 'jra',
+            name: { ja: '朝日杯フューチュリティステークス', en: 'Asahi Hai Futurity Stakes' },
+            grade: 'G1',
+            date: '2026-12-20',
+            start_time: '2026-12-20T06:40:00.000Z',
+            is_time_confirmed: true,
+            course: { ja: '阪神', en: 'Hanshin' },
+            distance: 1600,
+            track_type: 'turf',
+            sex_constraint: 'colt_and_filly',
+            age_constraint: '2yo',
+            handicap: { code: 'weight_for_age', ja: '馬齢', en: 'Weight for Age' },
+          },
+          {
+            id: '2026-jra-g1-18',
+            organization: 'jra',
+            name: { ja: 'マイルチャンピオンシップ', en: 'Mile Championship' },
+            grade: 'G1',
+            date: '2026-11-22',
+            start_time: '2026-11-22T06:40:00.000Z',
+            is_time_confirmed: true,
+            course: { ja: '京都', en: 'Kyoto' },
+            distance: 1600,
+            track_type: 'turf',
+            sex_constraint: 'none',
+            age_constraint: '3yo_and_up',
+            handicap: { code: 'weight_for_age', ja: '定量', en: 'Weight for Age' },
+          },
+          {
+            id: '2026-jra-g1-21',
+            organization: 'jra',
+            name: { ja: '阪神ジュベナイルフィリーズ', en: 'Hanshin Juvenile Fillies' },
+            grade: 'G1',
+            date: '2026-12-13',
+            start_time: '2026-12-13T06:40:00.000Z',
+            is_time_confirmed: true,
+            course: { ja: '阪神', en: 'Hanshin' },
+            distance: 1600,
+            track_type: 'turf',
+            sex_constraint: 'filly_and_mare',
+            age_constraint: '2yo',
+            handicap: { code: 'weight_for_age', ja: '馬齢', en: 'Weight for Age' },
+          },
+        ];
+
+        const records = await fetcher.fetchResultRecords(targets);
+        expect(records.get('2026-jra-g1-22')?.winner.name.ja).toBe('シェフザーデ');
+        expect(records.get('2026-jra-g1-18')?.winner.name.ja).toBe('エルデナリ');
+        // 西暦年不一致のアーカイブは混入防止で除外され、警告ログが出力される
+        expect(records.has('2026-jra-g1-21')).toBe(false);
+        expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('Year mismatch'));
+        expect(warnSpy).toHaveBeenCalledWith(expect.stringContaining('Unresolved winner'));
+      } finally {
+        warnSpy.mockRestore();
+        globalThis.fetch = originalFetch;
+      }
+    });
   });
 
   describe('parseNarRaceResultHtml & buildNarRaceWinner', () => {

@@ -71,8 +71,25 @@ describe('jra-syutsuba utility', () => {
       expect(raceNameMatches('サウジアラビアRC', 'サウジアラビアロイヤルカップ')).toBe(true);
     });
 
-    it('全く異なるレース名の場合はfalseを返すこと', () => {
+    it('JRA公式DB (accessS.html) の9文字略競走名および冠名略称に対応すること (Issue #358)', () => {
+      expect(raceNameMatches('KBS京都賞ファンタジーステークス', 'KBSファンタジーS')).toBe(true);
+      expect(raceNameMatches('マイルチャンピオンシップ', 'マイルチャンピオンS')).toBe(true);
+      expect(raceNameMatches('ラジオNIKKEI杯京都2歳ステークス', 'ラジオN杯京都2歳S')).toBe(true);
+      expect(raceNameMatches('阪神ジュベナイルフィリーズ', '阪神ジュベナイルF')).toBe(true);
+      expect(raceNameMatches('阪神ジュベナイルフィリーズ', '阪神JF')).toBe(true);
+      expect(raceNameMatches('朝日杯フューチュリティステークス', '朝日フューチュリティ')).toBe(true);
+      expect(raceNameMatches('朝日杯フューチュリティステークス', '朝日杯FS')).toBe(true);
+      expect(raceNameMatches('東京スポーツ杯2歳ステークス', '東スポ杯2歳S')).toBe(true);
+      expect(raceNameMatches('アメリカジョッキークラブカップ', 'アメリカJCC')).toBe(true);
+      expect(raceNameMatches('ダービー卿チャレンジトロフィー', 'ダービー卿CT')).toBe(true);
+      expect(raceNameMatches('アイビスサマーダッシュ', 'アイビスサマーD')).toBe(true);
+    });
+
+    it('全く異なるレース名や空文字・1文字略号のみの場合はfalseを返すこと', () => {
       expect(raceNameMatches('阪神ジャンプステークス', 'オールカマー')).toBe(false);
+      expect(raceNameMatches('朝日杯フューチュリティステークス', 'ベテルギウスS')).toBe(false);
+      expect(raceNameMatches('朝日杯フューチュリティステークス', '')).toBe(false);
+      expect(raceNameMatches('朝日杯フューチュリティステークス', 'S')).toBe(false);
     });
   });
 
