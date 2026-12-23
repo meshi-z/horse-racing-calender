@@ -59781,6 +59781,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "リコースパロー"
+      },
+      "jockey": {
+        "ja": "矢野貴"
+      },
+      "horse_number": 6,
+      "time": "1:25.1"
     }
   },
   {
@@ -59807,6 +59817,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "ロンギングフォユー"
+      },
+      "jockey": {
+        "ja": "荻野極"
+      },
+      "horse_number": 11,
+      "time": "2:07.2"
     }
   },
   {
