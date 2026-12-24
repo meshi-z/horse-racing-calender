@@ -60181,6 +60181,34 @@
     }
   },
   {
+    "id": "2026-us-g3-180",
+    "organization": "equibase",
+    "country_code": "US",
+    "name": {
+      "ja": "Harlan'sホリデーステークス",
+      "en": "Harlan's Holiday Stakes"
+    },
+    "grade": "G3",
+    "date": "2026-12-26",
+    "start_time": "2026-12-26T21:17:00.000Z",
+    "is_time_confirmed": true,
+    "is_rescheduled": false,
+    "original_date": "2026-12-26",
+    "course": {
+      "ja": "ガルフストリームパーク",
+      "en": "Gulfstream Park"
+    },
+    "distance": 1710,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
+      "ja": "別定",
+      "en": "Special Weight"
+    }
+  },
+  {
     "id": "2026-us-g3-179",
     "organization": "equibase",
     "country_code": "US",
@@ -60200,34 +60228,6 @@
     },
     "distance": 1811,
     "track_type": "turf",
-    "sex_constraint": "none",
-    "age_constraint": "3yo_and_up",
-    "handicap": {
-      "code": "special_weight",
-      "ja": "別定",
-      "en": "Special Weight"
-    }
-  },
-  {
-    "id": "2026-us-g3-180",
-    "organization": "equibase",
-    "country_code": "US",
-    "name": {
-      "ja": "Harlan'sホリデーステークス",
-      "en": "Harlan's Holiday Stakes"
-    },
-    "grade": "G3",
-    "date": "2026-12-26",
-    "start_time": "2026-12-26T22:30:00.000Z",
-    "is_time_confirmed": false,
-    "is_rescheduled": false,
-    "original_date": "2026-12-26",
-    "course": {
-      "ja": "ガルフストリームパーク",
-      "en": "Gulfstream Park"
-    },
-    "distance": 1710,
-    "track_type": "dirt",
     "sex_constraint": "none",
     "age_constraint": "3yo_and_up",
     "handicap": {
