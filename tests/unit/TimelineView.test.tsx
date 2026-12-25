@@ -194,9 +194,10 @@ describe("TimelineView", () => {
     const dateHeader = section?.querySelector(".sticky");
     expect(dateHeader).toBeInTheDocument();
     expect(dateHeader).toHaveClass("z-20");
-    expect(dateHeader).toHaveStyle({
-      top: "calc(3.5rem + var(--filterbar-height, 0px))",
-    });
+    // jsdom 31 は getComputedStyle() で calc() を 56px に解決するため、インライン style の式を直接検証する
+    expect((dateHeader as HTMLElement).style.top).toBe(
+      "calc(3.5rem + var(--filterbar-height, 0px))"
+    );
   });
 
   describe("今日へ戻るジャンプボタン (Issue #9, Issue #272)", () => {
