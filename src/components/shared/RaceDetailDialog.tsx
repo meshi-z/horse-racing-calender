@@ -16,6 +16,7 @@ import {
   ageConstraintLabels,
 } from "@/libs/i18n";
 import { getRaceDisplayNames } from "@/libs/raceLanguage";
+import { getCountryBadgeClassName } from "@/libs/countryBadge";
 import type { Race } from "@/types/race";
 import { cn } from "@/libs/utils";
 import { Calendar, Clock, MapPin, AlertTriangle, HelpCircle, Trophy, ExternalLink } from "lucide-react";
@@ -74,19 +75,7 @@ export function RaceDetailDialog({
                 variant="outline"
                 className={cn(
                   "text-[10px] px-1.5 py-0 h-5 font-bold tracking-wider",
-                  race.country_code === "FR"
-                    ? "border-indigo-500/40 text-indigo-700 dark:text-indigo-300 bg-indigo-50/60 dark:bg-indigo-950/40"
-                    : race.country_code === "GB"
-                    ? "border-sky-500/40 text-sky-800 dark:text-sky-300 bg-sky-50/60 dark:bg-sky-950/40"
-                    : race.country_code === "US"
-                    ? "border-blue-600/40 text-blue-800 dark:text-blue-300 bg-blue-50/60 dark:bg-blue-950/40"
-                    : race.country_code === "HK"
-                    ? "border-red-600/40 text-red-800 dark:text-red-300 bg-red-50/60 dark:bg-red-950/40"
-                    : race.country_code === "IE"
-                    ? "border-green-600/40 text-green-800 dark:text-green-300 bg-green-50/60 dark:bg-green-950/40"
-                    : race.country_code === "AU"
-                    ? "border-amber-600/40 text-amber-800 dark:text-amber-300 bg-amber-50/60 dark:bg-amber-950/40"
-                    : "border-slate-500/40 text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-900/40"
+                  getCountryBadgeClassName(race.country_code)
                 )}
               >
                 {race.country_code}
