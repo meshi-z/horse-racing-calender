@@ -490,7 +490,50 @@ export class AustraliaRaceTimeFetcher implements RaceTimeFetcher {
 }
 
 /**
- * 登録済みフェッチャープロバイダーのマップ（JRA, NAR, France, UK, US, HK, Ireland, Australia対応）
+ * 基準日 (YYYY-MM-DD) からUAE競馬の確認対象期間（基準日〜7日間）の範囲を算出
+ */
+export function getUaeUpcomingWindowRange(refDateStr: string, windowDays = 7): { startDate: string; endDate: string } {
+  const [y, m, d] = refDateStr.split('-').map(Number);
+  const ref = new Date(Date.UTC(y, m - 1, d));
+  const end = new Date(ref.getTime() + (windowDays - 1) * 86400000);
+  return {
+    startDate: formatUtcYmd(ref),
+    endDate: formatUtcYmd(end),
+  };
+}
+
+/**
+ * UAE競馬（ERA / Dubai Racing Club）向けプロバイダー実装
+ */
+export class UaeRaceTimeFetcher implements RaceTimeFetcher {
+  readonly organization = 'era';
+  private fixtures?: Record<string, import('./lib/uk-syutsuba').SportingLifeMeetingItem[]>;
+
+  constructor(options?: { fixtures?: Record<string, import('./lib/uk-syutsuba').SportingLifeMeetingItem[]> }) {
+    this.fixtures = options?.fixtures;
+  }
+
+  getTargetWindowRaces(races: RaceOutput[], refDate: string): RaceOutput[] {
+    const { startDate, endDate } = getUaeUpcomingWindowRange(refDate);
+    return races.filter(
+      (r) =>
+        r.organization === this.organization &&
+        ((r.date >= startDate && r.date <= endDate) ||
+          (r.original_date && r.original_date >= startDate && r.original_date <= endDate))
+    );
+  }
+
+  async fetchConfirmedTimes(targetRaces: RaceOutput[]): Promise<ConfirmedRaceTime[]> {
+    const { fetchUaeConfirmedRaceTimes } = await import('./lib/uae-syutsuba');
+    return await fetchUaeConfirmedRaceTimes({
+      targetRaces,
+      fixtures: this.fixtures,
+    });
+  }
+}
+
+/**
+ * 登録済みフェッチャープロバイダーのマップ（JRA, NAR, France, UK, US, HK, Ireland, Australia, UAE対応）
  */
 export const DEFAULT_FETCHERS: Record<string, RaceTimeFetcher> = {
   jra: new JraRaceTimeFetcher(),
@@ -507,6 +550,9 @@ export const DEFAULT_FETCHERS: Record<string, RaceTimeFetcher> = {
   racing_australia: new AustraliaRaceTimeFetcher(),
   australia: new AustraliaRaceTimeFetcher(),
   au: new AustraliaRaceTimeFetcher(),
+  era: new UaeRaceTimeFetcher(),
+  uae: new UaeRaceTimeFetcher(),
+  ae: new UaeRaceTimeFetcher(),
 };
 
 export interface UpdateOptions {

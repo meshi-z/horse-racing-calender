@@ -14,7 +14,7 @@ describe('public/data/races.json integrity check', () => {
     expect(Array.isArray(races)).toBe(true);
     expect(races.length).toBeGreaterThan(0);
 
-    const validOrganizations = ['jra', 'nar', 'france_galop', 'bha', 'equibase', 'hkjc', 'hri', 'racing_australia'];
+    const validOrganizations = ['jra', 'nar', 'france_galop', 'bha', 'equibase', 'hkjc', 'hri', 'racing_australia', 'era'];
     const validGrades = [
       'G1', 'G2', 'G3', 'J.G1', 'J.G2', 'J.G3',
       'Jpn1', 'Jpn2', 'Jpn3', 'S1', 'S2', 'S3', 'local_grade'
@@ -23,7 +23,7 @@ describe('public/data/races.json integrity check', () => {
     const validSexConstraints = ['filly_and_mare', 'colt_and_filly', 'none'];
     const validAgeConstraints = ['2yo', '3yo', '3yo_and_up', '4yo_and_up', '4yo'];
     const validHandicapCodes = ['weight_for_age', 'special_weight', 'set_weight', 'handicap'];
-    const validCountryCodes = ['JP', 'FR', 'GB', 'US', 'HK', 'IE', 'AU'];
+    const validCountryCodes = ['JP', 'FR', 'GB', 'US', 'HK', 'IE', 'AU', 'AE'];
 
     for (const race of races) {
       expect(typeof race.id).toBe('string');
@@ -127,14 +127,15 @@ describe('public/data/races.json integrity check', () => {
     const races2027 = JSON.parse(fs.readFileSync(shard2027Path, 'utf-8')) as Race[];
     const indexData = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
 
-    expect(races2027).toHaveLength(461);
+    expect(races2027).toHaveLength(489);
     expect(races2027.filter((r) => r.organization === 'jra')).toHaveLength(140);
     expect(races2027.filter((r) => r.organization === 'nar')).toHaveLength(104);
     expect(races2027.filter((r) => r.organization === 'hkjc')).toHaveLength(22);
     expect(races2027.filter((r) => r.organization === 'racing_australia')).toHaveLength(195);
+    expect(races2027.filter((r) => r.organization === 'era')).toHaveLength(28);
     expect(indexData.yearCounts['2026']).toBe(1681);
-    expect(indexData.yearCounts['2027']).toBe(461);
-    expect(indexData.totalRaces).toBe(2142);
+    expect(indexData.yearCounts['2027']).toBe(489);
+    expect(indexData.totalRaces).toBe(2170);
 
     // 未来年度のため全件未確定・winner未設定（空値原則）、リステッド(L)除外
     for (const r of races2027) {
