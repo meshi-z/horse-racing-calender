@@ -343,14 +343,16 @@ export class JraRaceResultFetcher implements RaceResultFetcher {
         if (res.ok) {
           const buf = await res.arrayBuffer();
           const html = decodeShiftJis(buf);
-          const explicitYearMatch = html.match(/(\d{4})年\s*\d{1,2}月\s*\d{1,2}日/);
-          const parsedList = parseJraRaceResultHtml(html);
-          for (const target of unresolvedForThisWeek) {
-            if (explicitYearMatch && explicitYearMatch[1] !== target.date.slice(0, 4)) continue;
-            for (const item of parsedList) {
-              if (item.raceName && raceNameMatches(target.name.ja, item.raceName)) {
-                results.set(target.id, { winner: buildJraRaceWinner(item.winner) });
-                break;
+          const explicitYear = html.match(/(\d{4})年\s*\d{1,2}月\s*\d{1,2}日/)?.[1];
+          if (explicitYear) {
+            const parsedList = parseJraRaceResultHtml(html);
+            for (const target of unresolvedForThisWeek) {
+              if (explicitYear !== target.date.slice(0, 4)) continue;
+              for (const item of parsedList) {
+                if (item.raceName && raceNameMatches(target.name.ja, item.raceName)) {
+                  results.set(target.id, { winner: buildJraRaceWinner(item.winner) });
+                  break;
+                }
               }
             }
           }

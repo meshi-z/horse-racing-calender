@@ -504,6 +504,18 @@ describe('update-race-results', () => {
         </div>
       `;
 
+      const mockNoYearThisWeekHtml = `
+        <div class="result_block">
+          <dt>12月13日（日曜）</dt>
+          <h2 class="title">阪神ジュベナイルフィリーズ</h2>
+          <table class="race_table">
+            <tr>
+              <td class="order">1</td><td class="num">2</td><td class="horse">西暦なし展望馬</td><td class="jockey">テスト騎手</td><td class="time">1:34.0</td>
+            </tr>
+          </table>
+        </div>
+      `;
+
       const originalFetch = globalThis.fetch;
       const warnSpy = vi.spyOn(console, 'warn').mockImplementation(() => {});
       const fetchMock = vi.fn().mockImplementation(async (url: string, init?: RequestInit) => {
@@ -513,6 +525,9 @@ describe('update-race-results', () => {
         }
         if (url.includes('hjf2026.html')) {
           return new Response(Buffer.from(mockNoYearG1ArchiveHtml, 'utf-8'));
+        }
+        if (url.includes('/keiba/thisweek/')) {
+          return new Response(Buffer.from(mockNoYearThisWeekHtml, 'utf-8'));
         }
         return new Response('Not found', { status: 404 });
       });

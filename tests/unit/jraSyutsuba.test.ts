@@ -81,7 +81,9 @@ describe('jra-syutsuba utility', () => {
       expect(raceNameMatches('朝日杯フューチュリティステークス', '朝日杯FS')).toBe(true);
       expect(raceNameMatches('東京スポーツ杯2歳ステークス', '東スポ杯2歳S')).toBe(true);
       expect(raceNameMatches('アメリカジョッキークラブカップ', 'アメリカJCC')).toBe(true);
+      expect(raceNameMatches('アメリカジョッキークラブカップ', 'アメリカジョッキークラブC')).toBe(true);
       expect(raceNameMatches('アメリカジョッキークラブカップ', 'AJCC')).toBe(true);
+      expect(raceNameMatches('ダービー卿チャレンジトロフィー', 'ダービー卿チャレンジT')).toBe(true);
       expect(raceNameMatches('ダービー卿チャレンジトロフィー', 'ダービー卿CT')).toBe(true);
       expect(raceNameMatches('アイビスサマーダッシュ', 'アイビスサマーD')).toBe(true);
       expect(raceNameMatches('日刊スポーツ賞中山金杯', '日刊スポ賞中山金杯')).toBe(true);

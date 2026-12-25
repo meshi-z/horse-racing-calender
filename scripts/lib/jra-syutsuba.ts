@@ -166,11 +166,7 @@ function simplifyJraRaceName(s: string): string {
     .replace(/チャンピオンシップ/g, 'チャンピオンS')
     .replace(/ジュベナイルフィリーズ/g, 'ジュベナイルF')
     .replace(/フィリーズレビュー/g, 'フィリーズR')
-    .replace(/フューチュリティステークス/g, 'フューチュリティS')
-    .replace(/チャレンジトロフィー/g, 'CT')
-    .replace(/ジョッキークラブ/g, 'JC')
-    .replace(/ロイヤルカップ|ロイヤルC/g, 'RC')
-    .replace(/オータムハンデキャップ|オータムH/g, 'オータムH')
+    .replace(/オータムハンデキャップ/g, 'オータムH')
     .replace(/ディープインパクト記念/g, 'ディープ記念')
     .replace(/サマーダッシュ/g, 'サマーD')
     .replace(/スプリングジャンプ/g, 'スプリングJ')
@@ -179,6 +175,9 @@ function simplifyJraRaceName(s: string): string {
     .replace(/ステークス/g, 'S')
     .replace(/カップ/g, 'C')
     .replace(/トロフィー/g, 'T')
+    .replace(/チャレンジT/g, 'CT')
+    .replace(/ジョッキークラブC/g, 'JCC')
+    .replace(/ロイヤルC/g, 'RC')
     .replace(/[\s\(\)（）・]/g, '');
 }
 
@@ -187,7 +186,6 @@ const SIMPLIFIED_JRA_RACE_ALIASES: ReadonlyArray<readonly string[]> = [
   ['ニュージーランドトロフィー', 'NZT'],
   ['阪神ジュベナイルフィリーズ', '阪神JF'],
   ['朝日杯フューチュリティステークス', '朝日フューチュリティ', '朝日杯FS'],
-  ['朝日杯セントライト記念', '朝日杯セントライト'],
   ['日本ダービー', '東京優駿'],
   ['オークス', '優駿牝馬'],
 ].map((group) => group.map(simplifyJraRaceName));
