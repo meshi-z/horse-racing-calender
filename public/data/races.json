@@ -53766,6 +53766,16 @@
       "code": "special_weight",
       "ja": "馬齢",
       "en": "Special Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "ニクスルーナ"
+      },
+      "jockey": {
+        "ja": "岩田 望来"
+      },
+      "horse_number": 4,
+      "time": "1:21.3"
     }
   },
   {
@@ -57015,7 +57025,18 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
-    }
+    },
+    "winner": {
+      "name": {
+        "ja": "エルデナリ"
+      },
+      "jockey": {
+        "ja": "M.バルザローナ"
+      },
+      "horse_number": 1,
+      "time": "1:31.8"
+    },
+    "official_url": "https://www.jra.go.jp/datafile/seiseki/g1/mile/result/mile2026.html"
   },
   {
     "id": "2026-hk-g2-05",
@@ -57787,6 +57808,16 @@
       "code": "special_weight",
       "ja": "馬齢",
       "en": "Special Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "ゴールデンプロミス"
+      },
+      "jockey": {
+        "ja": "坂井 瑠星"
+      },
+      "horse_number": 6,
+      "time": "2:00.1"
     }
   },
   {
@@ -59350,7 +59381,18 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
-    }
+    },
+    "winner": {
+      "name": {
+        "ja": "ジーティーマイカ"
+      },
+      "jockey": {
+        "ja": "松山 弘平"
+      },
+      "horse_number": 1,
+      "time": "1:33.3"
+    },
+    "official_url": "https://www.jra.go.jp/datafile/seiseki/g1/hjf/result/hjf2026.html"
   },
   {
     "id": "2026-hk-g1-13",
@@ -59719,7 +59761,18 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
-    }
+    },
+    "winner": {
+      "name": {
+        "ja": "シェフザーデ"
+      },
+      "jockey": {
+        "ja": "岩田 望来"
+      },
+      "horse_number": 13,
+      "time": "1:33.7"
+    },
+    "official_url": "https://www.jra.go.jp/datafile/seiseki/g1/afs/result/afs2026.html"
   },
   {
     "id": "2026-nar-local-242",
