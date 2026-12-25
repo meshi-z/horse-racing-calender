@@ -11,6 +11,7 @@ import {
 import { formatLocalDate, formatLocalTime, formatYearMonth, getRaceLocalDate } from "@/libs/date";
 import { useTranslation, CALENDAR_WEEKDAYS_BY_LANG } from "@/libs/i18n";
 import { getLocalizedText } from "@/libs/raceLanguage";
+import { getCountryBadgeClassName } from "@/libs/countryBadge";
 import { cn } from "@/libs/utils";
 import { useRaceStore } from "@/store/useRaceStore";
 import type { Race } from "@/types/race";
@@ -258,19 +259,7 @@ export function CalendarView({ races, className }: CalendarViewProps) {
                             <span
                               className={cn(
                                 "text-[8px] px-1 py-0.5 rounded font-mono font-bold leading-none border",
-                                race.country_code === "FR"
-                                  ? "text-indigo-700 dark:text-indigo-300 bg-indigo-50 dark:bg-indigo-950/40 border-indigo-200 dark:border-indigo-800"
-                                  : race.country_code === "GB"
-                                  ? "text-sky-800 dark:text-sky-300 bg-sky-50 dark:bg-sky-950/40 border-sky-200 dark:border-sky-800"
-                                  : race.country_code === "US"
-                                  ? "text-blue-800 dark:text-blue-300 bg-blue-50 dark:bg-blue-950/40 border-blue-200 dark:border-blue-800"
-                                  : race.country_code === "HK"
-                                  ? "text-red-800 dark:text-red-300 bg-red-50 dark:bg-red-950/40 border-red-200 dark:border-red-800"
-                                  : race.country_code === "IE"
-                                  ? "text-green-800 dark:text-green-300 bg-green-50 dark:bg-green-950/40 border-green-200 dark:border-green-800"
-                                  : race.country_code === "AU"
-                                  ? "text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40 border-amber-200 dark:border-amber-800"
-                                  : "text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/40 border-slate-200 dark:border-slate-800"
+                                getCountryBadgeClassName(race.country_code)
                               )}
                             >
                               {race.country_code}

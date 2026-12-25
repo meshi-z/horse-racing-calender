@@ -11,6 +11,8 @@ import { Badge } from "@/components/ui/badge";
 import { CalendarClock, AlertTriangle, Info, Clock, CheckCircle2 } from "lucide-react";
 import { useTranslation } from "@/libs/i18n";
 import { cn } from "@/libs/utils";
+import { getCountryBadgeClassName } from "@/libs/countryBadge";
+import type { CountryCode } from "@/types/race";
 
 export interface ConfirmedTimeHelpDialogProps {
   children?: React.ReactNode;
@@ -20,60 +22,18 @@ export interface ConfirmedTimeHelpDialogProps {
 
 interface ScheduleRow {
   key: "jra" | "nar" | "france" | "uk" | "ireland" | "us" | "hk" | "australia";
-  countryCode: string;
-  countryBadgeClass: string;
-  orgBadgeClass: string;
+  countryCode: CountryCode;
 }
 
 const SCHEDULE_CONFIG: ScheduleRow[] = [
-  {
-    key: "jra",
-    countryCode: "JP",
-    countryBadgeClass: "border-slate-500/40 text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-900/40",
-    orgBadgeClass: "border-blue-500/40 text-blue-700 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-950/30",
-  },
-  {
-    key: "nar",
-    countryCode: "JP",
-    countryBadgeClass: "border-slate-500/40 text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-900/40",
-    orgBadgeClass: "border-emerald-500/40 text-emerald-700 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30",
-  },
-  {
-    key: "france",
-    countryCode: "FR",
-    countryBadgeClass: "border-indigo-500/40 text-indigo-700 dark:text-indigo-300 bg-indigo-50/60 dark:bg-indigo-950/40",
-    orgBadgeClass: "border-indigo-500/40 text-indigo-700 dark:text-indigo-300 bg-indigo-50/50 dark:bg-indigo-950/30",
-  },
-  {
-    key: "uk",
-    countryCode: "GB",
-    countryBadgeClass: "border-sky-500/40 text-sky-800 dark:text-sky-300 bg-sky-50/60 dark:bg-sky-950/40",
-    orgBadgeClass: "border-sky-500/40 text-sky-800 dark:text-sky-300 bg-sky-50/50 dark:bg-sky-950/30",
-  },
-  {
-    key: "ireland",
-    countryCode: "IE",
-    countryBadgeClass: "border-green-600/40 text-green-800 dark:text-green-300 bg-green-50/60 dark:bg-green-950/40",
-    orgBadgeClass: "border-green-600/40 text-green-800 dark:text-green-300 bg-green-50/50 dark:bg-green-950/30",
-  },
-  {
-    key: "us",
-    countryCode: "US",
-    countryBadgeClass: "border-blue-600/40 text-blue-800 dark:text-blue-300 bg-blue-50/60 dark:bg-blue-950/40",
-    orgBadgeClass: "border-blue-600/40 text-blue-800 dark:text-blue-300 bg-blue-50/50 dark:bg-blue-950/30",
-  },
-  {
-    key: "hk",
-    countryCode: "HK",
-    countryBadgeClass: "border-red-600/40 text-red-800 dark:text-red-300 bg-red-50/60 dark:bg-red-950/40",
-    orgBadgeClass: "border-red-600/40 text-red-800 dark:text-red-300 bg-red-50/50 dark:bg-red-950/30",
-  },
-  {
-    key: "australia",
-    countryCode: "AU",
-    countryBadgeClass: "border-amber-600/40 text-amber-800 dark:text-amber-300 bg-amber-50/60 dark:bg-amber-950/40",
-    orgBadgeClass: "border-amber-600/40 text-amber-800 dark:text-amber-300 bg-amber-50/50 dark:bg-amber-950/30",
-  },
+  { key: "jra", countryCode: "JP" },
+  { key: "nar", countryCode: "JP" },
+  { key: "france", countryCode: "FR" },
+  { key: "uk", countryCode: "GB" },
+  { key: "ireland", countryCode: "IE" },
+  { key: "us", countryCode: "US" },
+  { key: "hk", countryCode: "HK" },
+  { key: "australia", countryCode: "AU" },
 ];
 
 export function ConfirmedTimeHelpDialog({
@@ -145,14 +105,14 @@ export function ConfirmedTimeHelpDialog({
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border/60">
-                    {SCHEDULE_CONFIG.map(({ key, countryCode, countryBadgeClass }) => (
+                    {SCHEDULE_CONFIG.map(({ key, countryCode }) => (
                       <tr key={key} className="hover:bg-muted/30 transition-colors">
                         <td className="py-2.5 px-3 align-top">
                           <div className="flex flex-col gap-1">
                             <div className="flex items-center gap-1.5">
                               <Badge
                                 variant="outline"
-                                className={cn("text-[10px] px-1.5 py-0 h-4 font-bold tracking-wider", countryBadgeClass)}
+                                className={cn("text-[10px] px-1.5 py-0 h-4 font-bold tracking-wider", getCountryBadgeClassName(countryCode))}
                               >
                                 {countryCode}
                               </Badge>
