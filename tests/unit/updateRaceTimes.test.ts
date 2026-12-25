@@ -706,19 +706,19 @@ describe('update-race-times script (Provider Architecture)', () => {
         },
       ]);
 
-      const auFetcher: RaceTimeFetcher = {
+      const createAuFetcher = (): RaceTimeFetcher => ({
         organization: 'racing_australia',
         getTargetWindowRaces: (races) => races.filter((r) => r.organization === 'racing_australia'),
         fetchConfirmedTimes,
-      };
+      });
 
       const result = await updateRaceTimes({
         filePath: tempFilePath,
         referenceDate: '2026-10-28',
         fetchers: {
-          racing_australia: auFetcher,
-          australia: auFetcher,
-          au: auFetcher,
+          racing_australia: createAuFetcher(),
+          australia: createAuFetcher(),
+          au: createAuFetcher(),
         },
       });
 

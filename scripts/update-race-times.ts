@@ -574,12 +574,10 @@ export async function updateRaceTimes(options: UpdateOptions = {}): Promise<Upda
       console.warn(`[Update Race Times] No fetcher provider registered for organization: "${org}". Skipping.`);
       continue;
     }
-    if (!options.organization) {
-      if (seenOrganizations.has(fetcher.organization)) {
-        continue;
-      }
-      seenOrganizations.add(fetcher.organization);
+    if (seenOrganizations.has(fetcher.organization)) {
+      continue;
     }
+    seenOrganizations.add(fetcher.organization);
 
     console.log(`\n--- Processing organization: [${org.toUpperCase()}] ---`);
     const targetWindowRaces = fetcher.getTargetWindowRaces(races, refDateStr);
