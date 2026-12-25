@@ -270,7 +270,7 @@ docs/
 ### 7.3 次期ロードマップ: フェーズ4 (将来拡張計画)
 
 - **Step 71: 海外主要レースのさらなる拡張**:
-  - UAE/ドバイ（Emirates Racing Authority: ERA）主要重賞（ドバイワールドカップデー等）。
+  - UAE/ドバイ（Emirates Racing Authority: ERA）2027年1月〜3月開催分（Dubai Racing Carnival、Fashion Friday、Emirates Super Saturday、Dubai World Cup Night の国際重賞28競走）を追加（Issue #351、先行対応完了。2027年10月〜12月分は後半対応予定）。
   - サウジアラビア（Jockey Club of Saudi Arabia: JCSA）主要重賞（サウジカップデー等）。
   - 各国公式出馬表フェッチャーの追加による確定発走時刻自動取得。
 - **Step 72: リアルタイム馬場状態・天候情報の表示**:

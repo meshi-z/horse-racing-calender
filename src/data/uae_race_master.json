@@ -1,0 +1,869 @@
+{
+  "venues": {
+    "Meydan": {
+      "ja": "メイダン",
+      "en": "Meydan",
+      "fr": "Meydan",
+      "zh": "美丹"
+    },
+    "Jebel Ali": {
+      "ja": "ジェベルアリ",
+      "en": "Jebel Ali",
+      "fr": "Jebel Ali",
+      "zh": "傑貝阿里"
+    },
+    "Abu Dhabi": {
+      "ja": "アブダビ",
+      "en": "Abu Dhabi",
+      "fr": "Abu Dhabi",
+      "zh": "阿布達比"
+    }
+  },
+  "defaults": {
+    "timezone": "Asia/Dubai",
+    "utc_offset_hours": 4,
+    "default_post_time_gst": "19:30"
+  },
+  "races": [
+    {
+      "id": "2027-ae-g2-01",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ザビールマイル",
+        "en": "Zabeel Mile",
+        "fr": "Zabeel Mile",
+        "zh": "扎比爾一哩賽"
+      },
+      "grade": "G2",
+      "date": "2027-01-01",
+      "start_time": "2027-01-01T15:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1600,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g3-01",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ドバウィステークス",
+        "en": "Dubawi Stakes",
+        "fr": "Dubawi Stakes",
+        "zh": "杜拜威錦標"
+      },
+      "grade": "G3",
+      "date": "2027-01-01",
+      "start_time": "2027-01-01T16:05:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1200,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g2-02",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ケープヴェルディ",
+        "en": "Cape Verdi",
+        "fr": "Cape Verdi",
+        "zh": "維德角錦標"
+      },
+      "grade": "G2",
+      "date": "2027-01-15",
+      "start_time": "2027-01-15T15:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1600,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g3-02",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "アルシンダガスプリント",
+        "en": "Al Shindagha Sprint",
+        "fr": "Al Shindagha Sprint",
+        "zh": "新達加短途錦標"
+      },
+      "grade": "G3",
+      "date": "2027-01-22",
+      "start_time": "2027-01-22T14:05:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1200,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g2-03",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ブルーポイントスプリント",
+        "en": "Blue Point Sprint",
+        "fr": "Blue Point Sprint",
+        "zh": "藍點短途賽"
+      },
+      "grade": "G2",
+      "date": "2027-01-22",
+      "start_time": "2027-01-22T14:40:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1000,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g3-03",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ファイアブレイクステークス",
+        "en": "Firebreak Stakes",
+        "fr": "Firebreak Stakes",
+        "zh": "防火線錦標"
+      },
+      "grade": "G3",
+      "date": "2027-01-22",
+      "start_time": "2027-01-22T15:15:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1600,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g2-04",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "アルファヒディフォート",
+        "en": "Al Fahidi Fort",
+        "fr": "Al Fahidi Fort",
+        "zh": "域外之光錦標"
+      },
+      "grade": "G2",
+      "date": "2027-01-22",
+      "start_time": "2027-01-22T15:50:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1400,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g3-04",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "UAE2000ギニー",
+        "en": "UAE 2000 Guineas",
+        "fr": "UAE 2000 Guineas",
+        "zh": "阿聯酋二千堅尼"
+      },
+      "grade": "G3",
+      "date": "2027-01-22",
+      "start_time": "2027-01-22T16:25:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1600,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "set_weight",
+        "ja": "別定",
+        "en": "Set Weight"
+      }
+    },
+    {
+      "id": "2027-ae-g1-01",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ジェベルハッタ",
+        "en": "Jebel Hatta",
+        "fr": "Jebel Hatta",
+        "zh": "傑貝哈特錦標"
+      },
+      "grade": "G1",
+      "date": "2027-01-22",
+      "start_time": "2027-01-22T17:00:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1800,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g1-02",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "アルマクトゥームチャレンジ",
+        "en": "Al Maktoum Challenge",
+        "fr": "Al Maktoum Challenge",
+        "zh": "麥通挑戰賽"
+      },
+      "grade": "G1",
+      "date": "2027-01-22",
+      "start_time": "2027-01-22T17:35:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1900,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g3-05",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ドバイミレニアムステークス",
+        "en": "Dubai Millennium Stakes",
+        "fr": "Dubai Millennium Stakes",
+        "zh": "杜拜千禧錦標"
+      },
+      "grade": "G3",
+      "date": "2027-01-29",
+      "start_time": "2027-01-29T15:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 2000,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g2-05",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "バランシーン",
+        "en": "Balanchine",
+        "fr": "Balanchine",
+        "zh": "百利金錦標"
+      },
+      "grade": "G2",
+      "date": "2027-02-19",
+      "start_time": "2027-02-19T15:00:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1800,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g3-06",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ナドアルシバトロフィー",
+        "en": "Nad Al Sheba Trophy",
+        "fr": "Nad Al Sheba Trophy",
+        "zh": "詩柏錦標"
+      },
+      "grade": "G3",
+      "date": "2027-02-19",
+      "start_time": "2027-02-19T15:35:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 2810,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g3-07",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "UAEオークス",
+        "en": "UAE Oaks",
+        "fr": "UAE Oaks",
+        "zh": "阿聯酋橡樹大賽"
+      },
+      "grade": "G3",
+      "date": "2027-02-19",
+      "start_time": "2027-02-19T16:10:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1900,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "set_weight",
+        "ja": "別定",
+        "en": "Set Weight"
+      }
+    },
+    {
+      "id": "2027-ae-g3-08",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "マハブアルシマール",
+        "en": "Mahab Al Shimaal",
+        "fr": "Mahab Al Shimaal",
+        "zh": "北風錦標"
+      },
+      "grade": "G3",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T14:05:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1200,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g3-09",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "バージナハール",
+        "en": "Burj Nahaar",
+        "fr": "Burj Nahaar",
+        "zh": "納哈爾塔錦標"
+      },
+      "grade": "G3",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T14:40:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1600,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g3-10",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ナドアルシバターフスプリント",
+        "en": "Nad Al Sheba Turf Sprint",
+        "fr": "Nad Al Sheba Turf Sprint",
+        "zh": "詩柏草地短途賽"
+      },
+      "grade": "G3",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T15:15:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1200,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g2-06",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "シングスピールステークス",
+        "en": "Singspiel Stakes",
+        "fr": "Singspiel Stakes",
+        "zh": "談唱劇錦標"
+      },
+      "grade": "G2",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T15:50:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1800,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g2-07",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ドバイシティオブゴールド",
+        "en": "Dubai City of Gold",
+        "fr": "Dubai City of Gold",
+        "zh": "杜拜黃金之都錦標"
+      },
+      "grade": "G2",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T16:25:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 2410,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g2-08",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "アルマクトゥームクラシック",
+        "en": "Al Maktoum Classic",
+        "fr": "Al Maktoum Classic",
+        "zh": "麥通經典賽"
+      },
+      "grade": "G2",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T17:00:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 2000,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g2-09",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ゴドルフィンマイル",
+        "en": "Godolphin Mile",
+        "fr": "Godolphin Mile",
+        "zh": "高多芬一哩賽"
+      },
+      "grade": "G2",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T11:45:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1600,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g2-10",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ドバイゴールドカップ",
+        "en": "Dubai Gold Cup",
+        "fr": "Dubai Gold Cup",
+        "zh": "杜拜金盃"
+      },
+      "grade": "G2",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T12:20:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 3200,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g1-03",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "アルクォズスプリント",
+        "en": "Al Quoz Sprint",
+        "fr": "Al Quoz Sprint",
+        "zh": "阿喬斯短途錦標"
+      },
+      "grade": "G1",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T12:55:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1200,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g2-11",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "UAEダービー",
+        "en": "UAE Derby",
+        "fr": "UAE Derby",
+        "zh": "阿聯酋打吡"
+      },
+      "grade": "G2",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T13:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1900,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "set_weight",
+        "ja": "別定",
+        "en": "Set Weight"
+      }
+    },
+    {
+      "id": "2027-ae-g1-04",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ドバイゴールデンシャヒーン",
+        "en": "Dubai Golden Shaheen",
+        "fr": "Dubai Golden Shaheen",
+        "zh": "杜拜金莎軒錦標"
+      },
+      "grade": "G1",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T14:05:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1200,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g1-05",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ドバイターフ",
+        "en": "Dubai Turf",
+        "fr": "Dubai Turf",
+        "zh": "杜拜草地大賽"
+      },
+      "grade": "G1",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T14:40:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 1800,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g1-06",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ドバイシーマクラシック",
+        "en": "Dubai Sheema Classic",
+        "fr": "Dubai Sheema Classic",
+        "zh": "杜拜司馬經典賽"
+      },
+      "grade": "G1",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T15:25:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 2410,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-ae-g1-07",
+      "organization": "era",
+      "country_code": "AE",
+      "name": {
+        "ja": "ドバイワールドカップ",
+        "en": "Dubai World Cup",
+        "fr": "Dubai World Cup",
+        "zh": "杜拜世界盃"
+      },
+      "grade": "G1",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T16:35:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "メイダン",
+        "en": "Meydan",
+        "fr": "Meydan",
+        "zh": "美丹"
+      },
+      "distance": 2000,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    }
+  ]
+}

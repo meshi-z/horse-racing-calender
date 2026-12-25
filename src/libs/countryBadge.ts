@@ -10,6 +10,7 @@ const COUNTRY_BADGE_CLASSES: Partial<Record<CountryCode, string>> = {
   HK: 'border-red-600/40 text-red-800 dark:text-red-300 bg-red-50/60 dark:bg-red-950/40',
   IE: 'border-green-600/40 text-green-800 dark:text-green-300 bg-green-50/60 dark:bg-green-950/40',
   AU: 'border-amber-600/40 text-amber-800 dark:text-amber-300 bg-amber-50/60 dark:bg-amber-950/40',
+  AE: 'border-emerald-600/40 text-emerald-800 dark:text-emerald-300 bg-emerald-50/60 dark:bg-emerald-950/40',
 };
 
 /**

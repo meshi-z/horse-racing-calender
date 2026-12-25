@@ -24,7 +24,9 @@ export function getRaceOriginLanguage(race: Race): RaceOriginLanguage {
     race.country_code === 'IE' ||
     (race.organization as string) === 'hri' ||
     race.country_code === 'AU' ||
-    (race.organization as string) === 'racing_australia'
+    (race.organization as string) === 'racing_australia' ||
+    race.country_code === 'AE' ||
+    (race.organization as string) === 'era'
   ) {
     return 'en';
   }

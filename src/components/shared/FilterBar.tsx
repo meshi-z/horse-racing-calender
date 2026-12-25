@@ -91,6 +91,16 @@ export const ORGANIZATION_GROUPS: OrganizationGroupItem[] = [
       { value: "racing_australia", labelKey: "filter.orgAustralia" },
     ],
   },
+  {
+    id: "middle_east",
+    labelKey: "filter.regionMiddleEast",
+    allLabelKey: "filter.selectAllMiddleEast",
+    flag: "🇦🇪",
+    organizations: ["era"],
+    items: [
+      { value: "era", labelKey: "filter.orgUae" },
+    ],
+  },
 ];
 
 export interface GradeGroupItem {
@@ -169,7 +179,7 @@ export function FilterBar({ className, ...props }: FilterBarProps) {
   const hasJra = filters.organizations.includes("jra");
   const hasNar = filters.organizations.includes("nar");
   const hasOverseas = filters.organizations.some((o) =>
-    ["france_galop", "bha", "equibase", "hkjc", "hri", "racing_australia"].includes(o)
+    ["france_galop", "bha", "equibase", "hkjc", "hri", "racing_australia", "era"].includes(o)
   );
 
   // 主催者選択に応じたグレード表示フラグ
@@ -355,6 +365,8 @@ export function FilterBar({ className, ...props }: FilterBarProps) {
       if (org === "equibase") return "🇺🇸 USA";
       if (org === "hkjc") return "🇭🇰 HKJC";
       if (org === "hri") return "🇮🇪 Ireland";
+      if (org === "racing_australia") return "🇦🇺 Australia";
+      if (org === "era") return "🇦🇪 UAE";
     }
     return `${t("filter.orgSelectShort")} (${filters.organizations.length})`;
   };
@@ -429,6 +441,7 @@ export function FilterBar({ className, ...props }: FilterBarProps) {
     { value: "hkjc", label: t("filter.orgHk") },
     { value: "hri", label: t("filter.orgIreland") },
     { value: "racing_australia", label: t("filter.orgAustralia") },
+    { value: "era", label: t("filter.orgUae") },
   ];
 
   return (
@@ -1153,6 +1166,18 @@ export function FilterBar({ className, ...props }: FilterBarProps) {
                     )}
                   >
                     🇦🇺 {t("filter.regionOceania")}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedRegionTab("middle_east")}
+                    className={cn(
+                      "rounded-full px-2.5 py-0.5 text-[11px] font-semibold transition-all shrink-0 cursor-pointer border",
+                      selectedRegionTab === "middle_east"
+                        ? "bg-primary text-primary-foreground border-primary"
+                        : "bg-muted/40 text-muted-foreground border-border hover:bg-muted hover:text-foreground"
+                    )}
+                  >
+                    🇦🇪 {t("filter.regionMiddleEast")}
                   </button>
                 </div>
               )}

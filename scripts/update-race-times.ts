@@ -490,7 +490,37 @@ export class AustraliaRaceTimeFetcher implements RaceTimeFetcher {
 }
 
 /**
- * 登録済みフェッチャープロバイダーのマップ（JRA, NAR, France, UK, US, HK, Ireland, Australia対応）
+ * UAE競馬（ERA / Dubai Racing Club）向けプロバイダー実装
+ */
+export class UaeRaceTimeFetcher implements RaceTimeFetcher {
+  readonly organization = 'era';
+  private fixtures?: Record<string, import('./lib/uk-syutsuba').SportingLifeMeetingItem[]>;
+
+  constructor(options?: { fixtures?: Record<string, import('./lib/uk-syutsuba').SportingLifeMeetingItem[]> }) {
+    this.fixtures = options?.fixtures;
+  }
+
+  getTargetWindowRaces(races: RaceOutput[], refDate: string): RaceOutput[] {
+    const { startDate, endDate } = getNarUpcomingWindowRange(refDate);
+    return races.filter(
+      (r) =>
+        r.organization === this.organization &&
+        ((r.date >= startDate && r.date <= endDate) ||
+          (r.original_date && r.original_date >= startDate && r.original_date <= endDate))
+    );
+  }
+
+  async fetchConfirmedTimes(targetRaces: RaceOutput[]): Promise<ConfirmedRaceTime[]> {
+    const { fetchUaeConfirmedRaceTimes } = await import('./lib/uae-syutsuba');
+    return await fetchUaeConfirmedRaceTimes({
+      targetRaces,
+      fixtures: this.fixtures,
+    });
+  }
+}
+
+/**
+ * 登録済みフェッチャープロバイダーのマップ（JRA, NAR, France, UK, US, HK, Ireland, Australia, UAE対応）
  */
 export const DEFAULT_FETCHERS: Record<string, RaceTimeFetcher> = {
   jra: new JraRaceTimeFetcher(),
@@ -507,6 +537,9 @@ export const DEFAULT_FETCHERS: Record<string, RaceTimeFetcher> = {
   racing_australia: new AustraliaRaceTimeFetcher(),
   australia: new AustraliaRaceTimeFetcher(),
   au: new AustraliaRaceTimeFetcher(),
+  era: new UaeRaceTimeFetcher(),
+  uae: new UaeRaceTimeFetcher(),
+  ae: new UaeRaceTimeFetcher(),
 };
 
 export interface UpdateOptions {

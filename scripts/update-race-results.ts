@@ -680,6 +680,33 @@ export class IeRaceResultFetcher implements RaceResultFetcher {
 }
 
 /**
+ * UAE競馬（ERA / Dubai Racing Club）用 レース結果取得プロバイダー
+ */
+export class UaeRaceResultFetcher implements RaceResultFetcher {
+  readonly organization = 'era';
+  private fixtures?: Record<string, SportingLifeResultMeetingItem[]>;
+
+  constructor(options?: { fixtures?: Record<string, SportingLifeResultMeetingItem[]> }) {
+    this.fixtures = options?.fixtures;
+  }
+
+  getTargetPastRaces(races: RaceOutput[], refDate: string, options?: { refTimeIso?: string; daysAgo?: number; force?: boolean }): RaceOutput[] {
+    const targets = getTargetPastRacesForResults(races, refDate, options);
+    return targets.filter((r) => r.organization === this.organization);
+  }
+
+  async fetchResultRecords(targetRaces: RaceOutput[]): Promise<Map<string, RaceResultRecord>> {
+    const ukFetcher = new UkRaceResultFetcher({ fixtures: this.fixtures });
+    return await ukFetcher.fetchResultRecords(targetRaces);
+  }
+
+  async fetchResults(targetRaces: RaceOutput[]): Promise<Map<string, RaceWinner>> {
+    const ukFetcher = new UkRaceResultFetcher({ fixtures: this.fixtures });
+    return await ukFetcher.fetchResults(targetRaces);
+  }
+}
+
+/**
  * 香港競馬（HKJC）用 レース結果取得プロバイダー
  */
 export class HkjcRaceResultFetcher implements RaceResultFetcher {
@@ -1123,6 +1150,9 @@ export const DEFAULT_RESULT_FETCHERS: Record<string, RaceResultFetcher> = {
   racing_australia: new AustraliaRaceResultFetcher(),
   au: new AustraliaRaceResultFetcher(),
   australia: new AustraliaRaceResultFetcher(),
+  era: new UaeRaceResultFetcher(),
+  uae: new UaeRaceResultFetcher(),
+  ae: new UaeRaceResultFetcher(),
 };
 
 /**
