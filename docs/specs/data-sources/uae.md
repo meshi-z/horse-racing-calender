@@ -11,7 +11,7 @@
 | **国コード (`country_code`)** | `"AE"` | ISO 3166-1 alpha-2 |
 | **主催者コード (`organization`)** | `"era"` | `Organization` 型識別子 |
 | **原語・対応言語 (`languages`)** | `ja`, `en`, `fr`, `zh` | 日本語通称、英語正式名、仏語、繁体字中国語 |
-| **レースID採番ルール (`id`)** | `{YYYY}-ae-{grade}-{index}` | 例: `2027-ae-g1-01` (Al Maktoum Challenge), `2027-ae-g1-03` (Dubai World Cup) |
+| **レースID採番ルール (`id`)** | `{YYYY}-ae-{grade}-{index}` | 例: `2027-ae-g1-02` (Al Maktoum Challenge), `2027-ae-g1-07` (Dubai World Cup) |
 | **格付け体系 (`grades`)** | `G1`, `G2`, `G3` | IFHA Part I 国際重賞（2027年1月〜3月確認済み28競走: G1=7, G2=11, G3=10） |
 | **マスタファイルパス** | `src/data/uae_race_master.json` | 日英仏中辞書、メイダン競馬場マスタ、推定発走時刻 |
 | **生成・ビルドモジュール** | `scripts/lib/uae-races.ts`, `scripts/parse-races.ts` | 静的マスタと確定時刻キャッシュを統合 |
@@ -71,14 +71,14 @@ ERA公式（`emiratesracing.com`）は接続タイムアウト、DRC公式（`du
 ### 5.1 確定発走時刻バッチ (`RaceTimeFetcher`)
 - **プロバイダー名**: `UaeRaceTimeFetcher`
 - **実装ファイル**: `scripts/lib/uae-syutsuba.ts`, `scripts/update-race-times.ts`
-- **対象開催ウィンドウ**: 基準日（JST）から直近7日間の開催予定レース（`getUaeUpcomingWindowRange`）
+- **対象開催ウィンドウ**: 基準日（JST）から直近7日間の開催予定レース（`getNarUpcomingWindowRange` を再利用）
 - **CLI実行コマンド**: `npm run data:update-times:ae`（または `--org era`）
 - **定期実行スケジュール**:
   - 毎日 21:30 JST（既存海外重賞確認枠）
   - 毎日 07:30 JST（夜間開催後の最終確認枠）
 - **名寄せ・照合アルゴリズム**:
-  - `uaeRaceMatches` / `uaeCourseMatches`（`uk-syutsuba.ts` の `tokenizeEnglish` / `fetchWithRetry` を再利用）により、スポンサー冠名や表記揺れを吸収して照合。
-  - ※Sporting Life API が返す UAE 現地時刻（GST: UTC+4）または UTC 時刻を、`parseUaeTimeToIsoAndJst` で厳密に ISO 8601 UTC へ変換。
+  - `uk-syutsuba.ts` の `ukRaceMatches` / `ukCourseMatches` / `parseSportingLifeRacecardsJson` / `fetchUkConfirmedRaceTimes` をそのまま再利用し、スポンサー冠名や表記揺れを吸収して照合（コース名が空文字の場合は誤マッチ防止のため `false`）。
+  - ※Sporting Life API の `time` フィールドは **UTC** で提供されることを実測確認済み（2026-03-28 Meydan Dubai World Cup `time: "16:45"` = `20:45 GST`）のため、GST オフセット減算は行わず `parseUkTimeToIsoAndJst` をそのまま利用する。
 
 ### 5.2 レース結果バッチ (`RaceResultFetcher`)
 - **プロバイダー名**: `UaeRaceResultFetcher`

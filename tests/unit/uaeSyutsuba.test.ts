@@ -8,8 +8,9 @@ import {
 import type { RaceOutput } from '../../scripts/update-race-times';
 
 describe('UAE Syutsuba & Time Conversion (uae-syutsuba)', () => {
-  it('converts GST (UTC+4, no DST) to UTC ISO and JST accurately', () => {
-    const result = parseUaeTimeToIsoAndJst('2027-03-27', '20:35');
+  it('treats Sporting Life API time field as UTC without subtracting GST offset', () => {
+    // 2026-03-28 Meydan Dubai World Cup API response returned time: "16:45" (UTC, = 20:45 GST)
+    const result = parseUaeTimeToIsoAndJst('2027-03-27', '16:35');
     expect(result.utcIso).toBe('2027-03-27T16:35:00.000Z');
     expect(result.timeJst).toBe('01:35');
     expect(result.rawTime).toBe('01:35 JST');
@@ -25,12 +26,14 @@ describe('UAE Syutsuba & Time Conversion (uae-syutsuba)', () => {
     expect(uaeRaceMatches('Dubai Turf', 'Dubai Sheema Classic')).toBe(false);
   });
 
-  it('matches Meydan course name', () => {
+  it('matches Meydan course name and rejects empty strings', () => {
     expect(uaeCourseMatches('Meydan', 'Meydan')).toBe(true);
     expect(uaeCourseMatches('Meydan', 'Ascot')).toBe(false);
+    expect(uaeCourseMatches('Meydan', '')).toBe(false);
+    expect(uaeCourseMatches('', 'Meydan')).toBe(false);
   });
 
-  it('extracts confirmed race times from Sporting Life fixture JSON', () => {
+  it('extracts confirmed race times from Sporting Life fixture JSON (UTC time)', () => {
     const targetRaces: RaceOutput[] = [
       {
         id: '2027-ae-g1-07',
@@ -58,7 +61,7 @@ describe('UAE Syutsuba & Time Conversion (uae-syutsuba)', () => {
             name: 'Dubai World Cup Sponsored By Emirates Airline',
             course_name: 'Meydan',
             date: '2027-03-27',
-            time: '20:30',
+            time: '16:30',
           },
         ],
       },

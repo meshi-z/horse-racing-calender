@@ -490,19 +490,6 @@ export class AustraliaRaceTimeFetcher implements RaceTimeFetcher {
 }
 
 /**
- * 基準日 (YYYY-MM-DD) からUAE競馬の確認対象期間（基準日〜7日間）の範囲を算出
- */
-export function getUaeUpcomingWindowRange(refDateStr: string, windowDays = 7): { startDate: string; endDate: string } {
-  const [y, m, d] = refDateStr.split('-').map(Number);
-  const ref = new Date(Date.UTC(y, m - 1, d));
-  const end = new Date(ref.getTime() + (windowDays - 1) * 86400000);
-  return {
-    startDate: formatUtcYmd(ref),
-    endDate: formatUtcYmd(end),
-  };
-}
-
-/**
  * UAE競馬（ERA / Dubai Racing Club）向けプロバイダー実装
  */
 export class UaeRaceTimeFetcher implements RaceTimeFetcher {
@@ -514,7 +501,7 @@ export class UaeRaceTimeFetcher implements RaceTimeFetcher {
   }
 
   getTargetWindowRaces(races: RaceOutput[], refDate: string): RaceOutput[] {
-    const { startDate, endDate } = getUaeUpcomingWindowRange(refDate);
+    const { startDate, endDate } = getNarUpcomingWindowRange(refDate);
     return races.filter(
       (r) =>
         r.organization === this.organization &&

@@ -214,6 +214,7 @@ export function ukRaceMatches(targetName: string, candidateName: string): boolea
 export function ukCourseMatches(targetCourseEn: string, candidateCourse: string): boolean {
   const normTarget = targetCourseEn.toLowerCase().replace(/[^a-z0-9]/g, '');
   const normCand = candidateCourse.toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (!normTarget || !normCand) return false;
   return normTarget === normCand || normCand.includes(normTarget) || normTarget.includes(normCand);
 }
 
