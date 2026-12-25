@@ -23,50 +23,17 @@ export interface ConfirmedTimeHelpDialogProps {
 interface ScheduleRow {
   key: "jra" | "nar" | "france" | "uk" | "ireland" | "us" | "hk" | "australia";
   countryCode: CountryCode;
-  orgBadgeClass: string;
 }
 
 const SCHEDULE_CONFIG: ScheduleRow[] = [
-  {
-    key: "jra",
-    countryCode: "JP",
-    orgBadgeClass: "border-blue-500/40 text-blue-700 dark:text-blue-400 bg-blue-50/50 dark:bg-blue-950/30",
-  },
-  {
-    key: "nar",
-    countryCode: "JP",
-    orgBadgeClass: "border-emerald-500/40 text-emerald-700 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30",
-  },
-  {
-    key: "france",
-    countryCode: "FR",
-    orgBadgeClass: "border-indigo-500/40 text-indigo-700 dark:text-indigo-300 bg-indigo-50/50 dark:bg-indigo-950/30",
-  },
-  {
-    key: "uk",
-    countryCode: "GB",
-    orgBadgeClass: "border-sky-500/40 text-sky-800 dark:text-sky-300 bg-sky-50/50 dark:bg-sky-950/30",
-  },
-  {
-    key: "ireland",
-    countryCode: "IE",
-    orgBadgeClass: "border-green-600/40 text-green-800 dark:text-green-300 bg-green-50/50 dark:bg-green-950/30",
-  },
-  {
-    key: "us",
-    countryCode: "US",
-    orgBadgeClass: "border-blue-600/40 text-blue-800 dark:text-blue-300 bg-blue-50/50 dark:bg-blue-950/30",
-  },
-  {
-    key: "hk",
-    countryCode: "HK",
-    orgBadgeClass: "border-red-600/40 text-red-800 dark:text-red-300 bg-red-50/50 dark:bg-red-950/30",
-  },
-  {
-    key: "australia",
-    countryCode: "AU",
-    orgBadgeClass: "border-amber-600/40 text-amber-800 dark:text-amber-300 bg-amber-50/50 dark:bg-amber-950/30",
-  },
+  { key: "jra", countryCode: "JP" },
+  { key: "nar", countryCode: "JP" },
+  { key: "france", countryCode: "FR" },
+  { key: "uk", countryCode: "GB" },
+  { key: "ireland", countryCode: "IE" },
+  { key: "us", countryCode: "US" },
+  { key: "hk", countryCode: "HK" },
+  { key: "australia", countryCode: "AU" },
 ];
 
 export function ConfirmedTimeHelpDialog({
