@@ -675,5 +675,96 @@ describe('update-race-times script (Provider Architecture)', () => {
       expect(DEFAULT_FETCHERS['hk']).toBeDefined();
       expect(DEFAULT_FETCHERS['hk'].organization).toBe('hkjc');
     });
+
+    it('--org 未指定時にエイリアス登録された同一 organization のプロバイダーを1回だけ実行すること', async () => {
+      const targetRace: RaceOutput = {
+        id: 'test-au-g1-01',
+        organization: 'racing_australia',
+        country_code: 'AU',
+        name: { ja: 'テストオーストラリアG1', en: 'Test AU G1' },
+        grade: 'G1',
+        date: '2026-10-31',
+        start_time: '2026-10-31T04:00:00.000Z',
+        is_time_confirmed: false,
+        course: { ja: 'フレミントン', en: 'Flemington' },
+        distance: 2000,
+        track_type: 'turf',
+        sex_constraint: 'none',
+        age_constraint: '3yo_and_up',
+        handicap: { code: 'weight_for_age', ja: '定量', en: 'Weight for Age' },
+      };
+      fs.writeFileSync(tempFilePath, JSON.stringify([targetRace], null, 2), 'utf-8');
+
+      const fetchConfirmedTimes = vi.fn(async (): Promise<ConfirmedRaceTime[]> => [
+        {
+          raceId: 'test-au-g1-01',
+          raceName: 'Test AU G1',
+          date: '2026-10-31',
+          timeJst: '14:10',
+          rawTime: '16:10 AEDT',
+          utcIso: '2026-10-31T05:10:00.000Z',
+        },
+      ]);
+
+      const auFetcher: RaceTimeFetcher = {
+        organization: 'racing_australia',
+        getTargetWindowRaces: (races) => races.filter((r) => r.organization === 'racing_australia'),
+        fetchConfirmedTimes,
+      };
+
+      const result = await updateRaceTimes({
+        filePath: tempFilePath,
+        referenceDate: '2026-10-28',
+        fetchers: {
+          racing_australia: auFetcher,
+          australia: auFetcher,
+          au: auFetcher,
+        },
+      });
+
+      expect(fetchConfirmedTimes).toHaveBeenCalledTimes(1);
+      expect(Object.keys(result.orgResults)).toEqual(['racing_australia']);
+      expect(result.updatedRaces).toHaveLength(1);
+    });
+
+    it('--org にエイリアスを指定した場合は従来通り対象プロバイダーを実行すること', async () => {
+      const targetRace: RaceOutput = {
+        id: 'test-au-g1-02',
+        organization: 'racing_australia',
+        country_code: 'AU',
+        name: { ja: 'テストオーストラリアG1', en: 'Test AU G1' },
+        grade: 'G1',
+        date: '2026-10-31',
+        start_time: '2026-10-31T04:00:00.000Z',
+        is_time_confirmed: false,
+        course: { ja: 'フレミントン', en: 'Flemington' },
+        distance: 2000,
+        track_type: 'turf',
+        sex_constraint: 'none',
+        age_constraint: '3yo_and_up',
+        handicap: { code: 'weight_for_age', ja: '定量', en: 'Weight for Age' },
+      };
+      fs.writeFileSync(tempFilePath, JSON.stringify([targetRace], null, 2), 'utf-8');
+
+      const fetchConfirmedTimes = vi.fn(async (): Promise<ConfirmedRaceTime[]> => []);
+      const auFetcher: RaceTimeFetcher = {
+        organization: 'racing_australia',
+        getTargetWindowRaces: (races) => races.filter((r) => r.organization === 'racing_australia'),
+        fetchConfirmedTimes,
+      };
+
+      const result = await updateRaceTimes({
+        filePath: tempFilePath,
+        referenceDate: '2026-10-28',
+        organization: 'au',
+        fetchers: {
+          racing_australia: auFetcher,
+          au: auFetcher,
+        },
+      });
+
+      expect(fetchConfirmedTimes).toHaveBeenCalledTimes(1);
+      expect(Object.keys(result.orgResults)).toEqual(['au']);
+    });
   });
 });
