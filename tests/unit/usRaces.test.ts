@@ -88,6 +88,13 @@ describe('US Races Pipeline and Master Data (Issue #102)', () => {
     const gamely = races2027.find((r) => r.name.en === 'Gamely Stakes');
     expect(gamely?.date).toBe('2027-03-06');
     expect(gamely?.grade).toBe('G1');
+    // オークローンパークの距離変更（1710m -> 1811m）
+    const rebel = races2027.find((r) => r.name.en === 'Rebel Stakes');
+    expect(rebel?.date).toBe('2027-03-13');
+    expect(rebel?.distance).toBe(1811);
+    const essex = races2027.find((r) => r.name.en === 'Essex Handicap');
+    expect(essex?.date).toBe('2027-03-13');
+    expect(essex?.distance).toBe(1811);
   });
 
   it('全レースが型安全なスキーマ要件を満たしていること', () => {
