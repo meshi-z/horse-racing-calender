@@ -86,6 +86,8 @@ export function RaceDetailDialog({
                     ? "border-green-600/40 text-green-800 dark:text-green-300 bg-green-50/60 dark:bg-green-950/40"
                     : race.country_code === "AU"
                     ? "border-amber-600/40 text-amber-800 dark:text-amber-300 bg-amber-50/60 dark:bg-amber-950/40"
+                    : race.country_code === "SA"
+                    ? "border-teal-600/40 text-teal-800 dark:text-teal-300 bg-teal-50/60 dark:bg-teal-950/40"
                     : "border-slate-500/40 text-slate-700 dark:text-slate-300 bg-slate-50/50 dark:bg-slate-900/40"
                 )}
               >

@@ -430,6 +430,7 @@ export function FilterBar({ className, ...props }: FilterBarProps) {
     { value: "hkjc", label: t("filter.orgHk") },
     { value: "hri", label: t("filter.orgIreland") },
     { value: "racing_australia", label: t("filter.orgAustralia") },
+    { value: "jcsa", label: t("filter.orgSaudi") },
   ];
 
   return (
