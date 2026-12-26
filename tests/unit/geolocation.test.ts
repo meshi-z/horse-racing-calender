@@ -45,6 +45,31 @@ describe('geolocation', () => {
       expect(detectUserRegion({ timeZone: 'Europe/Dublin', language: 'en-GB' })).toBe('GB');
     });
 
+    it('アイルランド (IE) のタイムゾーンまたは言語を判定できること', () => {
+      expect(detectUserRegion({ timeZone: 'Europe/Dublin' })).toBe('IE');
+      expect(detectUserRegion({ timeZone: 'Eire' })).toBe('IE');
+      expect(detectUserRegion({ timeZone: '', language: 'en-IE' })).toBe('IE');
+      expect(detectUserRegion({ timeZone: '', language: 'ga-IE' })).toBe('IE');
+    });
+
+    it('香港 (HK) のタイムゾーンまたは言語を判定できること', () => {
+      expect(detectUserRegion({ timeZone: 'Asia/Hong_Kong' })).toBe('HK');
+      expect(detectUserRegion({ timeZone: 'Hongkong' })).toBe('HK');
+      expect(detectUserRegion({ timeZone: '', language: 'zh-HK' })).toBe('HK');
+      expect(detectUserRegion({ timeZone: '', language: 'en-HK' })).toBe('HK');
+    });
+
+    it('UAE (AE) およびサウジアラビア (SA) のタイムゾーンまたは言語を判定できること', () => {
+      expect(detectUserRegion({ timeZone: 'Asia/Dubai' })).toBe('AE');
+      expect(detectUserRegion({ timeZone: 'Asia/Dubai', language: 'en-AU' })).toBe('AE');
+      expect(detectUserRegion({ timeZone: 'Asia/Qatar', language: 'ar-AE' })).toBe('AE');
+      expect(detectUserRegion({ timeZone: '', language: 'ar-AE' })).toBe('AE');
+      expect(detectUserRegion({ timeZone: 'Asia/Riyadh' })).toBe('SA');
+      expect(detectUserRegion({ timeZone: 'Asia/Riyadh', language: 'en-AU' })).toBe('SA');
+      expect(detectUserRegion({ timeZone: 'Asia/Kuwait', language: 'ar-SA' })).toBe('SA');
+      expect(detectUserRegion({ timeZone: '', language: 'ar-SA' })).toBe('SA');
+    });
+
     it('タイムゾーンが America/New_York などの米国タイムゾーンの場合は US を返すこと', () => {
       expect(detectUserRegion({ timeZone: 'America/New_York' })).toBe('US');
       expect(detectUserRegion({ timeZone: 'America/Chicago' })).toBe('US');
@@ -93,6 +118,22 @@ describe('geolocation', () => {
       expect(getDefaultOrganizationsForRegion('GB')).toEqual(['bha']);
     });
 
+    it('IE の場合は [hri] を返すこと', () => {
+      expect(getDefaultOrganizationsForRegion('IE')).toEqual(['hri']);
+    });
+
+    it('HK の場合は [hkjc] を返すこと', () => {
+      expect(getDefaultOrganizationsForRegion('HK')).toEqual(['hkjc']);
+    });
+
+    it('AE の場合は [era] を返すこと', () => {
+      expect(getDefaultOrganizationsForRegion('AE')).toEqual(['era']);
+    });
+
+    it('SA の場合は [jcsa] を返すこと', () => {
+      expect(getDefaultOrganizationsForRegion('SA')).toEqual(['jcsa']);
+    });
+
     it('US の場合は [equibase] を返すこと', () => {
       expect(getDefaultOrganizationsForRegion('US')).toEqual(['equibase']);
     });
@@ -135,10 +176,19 @@ describe('geolocation', () => {
     it('localStorage に何も保存されていない場合は地域判定に従うこと', () => {
       expect(getInitialOrganizations({ timeZone: 'Asia/Tokyo' })).toEqual(['jra', 'nar']);
       expect(getInitialOrganizations({ timeZone: 'Europe/London' })).toEqual(['bha']);
+      expect(getInitialOrganizations({ timeZone: 'Europe/Dublin' })).toEqual(['hri']);
       expect(getInitialOrganizations({ timeZone: 'Europe/Paris' })).toEqual(['france_galop']);
       expect(getInitialOrganizations({ timeZone: 'America/New_York' })).toEqual(['equibase']);
+      expect(getInitialOrganizations({ timeZone: 'Asia/Hong_Kong' })).toEqual(['hkjc']);
       expect(getInitialOrganizations({ timeZone: 'Australia/Sydney' })).toEqual(['racing_australia']);
+      expect(getInitialOrganizations({ timeZone: 'Asia/Dubai' })).toEqual(['era']);
+      expect(getInitialOrganizations({ timeZone: 'Asia/Riyadh' })).toEqual(['jcsa']);
       expect(getInitialOrganizations({ timeZone: 'Asia/Seoul' })).toEqual([]);
+    });
+
+    it('localStorage に保存された era / jcsa も有効な主催者として復元されること', () => {
+      localStorage.setItem(ORGANIZATIONS_STORAGE_KEY, JSON.stringify(['era', 'jcsa']));
+      expect(getInitialOrganizations({ timeZone: 'Asia/Tokyo' })).toEqual(['era', 'jcsa']);
     });
   });
 

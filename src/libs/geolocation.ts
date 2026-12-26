@@ -1,6 +1,6 @@
 import type { Organization } from '../types/race';
 
-export type UserRegion = 'JP' | 'FR' | 'GB' | 'US' | 'AU' | 'OTHER';
+export type UserRegion = 'JP' | 'FR' | 'GB' | 'IE' | 'US' | 'HK' | 'AU' | 'AE' | 'SA' | 'OTHER';
 
 export const ORGANIZATIONS_STORAGE_KEY = 'horse_racing_calendar_organizations_filter';
 export const LEGACY_ORGANIZATION_STORAGE_KEY = 'horse_racing_calendar_organization_filter';
@@ -75,7 +75,27 @@ export function detectUserRegion(context?: GeolocationContext): UserRegion {
       return 'GB';
     }
 
-    // 4. アメリカ (US) 判定
+    // 4. アイルランド (IE) 判定
+    if (timeZone) {
+      if (timeZone === 'Europe/Dublin' || timeZone === 'Eire') {
+        return 'IE';
+      }
+      if (
+        timeZone.startsWith('Europe/') &&
+        (langLower === 'en-ie' || langLower.startsWith('en-ie-') || langLower === 'ga' || langLower.startsWith('ga-'))
+      ) {
+        return 'IE';
+      }
+    } else if (
+      langLower === 'en-ie' ||
+      langLower.startsWith('en-ie-') ||
+      langLower === 'ga' ||
+      langLower.startsWith('ga-')
+    ) {
+      return 'IE';
+    }
+
+    // 5. アメリカ (US) 判定
     const usTimeZones = [
       'America/New_York',
       'America/Chicago',
@@ -105,7 +125,51 @@ export function detectUserRegion(context?: GeolocationContext): UserRegion {
       return 'US';
     }
 
-    // 5. オーストラリア (AU) 判定
+    // 6. 香港 (HK) 判定
+    if (timeZone) {
+      if (timeZone === 'Asia/Hong_Kong' || timeZone === 'Hongkong') {
+        return 'HK';
+      }
+      if (
+        timeZone.startsWith('Asia/') &&
+        (langLower === 'zh-hk' || langLower.startsWith('zh-hk-') || langLower === 'en-hk' || langLower.startsWith('en-hk-'))
+      ) {
+        return 'HK';
+      }
+    } else if (
+      langLower === 'zh-hk' ||
+      langLower.startsWith('zh-hk-') ||
+      langLower === 'en-hk' ||
+      langLower.startsWith('en-hk-')
+    ) {
+      return 'HK';
+    }
+
+    // 7. アラブ首長国連邦 (AE) 判定
+    if (timeZone) {
+      if (timeZone === 'Asia/Dubai') {
+        return 'AE';
+      }
+      if (timeZone.startsWith('Asia/') && (langLower === 'ar-ae' || langLower.startsWith('ar-ae-'))) {
+        return 'AE';
+      }
+    } else if (langLower === 'ar-ae' || langLower.startsWith('ar-ae-')) {
+      return 'AE';
+    }
+
+    // 8. サウジアラビア (SA) 判定
+    if (timeZone) {
+      if (timeZone === 'Asia/Riyadh') {
+        return 'SA';
+      }
+      if (timeZone.startsWith('Asia/') && (langLower === 'ar-sa' || langLower.startsWith('ar-sa-'))) {
+        return 'SA';
+      }
+    } else if (langLower === 'ar-sa' || langLower.startsWith('ar-sa-')) {
+      return 'SA';
+    }
+
+    // 9. オーストラリア (AU) 判定
     if (timeZone) {
       if (timeZone.startsWith('Australia/')) {
         return 'AU';
@@ -128,8 +192,12 @@ export function detectUserRegion(context?: GeolocationContext): UserRegion {
  * - JP: ['jra', 'nar'] (日本国内重賞)
  * - FR: ['france_galop'] (フランス重賞)
  * - GB: ['bha'] (イギリス重賞)
+ * - IE: ['hri'] (アイルランド重賞)
  * - US: ['equibase'] (アメリカ重賞)
+ * - HK: ['hkjc'] (香港重賞)
  * - AU: ['racing_australia'] (豪州重賞)
+ * - AE: ['era'] (UAE重賞)
+ * - SA: ['jcsa'] (サウジアラビア重賞)
  * - OTHER: [] (すべて)
  */
 export function getDefaultOrganizationsForRegion(region: UserRegion): Organization[] {
@@ -140,10 +208,18 @@ export function getDefaultOrganizationsForRegion(region: UserRegion): Organizati
       return ['france_galop'];
     case 'GB':
       return ['bha'];
+    case 'IE':
+      return ['hri'];
     case 'US':
       return ['equibase'];
+    case 'HK':
+      return ['hkjc'];
     case 'AU':
       return ['racing_australia'];
+    case 'AE':
+      return ['era'];
+    case 'SA':
+      return ['jcsa'];
     case 'OTHER':
     default:
       return [];
@@ -159,6 +235,7 @@ const VALID_ORGANIZATIONS: ReadonlySet<string> = new Set([
   'hkjc',
   'hri',
   'racing_australia',
+  'era',
   'jcsa',
   'overseas',
 ]);
