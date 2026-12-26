@@ -129,17 +129,18 @@ describe('public/data/races.json integrity check', () => {
     const races2027 = JSON.parse(fs.readFileSync(shard2027Path, 'utf-8')) as Race[];
     const indexData = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
 
-    expect(races2027).toHaveLength(519);
+    expect(races2027).toHaveLength(593);
     expect(races2027.filter((r) => r.organization === 'jra')).toHaveLength(140);
     expect(races2027.filter((r) => r.organization === 'nar')).toHaveLength(104);
     expect(races2027.filter((r) => r.organization === 'france_galop')).toHaveLength(21);
+    expect(races2027.filter((r) => r.organization === 'equibase')).toHaveLength(74);
     expect(races2027.filter((r) => r.organization === 'hkjc')).toHaveLength(22);
     expect(races2027.filter((r) => r.organization === 'racing_australia')).toHaveLength(195);
     expect(races2027.filter((r) => r.organization === 'era')).toHaveLength(28);
     expect(races2027.filter((r) => r.organization === 'jcsa')).toHaveLength(9);
     expect(indexData.yearCounts['2026']).toBe(1681);
-    expect(indexData.yearCounts['2027']).toBe(519);
-    expect(indexData.totalRaces).toBe(2200);
+    expect(indexData.yearCounts['2027']).toBe(593);
+    expect(indexData.totalRaces).toBe(2274);
 
     // 未来年度のため全件未確定・winner未設定（空値原則）、リステッド(L)除外
     for (const r of races2027) {

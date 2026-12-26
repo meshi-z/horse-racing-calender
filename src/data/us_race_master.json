@@ -10729,6 +10729,1930 @@
         "ja": "別定",
         "en": "Special Weight"
       }
+    },
+    {
+      "id": "2027-us-g3-01",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "RobertJ.Frankelステークス",
+        "en": "Robert J. Frankel Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-01-01",
+      "start_time": "2027-01-01T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1811,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-02",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ラスFloresステークス",
+        "en": "Las Flores Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-01-02",
+      "start_time": "2027-01-02T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1207,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-03",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "サンヴィセンテステークス",
+        "en": "San Vicente Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-01-09",
+      "start_time": "2027-01-09T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1408,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-04",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ラスCienegasステークス",
+        "en": "Las Cienegas Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-01-10",
+      "start_time": "2027-01-10T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1308,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-05",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ルコントステークス",
+        "en": "Lecomte Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-01-16",
+      "start_time": "2027-01-16T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "フェアグラウンズ",
+        "en": "Fair Grounds"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-06",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ルイジアナステークス",
+        "en": "Louisiana Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-01-16",
+      "start_time": "2027-01-16T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "フェアグラウンズ",
+        "en": "Fair Grounds"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-07",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ホーリーブルステークス",
+        "en": "Holy Bull Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-01-23",
+      "start_time": "2027-01-23T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-08",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ForwardGalステークス",
+        "en": "Forward Gal Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-01-23",
+      "start_time": "2027-01-23T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1408,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-09",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Houstonレディースクラシック",
+        "en": "Houston Ladies Classic"
+      },
+      "grade": "G3",
+      "date": "2027-01-24",
+      "start_time": "2027-01-24T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サムヒューストン",
+        "en": "Sam Houston"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-10",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ラCañadaステークス",
+        "en": "La Cañada Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-01-24",
+      "start_time": "2027-01-24T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g1-01",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ペガサスワールドカップ",
+        "en": "Pegasus World Cup Invitational Stakes"
+      },
+      "grade": "G1",
+      "date": "2027-01-30",
+      "start_time": "2027-01-30T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1811,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g1-02",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ペガサスワールドカップターフ",
+        "en": "Pegasus World Cup Turf Invitational"
+      },
+      "grade": "G1",
+      "date": "2027-01-30",
+      "start_time": "2027-01-30T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1811,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g2-01",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ペガサスワールドカップフィリー&メアターフ",
+        "en": "Pegasus World Cup Filly and Mare Turf Invitational"
+      },
+      "grade": "G2",
+      "date": "2027-01-30",
+      "start_time": "2027-01-30T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1710,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g2-02",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "InsideInformationステークス",
+        "en": "Inside Information Stakes"
+      },
+      "grade": "G2",
+      "date": "2027-01-30",
+      "start_time": "2027-01-30T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1408,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-11",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ChristopheClementステークス",
+        "en": "Christophe Clement Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-01-30",
+      "start_time": "2027-01-30T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 2414,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-12",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "FredW.Hooperステークス",
+        "en": "Fred W. Hooper Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-01-30",
+      "start_time": "2027-01-30T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1609,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-13",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "W.L.McKnightステークス",
+        "en": "W. L. McKnight Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-01-30",
+      "start_time": "2027-01-30T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 2414,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-14",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Bayakoaステークス(Oaklawnパーク",
+        "en": "Bayakoa Stakes (Oaklawn Park)"
+      },
+      "grade": "G3",
+      "date": "2027-01-30",
+      "start_time": "2027-01-30T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "オークローンパーク",
+        "en": "Oaklawn Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-15",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "サンPasqualステークス",
+        "en": "San Pasqual Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-01-30",
+      "start_time": "2027-01-30T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1811,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-16",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Megahertzステークス",
+        "en": "Megahertz Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-01-30",
+      "start_time": "2027-01-30T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1609,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-17",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "サウスウェストステークス",
+        "en": "Southwest Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-06",
+      "start_time": "2027-02-06T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "オークローンパーク",
+        "en": "Oaklawn Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-18",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Razorbackハンデキャップ",
+        "en": "Razorback Handicap"
+      },
+      "grade": "G3",
+      "date": "2027-02-06",
+      "start_time": "2027-02-06T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "オークローンパーク",
+        "en": "Oaklawn Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "handicap",
+        "ja": "ハンデ",
+        "en": "Handicap"
+      }
+    },
+    {
+      "id": "2027-us-g2-03",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "D.WayneLukasステークス",
+        "en": "D. Wayne Lukas Stakes"
+      },
+      "grade": "G2",
+      "date": "2027-02-06",
+      "start_time": "2027-02-06T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1408,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-19",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ロバート・B・ルイスステークス",
+        "en": "Robert B. Lewis Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-06",
+      "start_time": "2027-02-06T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-20",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "サンダーRoadステークス",
+        "en": "Thunder Road Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-06",
+      "start_time": "2027-02-06T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1609,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-21",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Endeavourステークス",
+        "en": "Endeavour Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-06",
+      "start_time": "2027-02-06T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "タンパベイダウンズ",
+        "en": "Tampa Bay Downs"
+      },
+      "distance": 1710,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g2-04",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "リズンスターステークス",
+        "en": "Risen Star Stakes"
+      },
+      "grade": "G2",
+      "date": "2027-02-13",
+      "start_time": "2027-02-13T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "フェアグラウンズ",
+        "en": "Fair Grounds"
+      },
+      "distance": 1811,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g2-05",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "レイチェルアレクサンドラステークス",
+        "en": "Rachel Alexandra Stakes"
+      },
+      "grade": "G2",
+      "date": "2027-02-13",
+      "start_time": "2027-02-13T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "フェアグラウンズ",
+        "en": "Fair Grounds"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-22",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "フェアGroundsステークス",
+        "en": "Fair Grounds Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-13",
+      "start_time": "2027-02-13T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "フェアグラウンズ",
+        "en": "Fair Grounds"
+      },
+      "distance": 1811,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-23",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Mineshaftステークス",
+        "en": "Mineshaft Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-13",
+      "start_time": "2027-02-13T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "フェアグラウンズ",
+        "en": "Fair Grounds"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-24",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ロイヤルDeltaステークス",
+        "en": "Royal Delta Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-13",
+      "start_time": "2027-02-13T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-25",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "サンMarcosステークス",
+        "en": "San Marcos Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-13",
+      "start_time": "2027-02-13T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 2012,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-26",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ゴッサムステークス",
+        "en": "Gotham Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-20",
+      "start_time": "2027-02-20T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ベルモントパーク",
+        "en": "Belmont Park"
+      },
+      "distance": 1811,
+      "track_type": "aw",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-27",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "TomFoolハンデキャップ",
+        "en": "Tom Fool Handicap"
+      },
+      "grade": "G3",
+      "date": "2027-02-20",
+      "start_time": "2027-02-20T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ベルモントパーク",
+        "en": "Belmont Park"
+      },
+      "distance": 1207,
+      "track_type": "aw",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "handicap",
+        "ja": "ハンデ",
+        "en": "Handicap"
+      }
+    },
+    {
+      "id": "2027-us-g3-28",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Honeybeeステークス",
+        "en": "Honeybee Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-20",
+      "start_time": "2027-02-20T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "オークローンパーク",
+        "en": "Oaklawn Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g2-06",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ファウンテンオブユースステークス",
+        "en": "Fountain of Youth Stakes"
+      },
+      "grade": "G2",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g2-07",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "DavonaDaleステークス",
+        "en": "Davona Dale Stakes"
+      },
+      "grade": "G2",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1609,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-29",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "MacDiarmidaステークス",
+        "en": "Mac Diarmida Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 2213,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-30",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Canadianターフステークス",
+        "en": "Canadian Turf Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1609,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-31",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Gulfstreamパークマイルステークス",
+        "en": "Gulfstream Park Mile Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1609,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-32",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Herecomesthebrideステークス",
+        "en": "Herecomesthebride Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1710,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-33",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "HoneyFoxステークス",
+        "en": "Honey Fox Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1609,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-34",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "TheVeryOneステークス",
+        "en": "The Very One Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 2213,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-35",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "サンタYsabelステークス",
+        "en": "Santa Ysabel Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-02-27",
+      "start_time": "2027-02-27T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-36",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "HurricaneBertieステークス",
+        "en": "Hurricane Bertie Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-03-06",
+      "start_time": "2027-03-06T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1308,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g2-08",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Azeriステークス",
+        "en": "Azeri Stakes"
+      },
+      "grade": "G2",
+      "date": "2027-03-06",
+      "start_time": "2027-03-06T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "オークローンパーク",
+        "en": "Oaklawn Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g1-03",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "サンタアニタハンデキャップ",
+        "en": "Santa Anita Handicap"
+      },
+      "grade": "G1",
+      "date": "2027-03-06",
+      "start_time": "2027-03-06T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 2012,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "handicap",
+        "ja": "ハンデ",
+        "en": "Handicap"
+      }
+    },
+    {
+      "id": "2027-us-g1-04",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Gamelyステークス",
+        "en": "Gamely Stakes"
+      },
+      "grade": "G1",
+      "date": "2027-03-06",
+      "start_time": "2027-03-06T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1811,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g1-05",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Beholderマイルステークス",
+        "en": "Beholder Mile Stakes"
+      },
+      "grade": "G1",
+      "date": "2027-03-06",
+      "start_time": "2027-03-06T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1609,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g2-09",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "FrankE.Kilroeマイル",
+        "en": "Frank E. Kilroe Mile"
+      },
+      "grade": "G2",
+      "date": "2027-03-06",
+      "start_time": "2027-03-06T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1609,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g2-10",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "サンフェリペステークス",
+        "en": "San Felipe Stakes"
+      },
+      "grade": "G2",
+      "date": "2027-03-06",
+      "start_time": "2027-03-06T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g2-11",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "タンパベイダービー",
+        "en": "Tampa Bay Derby"
+      },
+      "grade": "G2",
+      "date": "2027-03-06",
+      "start_time": "2027-03-06T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "タンパベイダウンズ",
+        "en": "Tampa Bay Downs"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g2-12",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Hillsboroughステークス",
+        "en": "Hillsborough Stakes"
+      },
+      "grade": "G2",
+      "date": "2027-03-06",
+      "start_time": "2027-03-06T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "タンパベイダウンズ",
+        "en": "Tampa Bay Downs"
+      },
+      "distance": 1811,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-37",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "フロリダオークス",
+        "en": "Florida Oaks"
+      },
+      "grade": "G3",
+      "date": "2027-03-06",
+      "start_time": "2027-03-06T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "タンパベイダウンズ",
+        "en": "Tampa Bay Downs"
+      },
+      "distance": 1710,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-38",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Challengerステークス",
+        "en": "Challenger Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-03-06",
+      "start_time": "2027-03-06T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "タンパベイダウンズ",
+        "en": "Tampa Bay Downs"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g2-13",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "レベルステークス",
+        "en": "Rebel Stakes"
+      },
+      "grade": "G2",
+      "date": "2027-03-13",
+      "start_time": "2027-03-13T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "オークローンパーク",
+        "en": "Oaklawn Park"
+      },
+      "distance": 1811,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-39",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Essexハンデキャップ",
+        "en": "Essex Handicap"
+      },
+      "grade": "G3",
+      "date": "2027-03-13",
+      "start_time": "2027-03-13T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "オークローンパーク",
+        "en": "Oaklawn Park"
+      },
+      "distance": 1811,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "handicap",
+        "ja": "ハンデ",
+        "en": "Handicap"
+      }
+    },
+    {
+      "id": "2027-us-g3-40",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Whitmoreステークス",
+        "en": "Whitmore Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-03-13",
+      "start_time": "2027-03-13T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "オークローンパーク",
+        "en": "Oaklawn Park"
+      },
+      "distance": 1207,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-41",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "サンSimeonステークス",
+        "en": "San Simeon Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-03-13",
+      "start_time": "2027-03-13T23:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1308,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-42",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "サンタAnaステークス",
+        "en": "Santa Ana Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-03-14",
+      "start_time": "2027-03-14T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 2012,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g2-14",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ルイジアナダービー",
+        "en": "Louisiana Derby"
+      },
+      "grade": "G2",
+      "date": "2027-03-20",
+      "start_time": "2027-03-20T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "フェアグラウンズ",
+        "en": "Fair Grounds"
+      },
+      "distance": 1911,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g2-15",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "フェアグラウンズオークス",
+        "en": "Fair Grounds Oaks"
+      },
+      "grade": "G2",
+      "date": "2027-03-20",
+      "start_time": "2027-03-20T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "フェアグラウンズ",
+        "en": "Fair Grounds"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g2-16",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ニューOrleansクラシックステークス",
+        "en": "New Orleans Classic Stakes"
+      },
+      "grade": "G2",
+      "date": "2027-03-20",
+      "start_time": "2027-03-20T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "フェアグラウンズ",
+        "en": "Fair Grounds"
+      },
+      "distance": 1811,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g2-17",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Munizメモリアルクラシックステークス",
+        "en": "Muniz Memorial Classic Stakes"
+      },
+      "grade": "G2",
+      "date": "2027-03-20",
+      "start_time": "2027-03-20T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "フェアグラウンズ",
+        "en": "Fair Grounds"
+      },
+      "distance": 1811,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g2-18",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ジェフルビーステークス",
+        "en": "Jeff Ruby Steaks"
+      },
+      "grade": "G2",
+      "date": "2027-03-20",
+      "start_time": "2027-03-20T20:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ターフウェイパーク",
+        "en": "Turfway Park"
+      },
+      "distance": 1811,
+      "track_type": "aw",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-43",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "ケンタッキーカップクラシックステークス",
+        "en": "Kentucky Cup Classic Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-03-20",
+      "start_time": "2027-03-20T20:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ターフウェイパーク",
+        "en": "Turfway Park"
+      },
+      "distance": 1811,
+      "track_type": "aw",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g1-06",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "フロリダダービー",
+        "en": "Florida Derby"
+      },
+      "grade": "G1",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T20:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1811,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g2-19",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Gulfstreamパークオークス",
+        "en": "Gulfstream Park Oaks"
+      },
+      "grade": "G2",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T20:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g2-20",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Panアメリカンステークス",
+        "en": "Pan American Stakes"
+      },
+      "grade": "G2",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T20:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 2414,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-44",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Orchidステークス",
+        "en": "Orchid Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T20:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 2414,
+      "track_type": "turf",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-45",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Ghostzapperステークス",
+        "en": "Ghostzapper Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T20:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "ガルフストリームパーク",
+        "en": "Gulfstream Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g2-21",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "Fantasyステークス",
+        "en": "Fantasy Stakes"
+      },
+      "grade": "G2",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T21:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "オークローンパーク",
+        "en": "Oaklawn Park"
+      },
+      "distance": 1710,
+      "track_type": "dirt",
+      "sex_constraint": "filly_and_mare",
+      "age_constraint": "3yo",
+      "handicap": {
+        "code": "weight_for_age",
+        "ja": "定量",
+        "en": "Weight for Age"
+      }
+    },
+    {
+      "id": "2027-us-g3-46",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "サンLuisReyステークス",
+        "en": "San Luis Rey Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-03-27",
+      "start_time": "2027-03-27T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 2414,
+      "track_type": "turf",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
+    },
+    {
+      "id": "2027-us-g3-47",
+      "organization": "equibase",
+      "country_code": "US",
+      "name": {
+        "ja": "サンCarlosステークス",
+        "en": "San Carlos Stakes"
+      },
+      "grade": "G3",
+      "date": "2027-03-28",
+      "start_time": "2027-03-28T22:30:00.000Z",
+      "is_time_confirmed": false,
+      "course": {
+        "ja": "サンタアニタ",
+        "en": "Santa Anita Park"
+      },
+      "distance": 1408,
+      "track_type": "dirt",
+      "sex_constraint": "none",
+      "age_constraint": "3yo_and_up",
+      "handicap": {
+        "code": "special_weight",
+        "ja": "別定",
+        "en": "Special Weight"
+      }
     }
   ]
 }
