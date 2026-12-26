@@ -1411,15 +1411,6 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
   // --- Process 2026 Overseas Races ---
   if (years.includes(2026)) {
 
-    // --- Process France Races ---
-    console.log('Loading and merging France races...');
-    const franceMaster = loadFranceRaceMaster(rootDir);
-    const franceRaces = getFranceRaces(franceMaster, confirmedTimesMap);
-    for (const fr of franceRaces) {
-      racesOutput.push(fr);
-    }
-    console.log(`Merged ${franceRaces.length} France races into races output.`);
-
     // --- Process UK Races ---
     console.log('Loading and merging UK races...');
     const ukMaster = loadUkRaceMaster(rootDir);
@@ -1464,6 +1455,19 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
       racesOutput.push(ae);
     }
     console.log(`Merged ${uaeRaces.length} UAE races into races output.`);
+  }
+
+  // --- Process France Races (2026 & 2027) ---
+  {
+    console.log('Loading and merging France races...');
+    const franceMaster = loadFranceRaceMaster(rootDir);
+    const franceRaces = getFranceRaces(franceMaster, confirmedTimesMap).filter((fr) =>
+      years.includes(Number(fr.date.slice(0, 4)))
+    );
+    for (const fr of franceRaces) {
+      racesOutput.push(fr);
+    }
+    console.log(`Merged ${franceRaces.length} France races into races output (years: ${years.join(', ')}).`);
   }
 
   // --- Process HK Races (2026 & 2027) ---

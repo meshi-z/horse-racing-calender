@@ -6608,6 +6608,35 @@
     }
   },
   {
+    "id": "2027-france-g3-01",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "エクスビュリ賞",
+      "en": "Prix d'Exbury",
+      "fr": "Prix d'Exbury"
+    },
+    "grade": "G3",
+    "date": "2027-03-21",
+    "start_time": "2027-03-21T15:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-03-21",
+    "course": {
+      "ja": "サンクルー",
+      "en": "Saint-Cloud"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-jra-g3-20",
     "organization": "jra",
     "country_code": "JP",
@@ -9753,6 +9782,35 @@
     }
   },
   {
+    "id": "2027-france-g1-01",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "ガネー賞",
+      "en": "Prix Ganay",
+      "fr": "Prix Ganay"
+    },
+    "grade": "G1",
+    "date": "2027-05-02",
+    "start_time": "2027-05-02T14:28:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-02",
+    "course": {
+      "ja": "パリロンシャン",
+      "en": "ParisLongchamp"
+    },
+    "distance": 2100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-nar-jpn2-03",
     "organization": "nar",
     "country_code": "JP",
@@ -10531,6 +10589,64 @@
     }
   },
   {
+    "id": "2027-france-g1-02",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "プール・デッセ・デ・プーラン（仏2000ギニー）",
+      "en": "Poule d'Essai des Poulains",
+      "fr": "Poule d'Essai des Poulains"
+    },
+    "grade": "G1",
+    "date": "2027-05-16",
+    "start_time": "2027-05-16T13:52:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-16",
+    "course": {
+      "ja": "パリロンシャン",
+      "en": "ParisLongchamp"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-france-g1-03",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "プール・デッセ・デ・プーリッシュ（仏1000ギニー）",
+      "en": "Poule d'Essai des Pouliches",
+      "fr": "Poule d'Essai des Pouliches"
+    },
+    "grade": "G1",
+    "date": "2027-05-16",
+    "start_time": "2027-05-16T14:27:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-16",
+    "course": {
+      "ja": "パリロンシャン",
+      "en": "ParisLongchamp"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-au-g3-89",
     "organization": "racing_australia",
     "country_code": "AU",
@@ -10769,6 +10885,35 @@
     "track_type": "turf",
     "sex_constraint": "none",
     "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-france-g1-04",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "パリ大障害",
+      "en": "Grand Steeple-Chase de Paris",
+      "fr": "Grand Steeple-Chase de Paris"
+    },
+    "grade": "G1",
+    "date": "2027-05-23",
+    "start_time": "2027-05-23T14:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-05-23",
+    "course": {
+      "ja": "オートゥイユ",
+      "en": "Auteuil"
+    },
+    "distance": 6000,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
     "handicap": {
       "code": "weight_for_age",
       "ja": "定量",
@@ -11351,6 +11496,35 @@
     }
   },
   {
+    "id": "2027-france-g1-05",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "ジョッケクリュブ賞（仏ダービー）",
+      "en": "Prix du Jockey Club",
+      "fr": "Prix du Jockey Club"
+    },
+    "grade": "G1",
+    "date": "2027-06-06",
+    "start_time": "2027-06-06T14:40:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-06-06",
+    "course": {
+      "ja": "シャンティイ",
+      "en": "Chantilly"
+    },
+    "distance": 2100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-nar-jpn1-04",
     "organization": "nar",
     "country_code": "JP",
@@ -11764,6 +11938,35 @@
     }
   },
   {
+    "id": "2027-france-g1-06",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "ディアヌ賞（仏オークス）",
+      "en": "Prix de Diane",
+      "fr": "Prix de Diane"
+    },
+    "grade": "G1",
+    "date": "2027-06-20",
+    "start_time": "2027-06-20T14:05:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-06-20",
+    "course": {
+      "ja": "シャンティイ",
+      "en": "Chantilly"
+    },
+    "distance": 2100,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-nar-jpn1-05",
     "organization": "nar",
     "country_code": "JP",
@@ -12052,6 +12255,35 @@
     }
   },
   {
+    "id": "2027-france-g1-07",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "サンクルー大賞",
+      "en": "Grand Prix de Saint-Cloud",
+      "fr": "Grand Prix de Saint-Cloud"
+    },
+    "grade": "G1",
+    "date": "2027-07-04",
+    "start_time": "2027-07-04T14:40:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-07-04",
+    "course": {
+      "ja": "サンクルー",
+      "en": "Saint-Cloud"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-nar-jpn3-09",
     "organization": "nar",
     "country_code": "JP",
@@ -12134,6 +12366,35 @@
       "code": "handicap",
       "ja": "ハンデ",
       "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-france-g1-08",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "パリ大賞典",
+      "en": "Grand Prix de Paris",
+      "fr": "Grand Prix de Paris"
+    },
+    "grade": "G1",
+    "date": "2027-07-14",
+    "start_time": "2027-07-14T18:15:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-07-14",
+    "course": {
+      "ja": "パリロンシャン",
+      "en": "ParisLongchamp"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
     }
   },
   {
@@ -13191,6 +13452,64 @@
     }
   },
   {
+    "id": "2027-france-g1-09",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "カドラン賞",
+      "en": "Prix du Cadran",
+      "fr": "Prix du Cadran"
+    },
+    "grade": "G1",
+    "date": "2027-10-02",
+    "start_time": "2027-10-02T12:35:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-10-02",
+    "course": {
+      "ja": "パリロンシャン",
+      "en": "ParisLongchamp"
+    },
+    "distance": 4000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-france-g1-10",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "ロワイヤリュー賞",
+      "en": "Prix de Royallieu",
+      "fr": "Prix de Royallieu"
+    },
+    "grade": "G1",
+    "date": "2027-10-02",
+    "start_time": "2027-10-02T13:20:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-10-02",
+    "course": {
+      "ja": "パリロンシャン",
+      "en": "ParisLongchamp"
+    },
+    "distance": 2800,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-jra-g2-29",
     "organization": "jra",
     "country_code": "JP",
@@ -13242,6 +13561,180 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-france-g1-15",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "マルセル・ブサック賞",
+      "en": "Prix Marcel Boussac",
+      "fr": "Prix Marcel Boussac"
+    },
+    "grade": "G1",
+    "date": "2027-10-03",
+    "start_time": "2027-10-03T11:45:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-10-03",
+    "course": {
+      "ja": "パリロンシャン",
+      "en": "ParisLongchamp"
+    },
+    "distance": 1600,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-france-g1-11",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "アベイ・ド・ロンシャン賞",
+      "en": "Prix de l'Abbaye de Longchamp",
+      "fr": "Prix de l'Abbaye de Longchamp"
+    },
+    "grade": "G1",
+    "date": "2027-10-03",
+    "start_time": "2027-10-03T12:20:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-10-03",
+    "course": {
+      "ja": "パリロンシャン",
+      "en": "ParisLongchamp"
+    },
+    "distance": 1000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-france-g1-13",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "ジャン・リュック・ラガルデール賞",
+      "en": "Prix Jean-Luc Lagardere",
+      "fr": "Prix Jean-Luc Lagardère"
+    },
+    "grade": "G1",
+    "date": "2027-10-03",
+    "start_time": "2027-10-03T12:55:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-10-03",
+    "course": {
+      "ja": "パリロンシャン",
+      "en": "ParisLongchamp"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-france-g1-16",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "凱旋門賞",
+      "en": "Prix de l'Arc de Triomphe",
+      "fr": "Prix de l'Arc de Triomphe"
+    },
+    "grade": "G1",
+    "date": "2027-10-03",
+    "start_time": "2027-10-03T14:05:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-10-03",
+    "course": {
+      "ja": "パリロンシャン",
+      "en": "ParisLongchamp"
+    },
+    "distance": 2400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-france-g1-12",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "オペラ賞",
+      "en": "Prix de l'Opera",
+      "fr": "Prix de l'Opéra"
+    },
+    "grade": "G1",
+    "date": "2027-10-03",
+    "start_time": "2027-10-03T14:50:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-10-03",
+    "course": {
+      "ja": "パリロンシャン",
+      "en": "ParisLongchamp"
+    },
+    "distance": 2000,
+    "track_type": "turf",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-france-g1-14",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "フォレ賞",
+      "en": "Prix de la Foret",
+      "fr": "Prix de la Forêt"
+    },
+    "grade": "G1",
+    "date": "2027-10-03",
+    "start_time": "2027-10-03T15:30:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-10-03",
+    "course": {
+      "ja": "パリロンシャン",
+      "en": "ParisLongchamp"
+    },
+    "distance": 1400,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
     }
   },
   {
@@ -13914,6 +14407,64 @@
     }
   },
   {
+    "id": "2027-france-g1-17",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "カンバセレス賞",
+      "en": "Prix Cambaceres",
+      "fr": "Prix Cambacérès - Grande Course de Haies des 3 Ans"
+    },
+    "grade": "G1",
+    "date": "2027-11-13",
+    "start_time": "2027-11-13T14:15:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-11-13",
+    "course": {
+      "ja": "オートゥイユ",
+      "en": "Auteuil"
+    },
+    "distance": 3600,
+    "track_type": "obstacle",
+    "sex_constraint": "colt_and_filly",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-france-g1-18",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "モーリスジロワ賞",
+      "en": "Prix Maurice Gillois",
+      "fr": "Prix Maurice Gillois - Grand Steeple-Chase des 4 Ans"
+    },
+    "grade": "G1",
+    "date": "2027-11-13",
+    "start_time": "2027-11-13T14:50:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-11-13",
+    "course": {
+      "ja": "オートゥイユ",
+      "en": "Auteuil"
+    },
+    "distance": 4400,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "4yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-jra-g1-17",
     "organization": "jra",
     "country_code": "JP",
@@ -13935,6 +14486,64 @@
     "track_type": "turf",
     "sex_constraint": "filly_and_mare",
     "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-france-g1-20",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "ルノーデュヴィヴィエ賞",
+      "en": "Prix Renaud du Vivier",
+      "fr": "Prix Renaud du Vivier - Grande Course de Haies des 4 Ans"
+    },
+    "grade": "G1",
+    "date": "2027-11-14",
+    "start_time": "2027-11-14T13:35:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-11-14",
+    "course": {
+      "ja": "オートゥイユ",
+      "en": "Auteuil"
+    },
+    "distance": 3900,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "4yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-france-g1-19",
+    "organization": "france_galop",
+    "country_code": "FR",
+    "name": {
+      "ja": "ラエジュグラ賞",
+      "en": "Prix La Haye Jousselin",
+      "fr": "Prix La Haye Jousselin"
+    },
+    "grade": "G1",
+    "date": "2027-11-14",
+    "start_time": "2027-11-14T14:50:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-11-14",
+    "course": {
+      "ja": "オートゥイユ",
+      "en": "Auteuil"
+    },
+    "distance": 5500,
+    "track_type": "obstacle",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
     "handicap": {
       "code": "weight_for_age",
       "ja": "定量",

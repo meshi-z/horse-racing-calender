@@ -22,7 +22,7 @@
 
 | 分類 | ソース元 / URL | 取得形式 | 用途 |
 | :--- | :--- | :--- | :--- |
-| **年間日程 / カレンダー** | France Galop 公式開催カレンダー 2026 PDF | PDF | 年間開催日程、開催競馬場 |
+| **年間日程 / カレンダー** | France Galop 公式開催カレンダー 2026 PDF / 2027 公式プログラム・Q1 Synoptique PDF | PDF / Web | 年間開催日程、開催競馬場（2027年は1〜3月分および確定済み主要G1の21競走を先行登録済み。4月以降および `icsc27` 検証は Issue #372） |
 | **格付け・出走条件 (平地)** | [IFHA Part I France PDF](https://www.tjcis.com/pdf/icsc26/ICSC-PartI_France.pdf) | PDF | レース格付け、出走条件、距離、馬場種別 |
 | **格付け・出走条件 (障害)** | France Galop 公式プログラム / リスト | Web / PDF | オートゥイユ競馬場障害G1格付け、距離、出走資格 |
 | **出馬表・確定発走時刻** | `https://offline.turfinfo.api.pmu.fr/rest/client/7/programme/{DDMMYYYY}` | REST API (JSON) | PMU公式出馬表プログラム（ミリ秒タイムスタンプ） |
