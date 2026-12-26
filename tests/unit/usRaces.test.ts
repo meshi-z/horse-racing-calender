@@ -7,7 +7,7 @@ import type { Race } from '../../src/types/race';
 describe('US Races Pipeline and Master Data (Issue #102)', () => {
   const rootDir = process.cwd();
 
-  it('us_race_master.json が正常にロードでき、会場情報と408の重賞レースが含まれること', () => {
+  it('us_race_master.json が正常にロードでき、会場情報と2026年408競走・2027年1〜3月74競走が含まれること', () => {
     const master = loadUsRaceMaster(rootDir);
     expect(master.venues).toBeDefined();
     expect(Object.keys(master.venues).length).toBeGreaterThanOrEqual(25);
@@ -28,18 +28,73 @@ describe('US Races Pipeline and Master Data (Issue #102)', () => {
       en: 'Del Mar',
     });
 
-    expect(master.races).toHaveLength(408);
+    const races2026 = master.races.filter((r) => r.date.startsWith('2026-'));
+    const races2027 = master.races.filter((r) => r.date.startsWith('2027-'));
+    expect(races2026).toHaveLength(408);
+    expect(races2027).toHaveLength(74);
+    expect(master.races).toHaveLength(482);
   });
 
-  it('グレード別のレース数が正確であること (G1: 92, G2: 133, G3: 183)', () => {
+  it('2026年のグレード別レース数が正確であること (G1: 92, G2: 133, G3: 183)', () => {
     const master = loadUsRaceMaster(rootDir);
-    const g1 = master.races.filter((r) => r.grade === 'G1');
-    const g2 = master.races.filter((r) => r.grade === 'G2');
-    const g3 = master.races.filter((r) => r.grade === 'G3');
+    const races2026 = master.races.filter((r) => r.date.startsWith('2026-'));
+    const g1 = races2026.filter((r) => r.grade === 'G1');
+    const g2 = races2026.filter((r) => r.grade === 'G2');
+    const g3 = races2026.filter((r) => r.grade === 'G3');
 
     expect(g1).toHaveLength(92);
     expect(g2).toHaveLength(133);
     expect(g3).toHaveLength(183);
+  });
+
+  it('2027年1〜3月先行追加分のグレード別レース数およびTOBA 2027昇降格・条件変更が正確であること (Issue #343)', () => {
+    const master = loadUsRaceMaster(rootDir);
+    const races2027 = master.races.filter((r) => r.date.startsWith('2027-'));
+    expect(races2027).toHaveLength(74);
+    expect(races2027.filter((r) => r.grade === 'G1')).toHaveLength(6);
+    expect(races2027.filter((r) => r.grade === 'G2')).toHaveLength(21);
+    expect(races2027.filter((r) => r.grade === 'G3')).toHaveLength(47);
+
+    // 未来開催のため全件未確定
+    for (const r of races2027) {
+      expect(r.is_time_confirmed).toBe(false);
+      expect(r.date >= '2027-01-01' && r.date <= '2027-03-31').toBe(true);
+    }
+
+    // TOBA 2027 昇降格・移設検証
+    expect(races2027.find((r) => r.name.en === 'Jeff Ruby Steaks')?.grade).toBe('G2');
+    expect(races2027.find((r) => r.name.en === 'Tampa Bay Derby')?.grade).toBe('G2');
+    expect(races2027.find((r) => r.name.en === 'San Vicente Stakes')?.grade).toBe('G3');
+    expect(races2027.find((r) => r.name.en === 'San Pasqual Stakes')?.grade).toBe('G3');
+    expect(races2027.find((r) => r.name.en === 'Mac Diarmida Stakes')?.grade).toBe('G3');
+    expect(races2027.find((r) => r.name.en === 'San Marcos Stakes')?.grade).toBe('G3');
+    // Listed 降格（除外）
+    expect(races2027.find((r) => r.name.en === 'Tampa Bay Stakes')).toBeUndefined();
+    expect(races2027.find((r) => r.name.en === 'Wilshire Stakes')).toBeUndefined();
+    // 4月以降へ移動（#374 で対応）
+    expect(races2027.find((r) => r.name.en === 'Arkansas Derby')).toBeUndefined();
+    expect(races2027.find((r) => r.name.en === 'Buena Vista Stakes')).toBeUndefined();
+    // ベルモントパーク Tapeta 開催へ移設
+    const gotham = races2027.find((r) => r.name.en === 'Gotham Stakes');
+    expect(gotham?.date).toBe('2027-02-20');
+    expect(gotham?.course.en).toBe('Belmont Park');
+    expect(gotham?.track_type).toBe('aw');
+    expect(gotham?.distance).toBe(1811);
+    const tomFool = races2027.find((r) => r.name.en === 'Tom Fool Handicap');
+    expect(tomFool?.date).toBe('2027-02-20');
+    expect(tomFool?.course.en).toBe('Belmont Park');
+    expect(tomFool?.track_type).toBe('aw');
+    // ゲイムリーSが3月6日 Big 'Cap Day へ移設
+    const gamely = races2027.find((r) => r.name.en === 'Gamely Stakes');
+    expect(gamely?.date).toBe('2027-03-06');
+    expect(gamely?.grade).toBe('G1');
+    // オークローンパークの距離変更（1710m -> 1811m）
+    const rebel = races2027.find((r) => r.name.en === 'Rebel Stakes');
+    expect(rebel?.date).toBe('2027-03-13');
+    expect(rebel?.distance).toBe(1811);
+    const essex = races2027.find((r) => r.name.en === 'Essex Handicap');
+    expect(essex?.date).toBe('2027-03-13');
+    expect(essex?.distance).toBe(1811);
   });
 
   it('全レースが型安全なスキーマ要件を満たしていること', () => {
@@ -47,13 +102,13 @@ describe('US Races Pipeline and Master Data (Issue #102)', () => {
     const races = getUsRaces(master, new Map());
 
     for (const r of races) {
-      expect(r.id).toMatch(/^2026-us-(g1|g2|g3)-\d{2,3}$/);
+      expect(r.id).toMatch(/^(2026|2027)-us-(g1|g2|g3)-\d{2,3}$/);
       expect(r.organization).toBe('equibase');
       expect(r.country_code).toBe('US');
       expect(r.name.ja).toBeTruthy();
       expect(r.name.en).toBeTruthy();
-      expect(r.date).toMatch(/^2026-\d{2}-\d{2}$/);
-      expect(r.start_time).toMatch(/^2026-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.000Z$/);
+      expect(r.date).toMatch(/^(2026|2027)-\d{2}-\d{2}$/);
+      expect(r.start_time).toMatch(/^(2026|2027)-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.000Z$/);
       expect(typeof r.is_time_confirmed).toBe('boolean');
       expect(r.course.ja).toBeTruthy();
       expect(r.course.en).toBeTruthy();
@@ -144,7 +199,9 @@ describe('US Races Pipeline and Master Data (Issue #102)', () => {
 
     const allRaces: Race[] = JSON.parse(fs.readFileSync(publicRacesPath, 'utf8'));
     const usRaces = allRaces.filter((r) => r.organization === 'equibase');
-    expect(usRaces).toHaveLength(408);
+    expect(usRaces.filter((r) => r.date.startsWith('2026-'))).toHaveLength(408);
+    expect(usRaces.filter((r) => r.date.startsWith('2027-'))).toHaveLength(74);
+    expect(usRaces).toHaveLength(482);
 
     // 全レースがソート順を保っていること
     for (let i = 1; i < allRaces.length; i++) {

@@ -102,11 +102,18 @@
 - **データ開示・URL表示ポリシー (Issue #190 準拠)**:
   - JRA / NAR 以外の海外レースでは、外部直リンクの信頼性・規約保護の観点から `sourceUrl` は `undefined` を設定し、公式リンクボタンは非表示とする。
 
+## 6. 2027年先行登録分（Issue #343）
+
+- TOBA American Graded Stakes Committee 2027年リスト（昇降格）および各主催者公式日程に基づき、2027年1月〜3月開催分の **74競走**（G1: 6, G2: 21, G3: 47、`is_time_confirmed: false`、`winner` 未設定）を `src/data/us_race_master.json` に先行追加済み。
+  - TOBA 2027 反映: Jeff Ruby Steaks (G3→G2), Tampa Bay Derby (G2), San Vicente / San Pasqual / Mac Diarmida / San Marcos (G3), Tampa Bay Stakes・Wilshire Stakes (Listed降格のため除外)。
+  - 主な移設・条件変更: Gotham S / Tom Fool H はアケダクト閉鎖に伴いベルモントパーク Tapeta (`aw`) へ移設、Gamely S は3月6日 Big 'Cap Day へ移設、Rebel S / Essex H は 1 1/8マイル (1811m)。
+  - 2027年4月以降の追補（Arkansas Derby・Oaklawn Mile・Matron S・Buena Vista S 含む）および IFHA Part I USA 2027年版 (`icsc27`) 検証は **Issue #374** で対応。
+
 ---
 
-## 6. 確定発走時刻反映実績
+## 7. 確定発走時刻反映実績
 
-### 6.1 2026年ブリーダーズカップ全14競走（キーンランド開催 / Issue #270）
+### 7.1 2026年ブリーダーズカップ全14競走（キーンランド開催 / Issue #270）
 - 現地時間2026年10月30日（金）および10月31日（土）に開催されるブリーダーズカップ全14競走について、主催者（Breeders' Cup Ltd.）公式発表の確定発走予定時刻（EDT $\rightarrow$ UTC）を本番データおよびマスタデータへ完全反映（`is_time_confirmed: true`）：
   - **10月30日（金）**:
     - BCジュヴェナイルターフスプリント (`2026-us-g1-78`): 14:55 EDT $\rightarrow$ `2026-10-30T18:55:00.000Z` (JST 10/31 03:55)
