@@ -17,6 +17,7 @@
 - 公式最新版とプロジェクトの採用状態が異なる場合タスクのついでに更新しない。
 - 仕様が確認できない場合は、推測でプロジェクト標準を変更しない。
 - 新規国・データソース追加時は `docs/PRD.md` を直接肥大化させず、`docs/specs/data-sources/{country}.md` を作成・追記する。
+- レースデータ（各国の年間カレンダー・先行追加分・通年確定・追補・新規国追加など）を更新したときは、`docs/annual-data-schedule.md` の現況表もあわせて更新する。
 
 ## Data accuracy & Single Source of Truth
 
