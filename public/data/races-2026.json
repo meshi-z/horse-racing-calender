@@ -60008,7 +60008,18 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
-    }
+    },
+    "winner": {
+      "name": {
+        "ja": "スマイルスルー"
+      },
+      "jockey": {
+        "ja": "小牧 加矢太"
+      },
+      "horse_number": 8,
+      "time": "4:55.8"
+    },
+    "official_url": "https://www.jra.go.jp/datafile/seiseki/g1/daishogai/result/daishogai2026.html"
   },
   {
     "id": "2026-jra-g2-38",
@@ -60035,6 +60046,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "ダイヤモンドノット"
+      },
+      "jockey": {
+        "ja": "川田 将雅"
+      },
+      "horse_number": 5,
+      "time": "1:21.3"
     }
   },
   {
@@ -60063,7 +60084,18 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
-    }
+    },
+    "winner": {
+      "name": {
+        "ja": "スタースポット"
+      },
+      "jockey": {
+        "ja": "C.ルメール"
+      },
+      "horse_number": 11,
+      "time": "2:02.4"
+    },
+    "official_url": "https://www.jra.go.jp/datafile/seiseki/g1/hopeful/result/hopeful2026.html"
   },
   {
     "id": "2026-nar-local-243",
@@ -60089,6 +60121,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "ベアマグナム"
+      },
+      "jockey": {
+        "ja": "赤岡修"
+      },
+      "horse_number": 10,
+      "time": "1:30.5"
     }
   },
   {

@@ -21,5 +21,7 @@
   "2026-jra-g1-20": "https://www.jra.go.jp/datafile/seiseki/g1/jcd/result/jcd2026.html",
   "2026-jra-g1-18": "https://www.jra.go.jp/datafile/seiseki/g1/mile/result/mile2026.html",
   "2026-jra-g1-21": "https://www.jra.go.jp/datafile/seiseki/g1/hjf/result/hjf2026.html",
-  "2026-jra-g1-22": "https://www.jra.go.jp/datafile/seiseki/g1/afs/result/afs2026.html"
+  "2026-jra-g1-22": "https://www.jra.go.jp/datafile/seiseki/g1/afs/result/afs2026.html",
+  "2026-jra-jg1-02": "https://www.jra.go.jp/datafile/seiseki/g1/daishogai/result/daishogai2026.html",
+  "2026-jra-g1-23": "https://www.jra.go.jp/datafile/seiseki/g1/hopeful/result/hopeful2026.html"
 }

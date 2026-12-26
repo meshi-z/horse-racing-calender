@@ -12855,5 +12855,45 @@
     },
     "horse_number": 13,
     "time": "1:33.7"
+  },
+  "2026-jra-jg1-02": {
+    "name": {
+      "ja": "スマイルスルー"
+    },
+    "jockey": {
+      "ja": "小牧 加矢太"
+    },
+    "horse_number": 8,
+    "time": "4:55.8"
+  },
+  "2026-jra-g2-38": {
+    "name": {
+      "ja": "ダイヤモンドノット"
+    },
+    "jockey": {
+      "ja": "川田 将雅"
+    },
+    "horse_number": 5,
+    "time": "1:21.3"
+  },
+  "2026-jra-g1-23": {
+    "name": {
+      "ja": "スタースポット"
+    },
+    "jockey": {
+      "ja": "C.ルメール"
+    },
+    "horse_number": 11,
+    "time": "2:02.4"
+  },
+  "2026-nar-local-243": {
+    "name": {
+      "ja": "ベアマグナム"
+    },
+    "jockey": {
+      "ja": "赤岡修"
+    },
+    "horse_number": 10,
+    "time": "1:30.5"
   }
 }
