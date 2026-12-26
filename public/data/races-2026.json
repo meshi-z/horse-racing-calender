@@ -60294,6 +60294,13 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    },
+    "winner": {
+      "name": {
+        "ja": "Lulamba",
+        "en": "Lulamba"
+      },
+      "time": "5m 53.42s"
     }
   },
   {
