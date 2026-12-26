@@ -60159,6 +60159,13 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    },
+    "winner": {
+      "name": {
+        "ja": "Jet Of Stars",
+        "en": "Jet Of Stars"
+      },
+      "time": "4m 25.03s"
     }
   },
   {
