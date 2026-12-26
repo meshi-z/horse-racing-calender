@@ -59,6 +59,12 @@ export const OFFICIAL_SOURCE_NAMES: Record<Organization, Record<Language, string
     fr: 'Site officiel Racing Australia',
     zh: '澳洲賽馬會 (Racing Australia)',
   },
+  jcsa: {
+    ja: 'JCSA サウジアラビアジョッキークラブ公式',
+    en: 'JCSA Official (Saudi Arabia)',
+    fr: 'Site officiel JCSA (Arabie saoudite)',
+    zh: '沙特賽馬會 (JCSA) 官方網站',
+  },
   overseas: {
     ja: 'IFHA 公式情報',
     en: 'IFHA Official Info',

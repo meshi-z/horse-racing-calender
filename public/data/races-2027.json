@@ -236,6 +236,38 @@
     }
   },
   {
+    "id": "2027-sa-g3-01",
+    "organization": "jcsa",
+    "country_code": "SA",
+    "name": {
+      "ja": "二聖モスクの守護者カップ",
+      "en": "Custodian of the Two Holy Mosques Cup",
+      "zh": "兩聖地監護人盃",
+      "fr": "Coupe du Gardien des Deux Saintes Mosquées"
+    },
+    "grade": "G3",
+    "date": "2027-01-08",
+    "start_time": "2027-01-08T15:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-01-08",
+    "course": {
+      "ja": "キングアブドゥルアズィーズ",
+      "en": "King Abdulaziz",
+      "zh": "國王阿卜杜勒阿齊茲",
+      "fr": "King Abdulaziz"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
     "id": "2027-jra-g3-03",
     "organization": "jra",
     "country_code": "JP",
@@ -866,6 +898,262 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-sa-g1-01",
+    "organization": "jcsa",
+    "country_code": "SA",
+    "name": {
+      "ja": "アルムニーファカップ",
+      "en": "Al Mneefah Cup",
+      "zh": "阿爾姆尼法盃",
+      "fr": "Al Mneefah Cup"
+    },
+    "grade": "G1",
+    "date": "2027-02-05",
+    "start_time": "2027-02-05T15:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-05",
+    "course": {
+      "ja": "キングアブドゥルアズィーズ",
+      "en": "King Abdulaziz",
+      "zh": "國王阿卜杜勒阿齊茲",
+      "fr": "King Abdulaziz"
+    },
+    "distance": 2100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-sa-g1-03",
+    "organization": "jcsa",
+    "country_code": "SA",
+    "name": {
+      "ja": "ネオムターフカップ",
+      "en": "Neom Turf Cup",
+      "zh": "新未來城草地盃",
+      "fr": "Neom Turf Cup"
+    },
+    "grade": "G1",
+    "date": "2027-02-06",
+    "start_time": "2027-02-06T15:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-06",
+    "course": {
+      "ja": "キングアブドゥルアズィーズ",
+      "en": "King Abdulaziz",
+      "zh": "國王阿卜杜勒阿齊茲",
+      "fr": "King Abdulaziz"
+    },
+    "distance": 2100,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-sa-g1-04",
+    "organization": "jcsa",
+    "country_code": "SA",
+    "name": {
+      "ja": "オバイヤアラビアンクラシック",
+      "en": "Obaiya Arabian Classic",
+      "zh": "奧拜亞阿拉伯馬經典賽",
+      "fr": "Obaiya Arabian Classic"
+    },
+    "grade": "G1",
+    "date": "2027-02-06",
+    "start_time": "2027-02-06T15:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-06",
+    "course": {
+      "ja": "キングアブドゥルアズィーズ",
+      "en": "King Abdulaziz",
+      "zh": "國王阿卜杜勒阿齊茲",
+      "fr": "King Abdulaziz"
+    },
+    "distance": 2000,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "4yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-sa-g2-01",
+    "organization": "jcsa",
+    "country_code": "SA",
+    "name": {
+      "ja": "レッドシーターフハンデキャップ",
+      "en": "Red Sea Turf Handicap",
+      "zh": "紅海草地讓賽",
+      "fr": "Red Sea Turf Handicap"
+    },
+    "grade": "G2",
+    "date": "2027-02-06",
+    "start_time": "2027-02-06T15:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-06",
+    "course": {
+      "ja": "キングアブドゥルアズィーズ",
+      "en": "King Abdulaziz",
+      "zh": "國王阿卜杜勒阿齊茲",
+      "fr": "King Abdulaziz"
+    },
+    "distance": 3000,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "handicap",
+      "ja": "ハンデ",
+      "en": "Handicap"
+    }
+  },
+  {
+    "id": "2027-sa-g2-02",
+    "organization": "jcsa",
+    "country_code": "SA",
+    "name": {
+      "ja": "1351ターフスプリント",
+      "en": "1351 Turf Sprint",
+      "zh": "1351草地短途錦標",
+      "fr": "1351 Turf Sprint"
+    },
+    "grade": "G2",
+    "date": "2027-02-06",
+    "start_time": "2027-02-06T15:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-06",
+    "course": {
+      "ja": "キングアブドゥルアズィーズ",
+      "en": "King Abdulaziz",
+      "zh": "國王阿卜杜勒阿齊茲",
+      "fr": "King Abdulaziz"
+    },
+    "distance": 1351,
+    "track_type": "turf",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-sa-g2-03",
+    "organization": "jcsa",
+    "country_code": "SA",
+    "name": {
+      "ja": "リヤドダートスプリント",
+      "en": "Riyadh Dirt Sprint",
+      "zh": "利雅得泥地短途錦標",
+      "fr": "Riyadh Dirt Sprint"
+    },
+    "grade": "G2",
+    "date": "2027-02-06",
+    "start_time": "2027-02-06T15:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-06",
+    "course": {
+      "ja": "キングアブドゥルアズィーズ",
+      "en": "King Abdulaziz",
+      "zh": "國王阿卜杜勒阿齊茲",
+      "fr": "King Abdulaziz"
+    },
+    "distance": 1200,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-sa-g2-04",
+    "organization": "jcsa",
+    "country_code": "SA",
+    "name": {
+      "ja": "サウジダービー",
+      "en": "Saudi Derby",
+      "zh": "沙特打吡",
+      "fr": "Saudi Derby"
+    },
+    "grade": "G2",
+    "date": "2027-02-06",
+    "start_time": "2027-02-06T15:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-06",
+    "course": {
+      "ja": "キングアブドゥルアズィーズ",
+      "en": "King Abdulaziz",
+      "zh": "國王阿卜杜勒阿齊茲",
+      "fr": "King Abdulaziz"
+    },
+    "distance": 1600,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-sa-g1-02",
+    "organization": "jcsa",
+    "country_code": "SA",
+    "name": {
+      "ja": "サウジカップ",
+      "en": "The Saudi Cup",
+      "zh": "沙特盃",
+      "fr": "Saudi Cup"
+    },
+    "grade": "G1",
+    "date": "2027-02-06",
+    "start_time": "2027-02-06T17:00:00.000Z",
+    "is_time_confirmed": false,
+    "is_rescheduled": false,
+    "original_date": "2027-02-06",
+    "course": {
+      "ja": "キングアブドゥルアズィーズ",
+      "en": "King Abdulaziz",
+      "zh": "國王阿卜杜勒阿齊茲",
+      "fr": "King Abdulaziz"
+    },
+    "distance": 1800,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
     }
   },
   {

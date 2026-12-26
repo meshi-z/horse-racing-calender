@@ -15,6 +15,7 @@ import { loadUsRaceMaster, getUsRaces } from './lib/us-races';
 import { loadHkRaceMaster, getHkRaces } from './lib/hk-races';
 import { loadIrelandRaceMaster, getIrelandRaces } from './lib/ireland-races';
 import { loadAustraliaRaceMaster, getAustraliaRaces } from './lib/australia-races';
+import { loadSaudiRaceMaster, getSaudiRaces } from './lib/saudi-races';
 import { syncShardedRaceFiles } from './lib/race-sharding';
 
 // --- Type Definitions (Pattern A: Localized Object) ---
@@ -1462,6 +1463,18 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
       racesOutput.push(au);
     }
     console.log(`Merged ${australiaRaces.length} Australia races into races output.`);
+  }
+
+  // --- Process 2027 Overseas Races ---
+  if (years.includes(2027)) {
+    // --- Process Saudi Arabia Races ---
+    console.log('Loading and merging Saudi Arabia races...');
+    const saudiMaster = loadSaudiRaceMaster(rootDir);
+    const saudiRaces = getSaudiRaces(saudiMaster, confirmedTimesMap);
+    for (const sa of saudiRaces) {
+      racesOutput.push(sa);
+    }
+    console.log(`Merged ${saudiRaces.length} Saudi Arabia races into races output.`);
   }
 
   // --- Reconcile race_winners.json IDs on dynamic ID shift & Merge Winners / Official URLs ---

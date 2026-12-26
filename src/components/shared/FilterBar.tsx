@@ -75,10 +75,11 @@ export const ORGANIZATION_GROUPS: OrganizationGroupItem[] = [
     id: "asia",
     labelKey: "filter.regionAsia",
     allLabelKey: "filter.selectAllAsia",
-    flag: "🇭🇰",
-    organizations: ["hkjc"],
+    flag: "🌏",
+    organizations: ["hkjc", "jcsa"],
     items: [
       { value: "hkjc", labelKey: "filter.orgHk" },
+      { value: "jcsa", labelKey: "filter.orgSaudi" },
     ],
   },
   {

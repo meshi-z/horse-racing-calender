@@ -271,7 +271,7 @@ docs/
 
 - **Step 71: 海外主要レースのさらなる拡張**:
   - UAE/ドバイ（Emirates Racing Authority: ERA）主要重賞（ドバイワールドカップデー等）。
-  - サウジアラビア（Jockey Club of Saudi Arabia: JCSA）主要重賞（サウジカップデー等）。
+  - サウジアラビア（Jockey Club of Saudi Arabia: JCSA）主要重賞（サウジカップデー等）— **2027年1月〜4月開催分先行対応済み（Issue #352）**。
   - 各国公式出馬表フェッチャーの追加による確定発走時刻自動取得。
 - **Step 72: リアルタイム馬場状態・天候情報の表示**:
   - レース当日の天候（晴・雨等）および馬場状態（良・稍重・重・不良 / Firm, Good, Soft, Heavy）のリアルタイム取得とバッジ表示。

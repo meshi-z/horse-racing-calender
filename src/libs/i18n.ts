@@ -101,6 +101,7 @@ export const translations = {
       orgHk: '香港 (HKJC)',
       orgIreland: 'アイルランド (HRI)',
       orgAustralia: 'オーストラリア (Racing Australia)',
+      orgSaudi: 'サウジアラビア (JCSA)',
       orgSelectModalTitle: '開催国・主催者の選択',
       orgSelectModalDesc: '表示する競馬の開催団体を選択してください（複数選択可）',
       orgSelectTrigger: '開催国・主催者',
@@ -358,6 +359,7 @@ export const translations = {
       orgHk: 'Hong Kong (HKJC)',
       orgIreland: 'Ireland (HRI)',
       orgAustralia: 'Australia (Racing Australia)',
+      orgSaudi: 'Saudi Arabia (JCSA)',
       orgSelectModalTitle: 'Select Countries & Organizations',
       orgSelectModalDesc: 'Select racing organizations to display (multiple allowed)',
       orgSelectTrigger: 'Organizations',
@@ -615,6 +617,7 @@ export const translations = {
       orgHk: 'Hong Kong (HKJC)',
       orgIreland: 'Irlande (HRI)',
       orgAustralia: 'Australie (Racing Australia)',
+      orgSaudi: 'Arabie saoudite (JCSA)',
       orgSelectModalTitle: 'Sélectionner pays et organisateurs',
       orgSelectModalDesc: 'Sélectionnez les organisations à afficher (sélection multiple)',
       orgSelectTrigger: 'Organisations',
@@ -872,6 +875,7 @@ export const translations = {
       orgHk: '香港 (HKJC)',
       orgIreland: '愛爾蘭 (HRI)',
       orgAustralia: '澳洲 (Racing Australia)',
+      orgSaudi: '沙特阿拉伯 (JCSA)',
       orgSelectModalTitle: '選擇舉辦國家・賽馬機構',
       orgSelectModalDesc: '請選擇要顯示的賽馬機構（可多選）',
       orgSelectTrigger: '賽馬機構',
@@ -1068,7 +1072,7 @@ export const DISTANCE_OPTIONS_BY_LANG: Record<Language, DistanceOption[]> = {
   ],
 };
 
-export type CourseRegion = 'jra' | 'nankanto' | 'regional' | 'banei' | 'france' | 'uk' | 'ireland' | 'usa' | 'hong_kong' | 'australia';
+export type CourseRegion = 'jra' | 'nankanto' | 'regional' | 'banei' | 'france' | 'uk' | 'ireland' | 'usa' | 'hong_kong' | 'australia' | 'saudi';
 export type RegionCategory = 'japan' | 'europe' | 'america' | 'asia' | 'oceania';
 
 export interface CourseGroup {
@@ -1271,6 +1275,15 @@ export const COURSE_GROUPS: CourseGroup[] = [
       { name: 'パケナム', label: { ja: 'パケナム', en: 'Pakenham', fr: 'Pakenham', zh: '柏克咸' } },
       { name: 'ワイロング', label: { ja: 'ワイロング', en: 'Wyong', fr: 'Wyong', zh: '懷昂' } },
       { name: 'ノーザム', label: { ja: 'ノーザム', en: 'Northam', fr: 'Northam', zh: '諾瑟姆' } },
+    ],
+  },
+  {
+    region: 'saudi',
+    organization: 'jcsa',
+    category: 'asia',
+    label: { ja: 'サウジアラビア (JCSA)', en: 'Saudi Arabia (JCSA)', fr: 'Arabie saoudite (JCSA)', zh: '沙特阿拉伯 (JCSA)' },
+    courses: [
+      { name: 'キングアブドゥルアズィーズ', label: { ja: 'キングアブドゥルアズィーズ', en: 'King Abdulaziz', fr: 'King Abdulaziz', zh: '國王阿卜杜勒阿齊茲' } },
     ],
   },
 ];

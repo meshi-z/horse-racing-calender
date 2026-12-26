@@ -597,4 +597,5 @@ npm run docs:html
 | **香港 (HK)** | Hong Kong Jockey Club (HKJC) | `HK` | 沙田 (Sha Tin), 快活谷 (Happy Valley) | HKT (UTC+8, 通年固定) | 芝 (Turf), オールウェザー (AW) | **対応済み (v1.30.0)** |
 | **アイルランド (Ireland)** | Horse Racing Ireland (HRI) | `IE` | Curragh, Leopardstown, Punchestown, Fairyhouse | GMT (UTC+0) / IST (UTC+1) | 芝 (Turf), 障害 (Obstacle) | **対応済み (v1.33.0)** |
 | **オーストラリア (AUS)** | Racing Australia | `AU` | Flemington, Randwick, Caulfield, Rosehill, Moonee Valley | AEST (UTC+10) / AEDT (UTC+11) ※南半球 | 芝 (Turf) | **対応中 (v1.44.0)** |
+| **サウジアラビア (KSA)** | Jockey Club of Saudi Arabia (JCSA) | `SA` | King Abdulaziz (Riyadh) | AST (UTC+3, 通年固定) | ダート (Dirt), 芝 (Turf) | **対応中 (2027前半・#352)** |
 | **UAE (ドバイ)** | Emirates Racing Authority (ERA) | `AE` | Meydan, Jebel Ali, Abu Dhabi | GST (UTC+4, 通年固定) | ダート (Dirt), 芝 (Turf) | 次期候補 |
