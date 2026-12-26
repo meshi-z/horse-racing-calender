@@ -696,7 +696,23 @@ describe("FilterBar", () => {
       const { unmount: unmountSa } = render(<FilterBar />);
       const triggerSa = screen.getByRole("button", { name: "開催国・主催者の選択" });
       expect(triggerSa).toHaveTextContent("🇸🇦 JCSA");
+      // hasOverseas 判定により AW 馬場オプションが表示されること
+      expect(screen.getByRole("button", { name: "AW" })).toBeInTheDocument();
       unmountSa();
+
+      // オセアニア（オーストラリア）単一選択 (racing_australia)
+      useRaceStore.getState().setFilter("organizations", ["racing_australia"]);
+      const { unmount: unmountAu } = render(<FilterBar />);
+      const triggerAu = screen.getByRole("button", { name: "開催国・主催者の選択" });
+      expect(triggerAu).toHaveTextContent("🇦🇺 オセアニア");
+      unmountAu();
+
+      // 中東（UAE）単一選択 (era)
+      useRaceStore.getState().setFilter("organizations", ["era"]);
+      const { unmount: unmountAe } = render(<FilterBar />);
+      const triggerAe = screen.getByRole("button", { name: "開催国・主催者の選択" });
+      expect(triggerAe).toHaveTextContent("🇦🇪 中東");
+      unmountAe();
     });
   });
 

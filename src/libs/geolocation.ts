@@ -162,6 +162,9 @@ export function detectUserRegion(context?: GeolocationContext): UserRegion {
       if (timeZone === 'Asia/Dubai') {
         return 'AE';
       }
+      if (timeZone.startsWith('Asia/') && (langLower === 'ar-ae' || langLower.startsWith('ar-ae-'))) {
+        return 'AE';
+      }
     } else if (langLower === 'ar-ae' || langLower.startsWith('ar-ae-')) {
       return 'AE';
     }
@@ -169,6 +172,9 @@ export function detectUserRegion(context?: GeolocationContext): UserRegion {
     // 9. サウジアラビア (SA) 判定
     if (timeZone) {
       if (timeZone === 'Asia/Riyadh') {
+        return 'SA';
+      }
+      if (timeZone.startsWith('Asia/') && (langLower === 'ar-sa' || langLower.startsWith('ar-sa-'))) {
         return 'SA';
       }
     } else if (langLower === 'ar-sa' || langLower.startsWith('ar-sa-')) {

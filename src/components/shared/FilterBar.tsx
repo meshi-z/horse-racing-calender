@@ -376,12 +376,9 @@ export function FilterBar({ className, ...props }: FilterBarProps) {
       if (org === "nar") return "🇯🇵 NAR";
       if (org === "france_galop") return "🇫🇷 France";
       if (org === "bha") return "🇬🇧 UK";
-      if (org === "equibase") return "🇺🇸 USA";
       if (org === "hkjc") return "🇭🇰 HKJC";
       if (org === "hri") return "🇮🇪 Ireland";
-      if (org === "racing_australia") return "🇦🇺 Australia";
       if (org === "jcsa") return "🇸🇦 JCSA";
-      if (org === "era") return "🇦🇪 UAE";
     }
     return `${t("filter.orgSelectShort")} (${filters.organizations.length})`;
   };
