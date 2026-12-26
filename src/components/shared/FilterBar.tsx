@@ -180,7 +180,7 @@ export function FilterBar({ className, ...props }: FilterBarProps) {
   const hasJra = filters.organizations.includes("jra");
   const hasNar = filters.organizations.includes("nar");
   const hasOverseas = filters.organizations.some((o) =>
-    ["france_galop", "bha", "equibase", "hkjc", "hri", "racing_australia", "era"].includes(o)
+    ["france_galop", "bha", "equibase", "hkjc", "hri", "racing_australia", "era", "jcsa"].includes(o)
   );
 
   // 主催者選択に応じたグレード表示フラグ
@@ -352,10 +352,23 @@ export function FilterBar({ className, ...props }: FilterBarProps) {
       return `🇺🇸 ${t("filter.regionAmerica")}`;
     }
     const isAllAsia =
-      filters.organizations.length === 1 &&
-      filters.organizations.includes("hkjc");
+      filters.organizations.length === 2 &&
+      filters.organizations.includes("hkjc") &&
+      filters.organizations.includes("jcsa");
     if (isAllAsia) {
-      return `🇭🇰 ${t("filter.regionAsia")}`;
+      return `🌏 ${t("filter.regionAsia")} (2)`;
+    }
+    const isAllOceania =
+      filters.organizations.length === 1 &&
+      filters.organizations.includes("racing_australia");
+    if (isAllOceania) {
+      return `🇦🇺 ${t("filter.regionOceania")}`;
+    }
+    const isAllMiddleEast =
+      filters.organizations.length === 1 &&
+      filters.organizations.includes("era");
+    if (isAllMiddleEast) {
+      return `🇦🇪 ${t("filter.regionMiddleEast")}`;
     }
     if (filters.organizations.length === 1) {
       const org = filters.organizations[0];
@@ -367,6 +380,7 @@ export function FilterBar({ className, ...props }: FilterBarProps) {
       if (org === "hkjc") return "🇭🇰 HKJC";
       if (org === "hri") return "🇮🇪 Ireland";
       if (org === "racing_australia") return "🇦🇺 Australia";
+      if (org === "jcsa") return "🇸🇦 JCSA";
       if (org === "era") return "🇦🇪 UAE";
     }
     return `${t("filter.orgSelectShort")} (${filters.organizations.length})`;
@@ -432,20 +446,6 @@ export function FilterBar({ className, ...props }: FilterBarProps) {
     setFilter("courses", []);
   };
 
-  const orgOptions: { value: "all" | Organization; label: string }[] = [
-    { value: "all", label: t("filter.orgAll") },
-    { value: "jra", label: t("filter.orgJra") },
-    { value: "nar", label: t("filter.orgNar") },
-    { value: "france_galop", label: t("filter.orgFrance") },
-    { value: "bha", label: t("filter.orgUk") },
-    { value: "equibase", label: t("filter.orgUsa") },
-    { value: "hkjc", label: t("filter.orgHk") },
-    { value: "hri", label: t("filter.orgIreland") },
-    { value: "racing_australia", label: t("filter.orgAustralia") },
-    { value: "jcsa", label: t("filter.orgSaudi") },
-    { value: "era", label: t("filter.orgUae") },
-  ];
-
   return (
     <div
       ref={containerRef}
@@ -488,8 +488,8 @@ export function FilterBar({ className, ...props }: FilterBarProps) {
 
         {/* コントロール群（主催者・詳細トグル・リセット） */}
         <div className="flex items-center justify-between sm:justify-start gap-1 sm:gap-2 shrink-0 w-full sm:w-auto min-w-0">
-          {/* モバイル向け: 開催国・主催者選択ダイアログ (sm:hidden) */}
-          <div className="sm:hidden">
+          {/* 開催国・主催者選択ダイアログ（地域単位グルーピング・全画面幅共通） */}
+          <div>
             <Dialog open={isOrgDialogOpen} onOpenChange={setIsOrgDialogOpen}>
               <DialogTrigger asChild>
                 <Button
@@ -498,14 +498,14 @@ export function FilterBar({ className, ...props }: FilterBarProps) {
                   size="sm"
                   aria-label={t("filter.orgSelectModalTitle")}
                   className={cn(
-                    "h-9 px-2 sm:px-2.5 text-xs font-semibold gap-1 sm:gap-1.5 shrink-0 transition-colors cursor-pointer",
+                    "h-9 px-2 sm:px-3 text-xs font-semibold gap-1 sm:gap-1.5 shrink-0 transition-colors cursor-pointer",
                     filters.organizations.length > 0
                       ? "border-primary/50 text-primary bg-primary/5 hover:bg-primary/10"
                       : "text-muted-foreground hover:text-foreground"
                   )}
                 >
                   <Globe className="h-3.5 w-3.5" />
-                  <span className="truncate max-w-[85px] sm:max-w-[130px]">{getOrgTriggerLabel()}</span>
+                  <span className="truncate max-w-[85px] sm:max-w-[160px]">{getOrgTriggerLabel()}</span>
                   <ChevronDown className="h-3 w-3 opacity-60" />
                 </Button>
               </DialogTrigger>
@@ -610,37 +610,6 @@ export function FilterBar({ className, ...props }: FilterBarProps) {
                 </div>
               </DialogContent>
             </Dialog>
-          </div>
-
-          {/* デスクトップ向け: 主催者セグメントコントロール (All / JRA / NAR / France / UK) */}
-          <div
-            role="group"
-            aria-label={t("filter.orgLabel")}
-            className="hidden sm:flex items-center rounded-lg border bg-muted/40 p-0.5 shrink-0"
-          >
-            {orgOptions.map((opt) => {
-              const isSelected =
-                opt.value === "all"
-                  ? filters.organizations.length === 0
-                  : filters.organizations.includes(opt.value);
-              return (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => handleOrgToggle(opt.value)}
-                  aria-pressed={isSelected}
-                  className={cn(
-                    "rounded-md px-2.5 py-1 text-xs font-semibold transition-all cursor-pointer",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1",
-                    isSelected
-                      ? "bg-background text-foreground shadow-xs"
-                      : "text-muted-foreground hover:text-foreground"
-                  )}
-                >
-                  {opt.label}
-                </button>
-              );
-            })}
           </div>
 
           <div className="flex items-center gap-1 sm:gap-1.5 ml-auto sm:ml-0">

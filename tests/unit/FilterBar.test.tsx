@@ -265,23 +265,23 @@ describe("FilterBar", () => {
   });
 
   describe("NAR全重賞・ばんえい競馬・新グレード対応 (Step 20 - Phase 3)", () => {
-    it("主催者セグメントコントロールで複数選択（JRA + NAR同時選択など）および All が機能すること", () => {
+    it("開催国・主催者選択ダイアログで複数選択（JRA + NAR同時選択など）および すべて が機能すること", () => {
       render(<FilterBar />);
-      const jraBtn = screen.getByRole("button", { name: "JRA (中央)" });
-      const narBtn = screen.getByRole("button", { name: "地方競馬 (NAR)" });
-      const franceBtn = screen.getByRole("button", { name: "フランス (France)" });
-      const allBtn = screen.getByRole("button", { name: "すべて" });
+      fireEvent.click(screen.getByRole("button", { name: "開催国・主催者の選択" }));
+      const dialog = screen.getByRole("dialog");
+      const jraBtn = within(dialog).getByRole("button", { name: "JRA (中央)" });
+      const narBtn = within(dialog).getByRole("button", { name: "地方競馬 (NAR)" });
+      const franceBtn = within(dialog).getByRole("button", { name: "フランス (France)" });
+      const allBtn = within(dialog).getByRole("button", { name: "すべて" });
 
       // 初期状態は All または地域初期値。まずは「すべて」を押して空に
       fireEvent.click(allBtn);
       expect(useRaceStore.getState().filters.organizations).toEqual([]);
-      expect(allBtn).toHaveAttribute("aria-pressed", "true");
 
       // JRA を選択
       fireEvent.click(jraBtn);
       expect(useRaceStore.getState().filters.organizations).toEqual(["jra"]);
       expect(jraBtn).toHaveAttribute("aria-pressed", "true");
-      expect(allBtn).toHaveAttribute("aria-pressed", "false");
 
       // NAR を追加選択（JRA + NAR の複数選択）
       fireEvent.click(narBtn);
@@ -301,7 +301,6 @@ describe("FilterBar", () => {
       // すべて を選択するとクリアされること
       fireEvent.click(allBtn);
       expect(useRaceStore.getState().filters.organizations).toEqual([]);
-      expect(allBtn).toHaveAttribute("aria-pressed", "true");
     });
 
     it("ダートグレード(Jpn1)、南関重賞(S1)、地方重賞(local_grade)がトグル選択できること", () => {
@@ -392,25 +391,38 @@ describe("FilterBar", () => {
       expect(useRaceStore.getState().filters.courses).toContain("チャーチルダウンズ");
     });
 
-    it("主催者フィルターでイギリス (UK)、アメリカ (Equibase)、アイルランド (HRI) を選択できること", () => {
+    it("主催者フィルターでイギリス (UK)、アメリカ (Equibase)、アイルランド (HRI)、サウジアラビア (JCSA)、UAE (ERA) を選択できること", () => {
       render(<FilterBar />);
-      const ukOrgBtn = screen.getByRole("button", { name: "イギリス (UK)" });
+      fireEvent.click(screen.getByRole("button", { name: "開催国・主催者の選択" }));
+      const dialog = screen.getByRole("dialog");
+
+      const ukOrgBtn = within(dialog).getByRole("button", { name: "イギリス (UK)" });
       expect(ukOrgBtn).toBeInTheDocument();
 
       fireEvent.click(ukOrgBtn);
       expect(useRaceStore.getState().filters.organizations).toContain("bha");
 
-      const usaOrgBtn = screen.getByRole("button", { name: "アメリカ (Equibase)" });
+      const usaOrgBtn = within(dialog).getByRole("button", { name: "アメリカ (Equibase)" });
       expect(usaOrgBtn).toBeInTheDocument();
 
       fireEvent.click(usaOrgBtn);
       expect(useRaceStore.getState().filters.organizations).toContain("equibase");
 
-      const ieOrgBtn = screen.getByRole("button", { name: "アイルランド (HRI)" });
+      const ieOrgBtn = within(dialog).getByRole("button", { name: "アイルランド (HRI)" });
       expect(ieOrgBtn).toBeInTheDocument();
 
       fireEvent.click(ieOrgBtn);
       expect(useRaceStore.getState().filters.organizations).toContain("hri");
+
+      const saOrgBtn = within(dialog).getByRole("button", { name: /サウジアラビア/ });
+      expect(saOrgBtn).toBeInTheDocument();
+      fireEvent.click(saOrgBtn);
+      expect(useRaceStore.getState().filters.organizations).toContain("jcsa");
+
+      const uaeOrgBtn = within(dialog).getByRole("button", { name: /UAE|アラブ首長国連邦/ });
+      expect(uaeOrgBtn).toBeInTheDocument();
+      fireEvent.click(uaeOrgBtn);
+      expect(useRaceStore.getState().filters.organizations).toContain("era");
     });
   });
 
@@ -671,6 +683,20 @@ describe("FilterBar", () => {
       const triggerHri = screen.getByRole("button", { name: "開催国・主催者の選択" });
       expect(triggerHri).toHaveTextContent("🇮🇪 Ireland");
       unmountHri();
+
+      // アジア全重賞（HKJC + JCSA）
+      useRaceStore.getState().setFilter("organizations", ["hkjc", "jcsa"]);
+      const { unmount: unmountAsia } = render(<FilterBar />);
+      const triggerAsia = screen.getByRole("button", { name: "開催国・主催者の選択" });
+      expect(triggerAsia).toHaveTextContent("🌏 アジア (2)");
+      unmountAsia();
+
+      // サウジアラビア単一選択 (jcsa)
+      useRaceStore.getState().setFilter("organizations", ["jcsa"]);
+      const { unmount: unmountSa } = render(<FilterBar />);
+      const triggerSa = screen.getByRole("button", { name: "開催国・主催者の選択" });
+      expect(triggerSa).toHaveTextContent("🇸🇦 JCSA");
+      unmountSa();
     });
   });
 
