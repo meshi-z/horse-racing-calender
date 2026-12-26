@@ -40,10 +40,16 @@ describe('Australia Races Pipeline and Master Data (Issue #193)', () => {
       fr: 'Moonee Valley',
     });
 
-    expect(master.races).toHaveLength(345);
-    expect(master.races.filter((r) => r.grade === 'G1')).toHaveLength(74);
-    expect(master.races.filter((r) => r.grade === 'G2')).toHaveLength(97);
-    expect(master.races.filter((r) => r.grade === 'G3')).toHaveLength(174);
+    expect(master.races).toHaveLength(540);
+    expect(master.races.filter((r) => r.grade === 'G1')).toHaveLength(118);
+    expect(master.races.filter((r) => r.grade === 'G2')).toHaveLength(144);
+    expect(master.races.filter((r) => r.grade === 'G3')).toHaveLength(278);
+
+    const races2027 = master.races.filter((r) => r.date.startsWith('2027-'));
+    expect(races2027).toHaveLength(195);
+    expect(races2027.filter((r) => r.grade === 'G1')).toHaveLength(44);
+    expect(races2027.filter((r) => r.grade === 'G2')).toHaveLength(47);
+    expect(races2027.filter((r) => r.grade === 'G3')).toHaveLength(104);
   });
 
   it('全レースが型安全なスキーマ要件を満たしていること', () => {
@@ -51,14 +57,14 @@ describe('Australia Races Pipeline and Master Data (Issue #193)', () => {
     const races = getAustraliaRaces(master, new Map());
 
     for (const r of races) {
-      expect(r.id).toMatch(/^2026-au-(g1|g2|g3)-\d{2,3}$/);
+      expect(r.id).toMatch(/^(2026|2027)-au-(g1|g2|g3)-\d{2,3}$/);
       expect(r.organization).toBe('racing_australia');
       expect(r.country_code).toBe('AU');
       expect(r.name.ja).toBeTruthy();
       expect(r.name.en).toBeTruthy();
       expect(r.name.zh).toBeTruthy();
-      expect(r.date).toMatch(/^2026-\d{2}-\d{2}$/);
-      expect(r.start_time).toMatch(/^2026-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.000Z$/);
+      expect(r.date).toMatch(/^(2026|2027)-\d{2}-\d{2}$/);
+      expect(r.start_time).toMatch(/^(2026|2027)-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.000Z$/);
       expect(typeof r.is_time_confirmed).toBe('boolean');
       expect(r.course.ja).toBeTruthy();
       expect(r.course.en).toBeTruthy();
@@ -208,5 +214,39 @@ describe('Australia Races Pipeline and Master Data (Issue #193)', () => {
         expect(pr?.is_time_confirmed).toBe(true);
       }
     }
+  });
+
+  it('2027年1月〜7月（2026–2027シーズン後半）の主要重賞が未確定状態で正しく登録されていること (Issue #339)', () => {
+    const master = loadAustraliaRaceMaster(rootDir);
+    const races = getAustraliaRaces(master, new Map()).filter((r) => r.date.startsWith('2027-'));
+
+    expect(races).toHaveLength(195);
+    for (const r of races) {
+      expect(r.is_time_confirmed).toBe(false);
+    }
+
+    const allStarMile = races.find((r) => r.name.en === 'All-Star Mile');
+    expect(allStarMile).toBeDefined();
+    expect(allStarMile?.grade).toBe('G1');
+    expect(allStarMile?.date).toBe('2027-03-06');
+    expect(allStarMile?.course.en).toBe('Flemington');
+
+    const williamReid = races.find((r) => r.name.en === 'William Reid Stakes');
+    expect(williamReid).toBeDefined();
+    expect(williamReid?.grade).toBe('G1');
+    expect(williamReid?.date).toBe('2027-03-20');
+    expect(williamReid?.course.en).toBe('Caulfield');
+
+    const theQuokka = races.find((r) => r.name.en === 'The Quokka');
+    expect(theQuokka).toBeDefined();
+    expect(theQuokka?.grade).toBe('G2');
+    expect(theQuokka?.date).toBe('2027-04-24');
+    expect(theQuokka?.course.en).toBe('Ascot (AUS)');
+
+    const stradbroke = races.find((r) => r.name.en === 'Stradbroke Handicap');
+    expect(stradbroke).toBeDefined();
+    expect(stradbroke?.grade).toBe('G1');
+    expect(stradbroke?.date).toBe('2027-06-12');
+    expect(stradbroke?.course.en).toBe('Eagle Farm');
   });
 });

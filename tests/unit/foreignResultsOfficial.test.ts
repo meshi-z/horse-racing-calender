@@ -139,7 +139,11 @@ describe('Official Race Results Integrity Tests', () => {
   it('correctly handles Sporting Life top_horses when rides is empty', () => {
     const mockMeetings = [
       {
-        course_name: 'Epsom Downs',
+        meeting_summary: {
+          course: {
+            name: 'Epsom Downs',
+          },
+        },
         races: [
           {
             name: 'Betfred Derby (Group 1)',

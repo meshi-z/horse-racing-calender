@@ -25,7 +25,7 @@ on:
         type: boolean
         default: false
       org:
-        description: 'Filter by organization (e.g. jra, nar, france_galop, bha, equibase, hkjc, hri, racing_australia)'
+        description: 'Filter by organization (e.g. jra, nar, france_galop, bha, equibase, hkjc, hri, racing_australia, era)'
         required: false
         type: string
         default: ''

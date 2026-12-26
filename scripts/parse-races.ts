@@ -15,6 +15,7 @@ import { loadUsRaceMaster, getUsRaces } from './lib/us-races';
 import { loadHkRaceMaster, getHkRaces } from './lib/hk-races';
 import { loadIrelandRaceMaster, getIrelandRaces } from './lib/ireland-races';
 import { loadAustraliaRaceMaster, getAustraliaRaces } from './lib/australia-races';
+import { loadUaeRaceMaster, getUaeRaces } from './lib/uae-races';
 import { loadSaudiRaceMaster, getSaudiRaces } from './lib/saudi-races';
 import { syncShardedRaceFiles } from './lib/race-sharding';
 
@@ -1437,15 +1438,6 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
     }
     console.log(`Merged ${usRaces.length} US races into races output.`);
 
-    // --- Process HK Races ---
-    console.log('Loading and merging HK races...');
-    const hkMaster = loadHkRaceMaster(rootDir);
-    const hkRaces = getHkRaces(hkMaster, confirmedTimesMap);
-    for (const hk of hkRaces) {
-      racesOutput.push(hk);
-    }
-    console.log(`Merged ${hkRaces.length} HK races into races output.`);
-
     // --- Process Ireland Races ---
     console.log('Loading and merging Ireland races...');
     const irelandMaster = loadIrelandRaceMaster(rootDir);
@@ -1463,6 +1455,28 @@ function determineNarHandicap(raceName: string, _grade: string, course: string):
       racesOutput.push(au);
     }
     console.log(`Merged ${australiaRaces.length} Australia races into races output.`);
+
+    // --- Process UAE Races ---
+    console.log('Loading and merging UAE races...');
+    const uaeMaster = loadUaeRaceMaster(rootDir);
+    const uaeRaces = getUaeRaces(uaeMaster, confirmedTimesMap);
+    for (const ae of uaeRaces) {
+      racesOutput.push(ae);
+    }
+    console.log(`Merged ${uaeRaces.length} UAE races into races output.`);
+  }
+
+  // --- Process HK Races (2026 & 2027) ---
+  {
+    console.log('Loading and merging HK races...');
+    const hkMaster = loadHkRaceMaster(rootDir);
+    const hkRaces = getHkRaces(hkMaster, confirmedTimesMap).filter((hk) =>
+      years.includes(Number(hk.date.slice(0, 4)))
+    );
+    for (const hk of hkRaces) {
+      racesOutput.push(hk);
+    }
+    console.log(`Merged ${hkRaces.length} HK races into races output (years: ${years.join(', ')}).`);
   }
 
   // --- Process 2027 Overseas Races ---

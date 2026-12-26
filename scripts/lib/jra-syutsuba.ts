@@ -143,35 +143,75 @@ export function cleanRaceName(name: string): string {
     .replace(/&[a-z0-9#]+;/gi, '')
     .replace(/（[JG・\d\sⅢⅡⅠ]+）/gi, '')
     .replace(/\([JG・\d\sIII,II,IⅢⅡⅠ]+\)/gi, '')
-    .replace(/\[指定\]|\[特指\]|（国際）|（特指）/g, '')
+    .replace(/[\[［](?:指定|特指)[\]］]|（国際）|（特指）/g, '')
     .replace(/第\d+回/g, '')
     .replace(/\s+/g, '')
     .trim();
 }
 
+function simplifyJraRaceName(s: string): string {
+  return s
+    .replace(/サンケイスポーツ/g, 'サンスポ')
+    .replace(/スポーツニッポン/g, 'スポニチ')
+    .replace(/日刊スポーツ/g, '日刊スポ')
+    .replace(/東京スポーツ/g, '東スポ')
+    .replace(/中日スポーツ/g, '中スポ')
+    .replace(/関西テレビ放送|関西テレビ/g, '関テレ')
+    .replace(/ラジオNIKKEI/gi, 'ラジオN')
+    .replace(/KBS京都/gi, 'KBS')
+    .replace(/北海道新聞/g, '道新')
+    .replace(/ローレル競馬場/g, 'ローレル')
+    .replace(/テレビ/g, 'TV')
+    .replace(/(サンスポ|スポニチ|日刊スポ|東スポ|中スポ|関テレ|フジTV|東海TV|TV東京|TV西日本|ラジオN|KBS|道新|ローレル|報知)[賞杯](?=.{2,})/g, '$1')
+    .replace(/チャンピオンシップ/g, 'チャンピオンS')
+    .replace(/ジュベナイルフィリーズ/g, 'ジュベナイルF')
+    .replace(/フィリーズレビュー/g, 'フィリーズR')
+    .replace(/オータムハンデキャップ/g, 'オータムH')
+    .replace(/ディープインパクト記念/g, 'ディープ記念')
+    .replace(/サマーダッシュ/g, 'サマーD')
+    .replace(/スプリングジャンプ/g, 'スプリングJ')
+    .replace(/グランドジャンプ/g, 'グランドJ')
+    .replace(/ハイジャンプ/g, 'ハイJ')
+    .replace(/ステークス/g, 'S')
+    .replace(/カップ/g, 'C')
+    .replace(/トロフィー/g, 'T')
+    .replace(/チャレンジT/g, 'CT')
+    .replace(/ジョッキークラブC/g, 'JCC')
+    .replace(/ロイヤルC/g, 'RC')
+    .replace(/[\s\(\)（）・]/g, '');
+}
+
+const SIMPLIFIED_JRA_RACE_ALIASES: ReadonlyArray<readonly string[]> = [
+  ['アメリカジョッキークラブカップ', 'AJCC'],
+  ['ニュージーランドトロフィー', 'NZT'],
+  ['阪神ジュベナイルフィリーズ', '阪神JF'],
+  ['朝日杯フューチュリティステークス', '朝日フューチュリティ', '朝日杯FS'],
+  ['日本ダービー', '東京優駿'],
+  ['オークス', '優駿牝馬'],
+].map((group) => group.map(simplifyJraRaceName));
+
 /**
- * レース名マッチング（略称対応）
+ * レース名マッチング（JRA公式DBの9文字略競走名・冠名略称に対応）
  */
 export function raceNameMatches(targetName: string, scrapedName: string): boolean {
   const cTarget = cleanRaceName(targetName);
   const cScraped = cleanRaceName(scrapedName);
+  if (!cTarget || !cScraped) return false;
   if (cTarget === cScraped) return true;
 
-  const simplify = (s: string) =>
-    s
-      .replace(/ステークス/g, 'S')
-      .replace(/ロイヤルカップ/g, 'RC')
-      .replace(/ロイヤルC/g, 'RC')
-      .replace(/カップ/g, 'C')
-      .replace(/トロフィー/g, 'T')
-      .replace(/オータムハンデキャップ/g, 'オータムH')
-      .replace(/オータムH/g, 'オータムH')
-      .replace(/[\s\(\)（）・]/g, '');
+  const sTarget = simplifyJraRaceName(cTarget);
+  const sScraped = simplifyJraRaceName(cScraped);
+  if (!sTarget || !sScraped) return false;
+  if (sTarget === sScraped) return true;
 
-  const sTarget = simplify(cTarget);
-  const sScraped = simplify(cScraped);
+  for (const group of SIMPLIFIED_JRA_RACE_ALIASES) {
+    if (group.includes(sTarget) && group.includes(sScraped)) {
+      return true;
+    }
+  }
 
-  return sTarget === sScraped || sTarget.includes(sScraped) || sScraped.includes(sTarget);
+  const minLen = Math.min(sTarget.length, sScraped.length);
+  return minLen >= 2 && (sTarget.includes(sScraped) || sScraped.includes(sTarget));
 }
 
 /**

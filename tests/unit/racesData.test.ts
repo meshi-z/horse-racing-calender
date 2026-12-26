@@ -14,7 +14,7 @@ describe('public/data/races.json integrity check', () => {
     expect(Array.isArray(races)).toBe(true);
     expect(races.length).toBeGreaterThan(0);
 
-    const validOrganizations = ['jra', 'nar', 'france_galop', 'bha', 'equibase', 'hkjc', 'hri', 'racing_australia', 'jcsa'];
+    const validOrganizations = ['jra', 'nar', 'france_galop', 'bha', 'equibase', 'hkjc', 'hri', 'racing_australia', 'era', 'jcsa'];
     const validGrades = [
       'G1', 'G2', 'G3', 'J.G1', 'J.G2', 'J.G3',
       'Jpn1', 'Jpn2', 'Jpn3', 'S1', 'S2', 'S3', 'local_grade'
@@ -23,7 +23,7 @@ describe('public/data/races.json integrity check', () => {
     const validSexConstraints = ['filly_and_mare', 'colt_and_filly', 'none'];
     const validAgeConstraints = ['2yo', '3yo', '3yo_and_up', '4yo_and_up', '4yo'];
     const validHandicapCodes = ['weight_for_age', 'special_weight', 'set_weight', 'handicap'];
-    const validCountryCodes = ['JP', 'FR', 'GB', 'US', 'HK', 'IE', 'AU', 'SA'];
+    const validCountryCodes = ['JP', 'FR', 'GB', 'US', 'HK', 'IE', 'AU', 'AE', 'SA'];
 
     for (const race of races) {
       expect(typeof race.id).toBe('string');
@@ -112,13 +112,13 @@ describe('public/data/races.json integrity check', () => {
 
     // オーストラリア重賞の検証
     const australiaRaces = races.filter((r) => r.organization === 'racing_australia');
-    expect(australiaRaces.length).toBe(345);
-    expect(australiaRaces.filter((r) => r.grade === 'G1').length).toBe(74);
-    expect(australiaRaces.filter((r) => r.grade === 'G2').length).toBe(97);
-    expect(australiaRaces.filter((r) => r.grade === 'G3').length).toBe(174);
+    expect(australiaRaces.length).toBe(540);
+    expect(australiaRaces.filter((r) => r.grade === 'G1').length).toBe(118);
+    expect(australiaRaces.filter((r) => r.grade === 'G2').length).toBe(144);
+    expect(australiaRaces.filter((r) => r.grade === 'G3').length).toBe(278);
   });
 
-  it('2027年度のJRA・NAR重賞データ（races-2027.json / index.json）が公式番組仕様に準拠していること (Issue #328, #337)', () => {
+  it('2027年度のJRA・NAR・HKJC・Australia重賞データ（races-2027.json / index.json）が公式番組仕様に準拠していること (Issue #328, #337, #338, #339)', () => {
     const shard2027Path = path.resolve(process.cwd(), 'public/data/races-2027.json');
     const indexPath = path.resolve(process.cwd(), 'public/data/index.json');
     expect(fs.existsSync(shard2027Path)).toBe(true);
@@ -127,13 +127,16 @@ describe('public/data/races.json integrity check', () => {
     const races2027 = JSON.parse(fs.readFileSync(shard2027Path, 'utf-8')) as Race[];
     const indexData = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
 
-    expect(races2027).toHaveLength(253);
+    expect(races2027).toHaveLength(498);
     expect(races2027.filter((r) => r.organization === 'jra')).toHaveLength(140);
     expect(races2027.filter((r) => r.organization === 'nar')).toHaveLength(104);
+    expect(races2027.filter((r) => r.organization === 'hkjc')).toHaveLength(22);
+    expect(races2027.filter((r) => r.organization === 'racing_australia')).toHaveLength(195);
+    expect(races2027.filter((r) => r.organization === 'era')).toHaveLength(28);
     expect(races2027.filter((r) => r.organization === 'jcsa')).toHaveLength(9);
     expect(indexData.yearCounts['2026']).toBe(1681);
-    expect(indexData.yearCounts['2027']).toBe(253);
-    expect(indexData.totalRaces).toBe(1934);
+    expect(indexData.yearCounts['2027']).toBe(498);
+    expect(indexData.totalRaces).toBe(2179);
 
     // 未来年度のため全件未確定・winner未設定（空値原則）、リステッド(L)除外
     for (const r of races2027) {
