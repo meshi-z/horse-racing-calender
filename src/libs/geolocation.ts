@@ -159,6 +159,7 @@ const VALID_ORGANIZATIONS: ReadonlySet<string> = new Set([
   'hkjc',
   'hri',
   'racing_australia',
+  'jcsa',
   'overseas',
 ]);
 

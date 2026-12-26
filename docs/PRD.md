@@ -271,7 +271,7 @@ docs/
 
 - **Step 71: 海外主要レースのさらなる拡張**:
   - UAE/ドバイ（Emirates Racing Authority: ERA）2027年1月〜3月開催分（Dubai Racing Carnival、Fashion Friday、Emirates Super Saturday、Dubai World Cup Night の国際重賞28競走）を追加（Issue #351、先行対応完了。2027年10月〜12月分は後半対応予定）。
-  - サウジアラビア（Jockey Club of Saudi Arabia: JCSA）主要重賞（サウジカップデー等）。
+  - サウジアラビア（Jockey Club of Saudi Arabia: JCSA）主要重賞（サウジカップデー等）— **2027年1月〜4月開催分先行対応済み（Issue #352）**。
   - 各国公式出馬表フェッチャーの追加による確定発走時刻自動取得。
 - **Step 72: リアルタイム馬場状態・天候情報の表示**:
   - レース当日の天候（晴・雨等）および馬場状態（良・稍重・重・不良 / Firm, Good, Soft, Heavy）のリアルタイム取得とバッジ表示。

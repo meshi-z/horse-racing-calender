@@ -282,6 +282,8 @@ export function CalendarView({ races, className }: CalendarViewProps) {
                                 ? "text-green-800 dark:text-green-300 bg-green-50 dark:bg-green-950/40"
                                 : race.organization === "racing_australia"
                                 ? "text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/40"
+                                : race.organization === "jcsa"
+                                ? "text-teal-800 dark:text-teal-300 bg-teal-50 dark:bg-teal-950/40"
                                 : "text-emerald-700 dark:text-emerald-400 bg-emerald-50 dark:bg-emerald-950/40"
                             )}
                           >

@@ -75,10 +75,11 @@ export const ORGANIZATION_GROUPS: OrganizationGroupItem[] = [
     id: "asia",
     labelKey: "filter.regionAsia",
     allLabelKey: "filter.selectAllAsia",
-    flag: "🇭🇰",
-    organizations: ["hkjc"],
+    flag: "🌏",
+    organizations: ["hkjc", "jcsa"],
     items: [
       { value: "hkjc", labelKey: "filter.orgHk" },
+      { value: "jcsa", labelKey: "filter.orgSaudi" },
     ],
   },
   {
@@ -441,6 +442,7 @@ export function FilterBar({ className, ...props }: FilterBarProps) {
     { value: "hkjc", label: t("filter.orgHk") },
     { value: "hri", label: t("filter.orgIreland") },
     { value: "racing_australia", label: t("filter.orgAustralia") },
+    { value: "jcsa", label: t("filter.orgSaudi") },
     { value: "era", label: t("filter.orgUae") },
   ];
 

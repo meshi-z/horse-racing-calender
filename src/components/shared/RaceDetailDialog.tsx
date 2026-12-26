@@ -99,6 +99,8 @@ export function RaceDetailDialog({
                   ? "border-green-600/40 text-green-800 dark:text-green-300 bg-green-50/50 dark:bg-green-950/30"
                   : race.organization === "racing_australia"
                   ? "border-amber-600/40 text-amber-800 dark:text-amber-300 bg-amber-50/50 dark:bg-amber-950/30"
+                  : race.organization === "jcsa"
+                  ? "border-teal-600/40 text-teal-800 dark:text-teal-300 bg-teal-50/50 dark:bg-teal-950/30"
                   : "border-emerald-500/40 text-emerald-700 dark:text-emerald-400 bg-emerald-50/50 dark:bg-emerald-950/30"
               )}
             >
@@ -116,6 +118,8 @@ export function RaceDetailDialog({
                 ? language === "ja" ? "HRI (アイルランド)" : language === "fr" ? "HRI (Irlande)" : language === "zh" ? "HRI (愛爾蘭)" : "HRI (Ireland)"
                 : race.organization === "racing_australia"
                 ? language === "ja" ? "Racing Australia (豪州)" : language === "fr" ? "Racing Australia (Australie)" : language === "zh" ? "Racing Australia (澳洲)" : "Racing Australia"
+                : race.organization === "jcsa"
+                ? language === "ja" ? "JCSA (サウジアラビア)" : language === "fr" ? "JCSA (Arabie saoudite)" : language === "zh" ? "JCSA (沙特阿拉伯)" : "JCSA (Saudi Arabia)"
                 : language === "en" ? "NAR" : language === "fr" ? "NAR (Japon Régional)" : "地方競馬 (NAR)"}
             </Badge>
           </div>
