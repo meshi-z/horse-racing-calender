@@ -60965,6 +60965,32 @@
     }
   },
   {
+    "id": "2026-nar-local-252",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "園田ジュニアカップ",
+      "en": "Sonoda Junior Cup"
+    },
+    "grade": "local_grade",
+    "date": "2026-12-31",
+    "start_time": "2026-12-31T07:05:00.000Z",
+    "is_time_confirmed": true,
+    "course": {
+      "ja": "園田",
+      "en": "Sonoda"
+    },
+    "distance": 1700,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2026-nar-local-250",
     "organization": "nar",
     "country_code": "JP",
@@ -61036,32 +61062,6 @@
     "track_type": "dirt",
     "sex_constraint": "none",
     "age_constraint": "3yo_and_up",
-    "handicap": {
-      "code": "set_weight",
-      "ja": "別定",
-      "en": "Set Weight"
-    }
-  },
-  {
-    "id": "2026-nar-local-252",
-    "organization": "nar",
-    "country_code": "JP",
-    "name": {
-      "ja": "園田ジュニアカップ",
-      "en": "Sonoda Junior Cup"
-    },
-    "grade": "local_grade",
-    "date": "2026-12-31",
-    "start_time": "2026-12-31T11:05:00.000Z",
-    "is_time_confirmed": false,
-    "course": {
-      "ja": "園田",
-      "en": "Sonoda"
-    },
-    "distance": 1700,
-    "track_type": "dirt",
-    "sex_constraint": "none",
-    "age_constraint": "2yo",
     "handicap": {
       "code": "set_weight",
       "ja": "別定",
