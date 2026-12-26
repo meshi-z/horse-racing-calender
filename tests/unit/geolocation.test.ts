@@ -61,9 +61,11 @@ describe('geolocation', () => {
 
     it('UAE (AE) およびサウジアラビア (SA) のタイムゾーンまたは言語を判定できること', () => {
       expect(detectUserRegion({ timeZone: 'Asia/Dubai' })).toBe('AE');
+      expect(detectUserRegion({ timeZone: 'Asia/Dubai', language: 'en-AU' })).toBe('AE');
       expect(detectUserRegion({ timeZone: 'Asia/Qatar', language: 'ar-AE' })).toBe('AE');
       expect(detectUserRegion({ timeZone: '', language: 'ar-AE' })).toBe('AE');
       expect(detectUserRegion({ timeZone: 'Asia/Riyadh' })).toBe('SA');
+      expect(detectUserRegion({ timeZone: 'Asia/Riyadh', language: 'en-AU' })).toBe('SA');
       expect(detectUserRegion({ timeZone: 'Asia/Kuwait', language: 'ar-SA' })).toBe('SA');
       expect(detectUserRegion({ timeZone: '', language: 'ar-SA' })).toBe('SA');
     });

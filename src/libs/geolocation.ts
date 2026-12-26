@@ -145,19 +145,7 @@ export function detectUserRegion(context?: GeolocationContext): UserRegion {
       return 'HK';
     }
 
-    // 7. オーストラリア (AU) 判定
-    if (timeZone) {
-      if (timeZone.startsWith('Australia/')) {
-        return 'AU';
-      }
-      if (langLower === 'en-au' || langLower.startsWith('en-au-')) {
-        return 'AU';
-      }
-    } else if (langLower === 'en-au' || langLower.startsWith('en-au-')) {
-      return 'AU';
-    }
-
-    // 8. アラブ首長国連邦 (AE) 判定
+    // 7. アラブ首長国連邦 (AE) 判定
     if (timeZone) {
       if (timeZone === 'Asia/Dubai') {
         return 'AE';
@@ -169,7 +157,7 @@ export function detectUserRegion(context?: GeolocationContext): UserRegion {
       return 'AE';
     }
 
-    // 9. サウジアラビア (SA) 判定
+    // 8. サウジアラビア (SA) 判定
     if (timeZone) {
       if (timeZone === 'Asia/Riyadh') {
         return 'SA';
@@ -179,6 +167,18 @@ export function detectUserRegion(context?: GeolocationContext): UserRegion {
       }
     } else if (langLower === 'ar-sa' || langLower.startsWith('ar-sa-')) {
       return 'SA';
+    }
+
+    // 9. オーストラリア (AU) 判定
+    if (timeZone) {
+      if (timeZone.startsWith('Australia/')) {
+        return 'AU';
+      }
+      if (langLower === 'en-au' || langLower.startsWith('en-au-')) {
+        return 'AU';
+      }
+    } else if (langLower === 'en-au' || langLower.startsWith('en-au-')) {
+      return 'AU';
     }
 
     return 'OTHER';
