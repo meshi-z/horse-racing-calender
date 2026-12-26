@@ -23,6 +23,7 @@
 | **新国の追加手順** | **`docs/guides/adding-new-country.md`** | 新規国・地域の競馬を追加する際の標準開発・運用手順書 |
 | **非機能要件・パフォーマンス仕様** | **`docs/non-functional-requirements.md`** | 性能指標（INP/DOMノード数/バンドルサイズ目標）、計測条件、運用ガイドライン |
 | **定期バッチ運用・スケジュール** | **`docs/batch-schedules.md`** | GitHub Actions 定期cronバッチ一覧、CLIフラグ、トラブルシューティング |
+| **年間開催時期・データ追加スケジュール** | **`docs/annual-data-schedule.md`** | 各国の開催シーズン、月別の先行追加・IFHA確定検証・追補タイミング、四半期運用フロー |
 | **過去の変更履歴・開発実績** | **`docs/CHANGELOG.md`** | 過去の全バージョン・ステップ（Step 1〜34）の完了履歴 |
 
 ---
