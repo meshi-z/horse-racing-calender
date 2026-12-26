@@ -88,7 +88,9 @@ describe('public/data/races.json integrity check', () => {
     expect(nar2026.length).toBe(344);
     expect(nar2027.length).toBe(104);
     expect(narRaces.length).toBe(448);
-    expect(franceRaces.length).toBe(121);
+    expect(franceRaces.filter((r) => r.date.startsWith('2026-')).length).toBe(121);
+    expect(franceRaces.filter((r) => r.date.startsWith('2027-')).length).toBe(21);
+    expect(franceRaces.length).toBe(142);
 
     // ばんえい競馬の検証
     const baneiRaces = races.filter((r) => r.track_type === 'banei');
@@ -127,16 +129,17 @@ describe('public/data/races.json integrity check', () => {
     const races2027 = JSON.parse(fs.readFileSync(shard2027Path, 'utf-8')) as Race[];
     const indexData = JSON.parse(fs.readFileSync(indexPath, 'utf-8'));
 
-    expect(races2027).toHaveLength(498);
+    expect(races2027).toHaveLength(519);
     expect(races2027.filter((r) => r.organization === 'jra')).toHaveLength(140);
     expect(races2027.filter((r) => r.organization === 'nar')).toHaveLength(104);
+    expect(races2027.filter((r) => r.organization === 'france_galop')).toHaveLength(21);
     expect(races2027.filter((r) => r.organization === 'hkjc')).toHaveLength(22);
     expect(races2027.filter((r) => r.organization === 'racing_australia')).toHaveLength(195);
     expect(races2027.filter((r) => r.organization === 'era')).toHaveLength(28);
     expect(races2027.filter((r) => r.organization === 'jcsa')).toHaveLength(9);
     expect(indexData.yearCounts['2026']).toBe(1681);
-    expect(indexData.yearCounts['2027']).toBe(498);
-    expect(indexData.totalRaces).toBe(2179);
+    expect(indexData.yearCounts['2027']).toBe(519);
+    expect(indexData.totalRaces).toBe(2200);
 
     // 未来年度のため全件未確定・winner未設定（空値原則）、リステッド(L)除外
     for (const r of races2027) {

@@ -7,7 +7,7 @@ import type { Race } from '../../src/types/race';
 describe('France Races Pipeline and Master Data (Issue #65)', () => {
   const rootDir = process.cwd();
 
-  it('france_race_master.json が正常にロードでき、会場情報と121の重賞レース（平地＋障害）が含まれること', () => {
+  it('france_race_master.json が正常にロードでき、会場情報と2026年の121の重賞レース（平地＋障害）が含まれること', () => {
     const master = loadFranceRaceMaster(rootDir);
     expect(master.venues).toBeDefined();
     expect(Object.keys(master.venues).length).toBeGreaterThanOrEqual(11);
@@ -27,14 +27,16 @@ describe('France Races Pipeline and Master Data (Issue #65)', () => {
       fr: 'Auteuil',
     });
 
-    expect(master.races).toHaveLength(121);
+    const races2026 = master.races.filter((r) => r.date.startsWith('2026-'));
+    expect(races2026).toHaveLength(121);
   });
 
-  it('グレード別のレース数が正確であること (G1: 36, G2: 24, G3: 61)', () => {
+  it('2026年のグレード別のレース数が正確であること (G1: 36, G2: 24, G3: 61)', () => {
     const master = loadFranceRaceMaster(rootDir);
-    const g1 = master.races.filter((r) => r.grade === 'G1');
-    const g2 = master.races.filter((r) => r.grade === 'G2');
-    const g3 = master.races.filter((r) => r.grade === 'G3');
+    const races2026 = master.races.filter((r) => r.date.startsWith('2026-'));
+    const g1 = races2026.filter((r) => r.grade === 'G1');
+    const g2 = races2026.filter((r) => r.grade === 'G2');
+    const g3 = races2026.filter((r) => r.grade === 'G3');
 
     expect(g1).toHaveLength(36);
     expect(g2).toHaveLength(24);
@@ -46,14 +48,14 @@ describe('France Races Pipeline and Master Data (Issue #65)', () => {
     const races = getFranceRaces(master, new Map());
 
     for (const r of races) {
-      expect(r.id).toMatch(/^2026-france-(g1|g2|g3)-\d{2}$/);
+      expect(r.id).toMatch(/^202[67]-france-(g1|g2|g3)-\d{2}$/);
       expect(r.organization).toBe('france_galop');
       expect(r.country_code).toBe('FR');
       expect(r.name.ja).toBeTruthy();
       expect(r.name.en).toBeTruthy();
       expect(r.name.fr).toBeTruthy();
-      expect(r.date).toMatch(/^2026-\d{2}-\d{2}$/);
-      expect(r.start_time).toMatch(/^2026-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.000Z$/);
+      expect(r.date).toMatch(/^202[67]-\d{2}-\d{2}$/);
+      expect(r.start_time).toMatch(/^202[67]-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}\.000Z$/);
       expect(typeof r.is_time_confirmed).toBe('boolean');
       expect(r.course.ja).toBeTruthy();
       expect(r.course.en).toBeTruthy();
@@ -64,9 +66,10 @@ describe('France Races Pipeline and Master Data (Issue #65)', () => {
       expect(r.handicap.code).toBe('weight_for_age');
     }
 
-    // 過去レース（<= 2026-09-20）はすべて確定ステータス、未来レースは未確定であること
-    const pastRaces = races.filter((r) => r.date <= '2026-09-20');
-    const futureRaces = races.filter((r) => r.date > '2026-09-20');
+    // 2026年過去レース（<= 2026-09-20）はすべて確定ステータス、未来レースは未確定であること
+    const races2026 = races.filter((r) => r.date.startsWith('2026-'));
+    const pastRaces = races2026.filter((r) => r.date <= '2026-09-20');
+    const futureRaces = races2026.filter((r) => r.date > '2026-09-20');
     expect(pastRaces).toHaveLength(92);
     expect(pastRaces.every((r) => r.is_time_confirmed === true)).toBe(true);
     expect(futureRaces).toHaveLength(29);
@@ -197,7 +200,9 @@ describe('France Races Pipeline and Master Data (Issue #65)', () => {
     expect(narRaces.filter((r) => r.date.startsWith('2026-'))).toHaveLength(344);
     expect(narRaces.filter((r) => r.date.startsWith('2027-'))).toHaveLength(104);
     expect(narRaces).toHaveLength(448);
-    expect(franceRaces).toHaveLength(121);
+    expect(franceRaces.filter((r) => r.date.startsWith('2026-'))).toHaveLength(121);
+    expect(franceRaces.filter((r) => r.date.startsWith('2027-'))).toHaveLength(21);
+    expect(franceRaces).toHaveLength(142);
 
     expect(jraRaces.every((r) => r.country_code === 'JP')).toBe(true);
     expect(narRaces.every((r) => r.country_code === 'JP')).toBe(true);
@@ -225,6 +230,44 @@ describe('France Races Pipeline and Master Data (Issue #65)', () => {
     expect(niel?.date).toBe('2026-09-06');
     expect(vermeille?.date).toBe('2026-09-06');
     expect(moulin?.date).toBe('2026-09-06');
+  });
+
+  it('2027年1〜3月分および確定済み主要G1日程（21競走）が正しく設定され、races-2027.json に統合されていること (Issue #341)', () => {
+    const master = loadFranceRaceMaster(rootDir);
+    const races2027 = getFranceRaces(master, new Map()).filter((r) => r.date.startsWith('2027-'));
+
+    expect(races2027).toHaveLength(21);
+    expect(races2027.filter((r) => r.grade === 'G1')).toHaveLength(20);
+    expect(races2027.filter((r) => r.grade === 'G3')).toHaveLength(1);
+    expect(races2027.every((r) => r.is_time_confirmed === false)).toBe(true);
+    expect(races2027.every((r) => !r.winner)).toBe(true);
+
+    // 2027年Q1 (1〜3月) 重賞: エクスビュリ賞 (CET)
+    const exbury = races2027.find((r) => r.id === '2027-france-g3-01');
+    expect(exbury?.date).toBe('2027-03-21');
+    expect(exbury?.name.en).toBe("Prix d'Exbury");
+    expect(exbury?.start_time).toBe('2027-03-21T15:00:00.000Z');
+
+    // 確定済み主要G1日程
+    const byId = new Map(races2027.map((r) => [r.id, r]));
+    expect(byId.get('2027-france-g1-01')?.date).toBe('2027-05-02'); // Prix Ganay
+    expect(byId.get('2027-france-g1-02')?.date).toBe('2027-05-16'); // Poule d'Essai des Poulains
+    expect(byId.get('2027-france-g1-03')?.date).toBe('2027-05-16'); // Poule d'Essai des Pouliches
+    expect(byId.get('2027-france-g1-04')?.date).toBe('2027-05-23'); // Grand Steeple-Chase de Paris
+    expect(byId.get('2027-france-g1-05')?.date).toBe('2027-06-06'); // Prix du Jockey Club
+    expect(byId.get('2027-france-g1-06')?.date).toBe('2027-06-20'); // Prix de Diane
+    expect(byId.get('2027-france-g1-07')?.date).toBe('2027-07-04'); // Grand Prix de Saint-Cloud
+    expect(byId.get('2027-france-g1-08')?.date).toBe('2027-07-14'); // Grand Prix de Paris
+    expect(byId.get('2027-france-g1-16')?.date).toBe('2027-10-03'); // Prix de l'Arc de Triomphe
+    expect(byId.get('2027-france-g1-17')?.date).toBe('2027-11-13'); // Prix Cambaceres
+    expect(byId.get('2027-france-g1-19')?.date).toBe('2027-11-14'); // Prix La Haye Jousselin
+
+    // public/data/races-2027.json への統合確認
+    const races2027Path = path.join(rootDir, 'public', 'data', 'races-2027.json');
+    const all2027: Race[] = JSON.parse(fs.readFileSync(races2027Path, 'utf8'));
+    const fr2027 = all2027.filter((r) => r.organization === 'france_galop');
+    expect(fr2027).toHaveLength(21);
+    expect(fr2027.every((r) => r.country_code === 'FR')).toBe(true);
   });
 });
 
