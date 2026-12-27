@@ -12965,5 +12965,45 @@
       "en": "Tribalism"
     },
     "time": null
+  },
+  "2026-jra-g1-24": {
+    "name": {
+      "ja": "クロワデュノール"
+    },
+    "jockey": {
+      "ja": "C.デムーロ"
+    },
+    "horse_number": 1,
+    "time": "2:33.0"
+  },
+  "2026-nar-local-244": {
+    "name": {
+      "ja": "セイカールトン"
+    },
+    "jockey": {
+      "ja": "筒井勇"
+    },
+    "horse_number": 4,
+    "time": "1:42.2"
+  },
+  "2026-nar-local-245": {
+    "name": {
+      "ja": "スターキャンディ"
+    },
+    "jockey": {
+      "ja": "望月洵"
+    },
+    "horse_number": 3,
+    "time": "1:34.6"
+  },
+  "2026-nar-local-246": {
+    "name": {
+      "ja": "ミッキークレスト"
+    },
+    "jockey": {
+      "ja": "石川倭"
+    },
+    "horse_number": 4,
+    "time": "1:57.0"
   }
 }
