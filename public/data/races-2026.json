@@ -60329,6 +60329,13 @@
       "code": "special_weight",
       "ja": "別定",
       "en": "Special Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "Emerging Market",
+        "en": "Emerging Market"
+      },
+      "time": "1m 41.79s"
     }
   },
   {
@@ -60413,6 +60420,13 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    },
+    "winner": {
+      "name": {
+        "ja": "Bless Her",
+        "en": "Bless Her"
+      },
+      "time": null
     }
   },
   {
@@ -60441,6 +60455,13 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    },
+    "winner": {
+      "name": {
+        "ja": "Where Luck Lives",
+        "en": "Where Luck Lives"
+      },
+      "time": null
     }
   },
   {
@@ -60469,6 +60490,13 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    },
+    "winner": {
+      "name": {
+        "ja": "Captivator",
+        "en": "Captivator"
+      },
+      "time": null
     }
   },
   {
@@ -60497,6 +60525,13 @@
       "code": "special_weight",
       "ja": "別定",
       "en": "Special Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "Moonlight",
+        "en": "Moonlight"
+      },
+      "time": null
     }
   },
   {
@@ -60525,6 +60560,13 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    },
+    "winner": {
+      "name": {
+        "ja": "Tribalism",
+        "en": "Tribalism"
+      },
+      "time": null
     }
   },
   {

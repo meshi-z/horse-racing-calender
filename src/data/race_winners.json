@@ -12923,5 +12923,47 @@
       "en": "Lulamba"
     },
     "time": "5m 53.42s"
+  },
+  "2026-us-g3-180": {
+    "name": {
+      "ja": "Emerging Market",
+      "en": "Emerging Market"
+    },
+    "time": "1m 41.79s"
+  },
+  "2026-us-g1-90": {
+    "name": {
+      "ja": "Bless Her",
+      "en": "Bless Her"
+    },
+    "time": null
+  },
+  "2026-us-g1-91": {
+    "name": {
+      "ja": "Where Luck Lives",
+      "en": "Where Luck Lives"
+    },
+    "time": null
+  },
+  "2026-us-g1-92": {
+    "name": {
+      "ja": "Captivator",
+      "en": "Captivator"
+    },
+    "time": null
+  },
+  "2026-us-g2-132": {
+    "name": {
+      "ja": "Moonlight",
+      "en": "Moonlight"
+    },
+    "time": null
+  },
+  "2026-us-g2-133": {
+    "name": {
+      "ja": "Tribalism",
+      "en": "Tribalism"
+    },
+    "time": null
   }
 }
