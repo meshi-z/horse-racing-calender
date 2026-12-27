@@ -60961,7 +60961,7 @@
     "grade": "local_grade",
     "date": "2026-12-29",
     "start_time": "2026-12-29T10:30:00.000Z",
-    "is_time_confirmed": false,
+    "is_time_confirmed": true,
     "course": {
       "ja": "帯広",
       "en": "Obihiro"
@@ -60986,8 +60986,8 @@
     },
     "grade": "local_grade",
     "date": "2026-12-30",
-    "start_time": "2026-12-30T07:30:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-30T06:55:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "笠松",
       "en": "Kasamatsu"
@@ -60996,6 +60996,32 @@
     "track_type": "dirt",
     "sex_constraint": "none",
     "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2026-nar-s3-24",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "東京シンデレラマイル",
+      "en": "Tokyo Cinderella Mile"
+    },
+    "grade": "S3",
+    "date": "2026-12-30",
+    "start_time": "2026-12-30T07:30:00.000Z",
+    "is_time_confirmed": true,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 1600,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "3yo_and_up",
     "handicap": {
       "code": "set_weight",
       "ja": "別定",
@@ -61013,7 +61039,7 @@
     "grade": "local_grade",
     "date": "2026-12-30",
     "start_time": "2026-12-30T10:30:00.000Z",
-    "is_time_confirmed": false,
+    "is_time_confirmed": true,
     "course": {
       "ja": "帯広",
       "en": "Obihiro"
@@ -61024,32 +61050,6 @@
     "age_constraint": "3yo",
     "handicap": {
       "code": "special_weight",
-      "ja": "別定",
-      "en": "Set Weight"
-    }
-  },
-  {
-    "id": "2026-nar-s3-24",
-    "organization": "nar",
-    "country_code": "JP",
-    "name": {
-      "ja": "東京シンデレラマイル",
-      "en": "Tokyo Cinderella Mile"
-    },
-    "grade": "S3",
-    "date": "2026-12-30",
-    "start_time": "2026-12-30T11:05:00.000Z",
-    "is_time_confirmed": false,
-    "course": {
-      "ja": "大井",
-      "en": "Oi"
-    },
-    "distance": 1600,
-    "track_type": "dirt",
-    "sex_constraint": "filly_and_mare",
-    "age_constraint": "3yo_and_up",
-    "handicap": {
-      "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
     }
