@@ -60832,6 +60832,13 @@
       "code": "special_weight",
       "ja": "別定",
       "en": "Special Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "Matt At Five",
+        "en": "Matt At Five"
+      },
+      "time": "1m 13.1s"
     }
   },
   {
