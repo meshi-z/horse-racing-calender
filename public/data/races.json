@@ -61062,6 +61062,32 @@
     }
   },
   {
+    "id": "2026-nar-local-251",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "東海ゴールドカップ",
+      "en": "Tokai Gold Cup"
+    },
+    "grade": "local_grade",
+    "date": "2026-12-31",
+    "start_time": "2026-12-31T06:55:00.000Z",
+    "is_time_confirmed": true,
+    "course": {
+      "ja": "笠松",
+      "en": "Kasamatsu"
+    },
+    "distance": 2500,
+    "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2026-nar-local-252",
     "organization": "nar",
     "country_code": "JP",
@@ -61088,6 +61114,32 @@
     }
   },
   {
+    "id": "2026-nar-s1-09",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "東京2歳優駿牝馬",
+      "en": "Tokyo Nisai Yushun Himba"
+    },
+    "grade": "S1",
+    "date": "2026-12-31",
+    "start_time": "2026-12-31T07:30:00.000Z",
+    "is_time_confirmed": true,
+    "course": {
+      "ja": "大井",
+      "en": "Oi"
+    },
+    "distance": 1600,
+    "track_type": "dirt",
+    "sex_constraint": "filly_and_mare",
+    "age_constraint": "2yo",
+    "handicap": {
+      "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
     "id": "2026-nar-local-250",
     "organization": "nar",
     "country_code": "JP",
@@ -61097,39 +61149,13 @@
     },
     "grade": "local_grade",
     "date": "2026-12-31",
-    "start_time": "2026-12-31T07:30:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2026-12-31T08:00:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "水沢",
       "en": "Mizusawa"
     },
     "distance": 2000,
-    "track_type": "dirt",
-    "sex_constraint": "none",
-    "age_constraint": "3yo_and_up",
-    "handicap": {
-      "code": "set_weight",
-      "ja": "別定",
-      "en": "Set Weight"
-    }
-  },
-  {
-    "id": "2026-nar-local-251",
-    "organization": "nar",
-    "country_code": "JP",
-    "name": {
-      "ja": "東海ゴールドカップ",
-      "en": "Tokai Gold Cup"
-    },
-    "grade": "local_grade",
-    "date": "2026-12-31",
-    "start_time": "2026-12-31T07:30:00.000Z",
-    "is_time_confirmed": false,
-    "course": {
-      "ja": "笠松",
-      "en": "Kasamatsu"
-    },
-    "distance": 2500,
     "track_type": "dirt",
     "sex_constraint": "none",
     "age_constraint": "3yo_and_up",
@@ -61159,32 +61185,6 @@
     "track_type": "dirt",
     "sex_constraint": "none",
     "age_constraint": "3yo_and_up",
-    "handicap": {
-      "code": "set_weight",
-      "ja": "別定",
-      "en": "Set Weight"
-    }
-  },
-  {
-    "id": "2026-nar-s1-09",
-    "organization": "nar",
-    "country_code": "JP",
-    "name": {
-      "ja": "東京2歳優駿牝馬",
-      "en": "Tokyo Nisai Yushun Himba"
-    },
-    "grade": "S1",
-    "date": "2026-12-31",
-    "start_time": "2026-12-31T11:05:00.000Z",
-    "is_time_confirmed": false,
-    "course": {
-      "ja": "大井",
-      "en": "Oi"
-    },
-    "distance": 1600,
-    "track_type": "dirt",
-    "sex_constraint": "filly_and_mare",
-    "age_constraint": "2yo",
     "handicap": {
       "code": "set_weight",
       "ja": "別定",
