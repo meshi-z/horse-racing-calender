@@ -60869,6 +60869,13 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    },
+    "winner": {
+      "name": {
+        "ja": "Narciso Has",
+        "en": "Narciso Has"
+      },
+      "time": "5m 34.9s"
     }
   },
   {
@@ -60929,6 +60936,13 @@
       "code": "weight_for_age",
       "ja": "定量",
       "en": "Weight for Age"
+    },
+    "winner": {
+      "name": {
+        "ja": "Final Demand",
+        "en": "Final Demand"
+      },
+      "time": "6m 17.1s"
     }
   },
   {
