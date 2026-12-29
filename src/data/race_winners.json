@@ -13026,5 +13026,25 @@
       "en": "Final Demand"
     },
     "time": "6m 17.1s"
+  },
+  "2026-nar-g1-01": {
+    "name": {
+      "ja": "フィンガー"
+    },
+    "jockey": {
+      "ja": "戸崎圭太"
+    },
+    "horse_number": 6,
+    "time": "2:03.3"
+  },
+  "2026-nar-local-247": {
+    "name": {
+      "ja": "ロイヤルウンカイ"
+    },
+    "jockey": {
+      "ja": "渡来心"
+    },
+    "horse_number": 8,
+    "time": "1:29.1"
   }
 }
