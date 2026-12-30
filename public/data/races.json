@@ -61350,38 +61350,6 @@
     }
   },
   {
-    "id": "2027-ae-g2-01",
-    "organization": "era",
-    "country_code": "AE",
-    "name": {
-      "ja": "ザビールマイル",
-      "en": "Zabeel Mile",
-      "zh": "扎比爾一哩賽",
-      "fr": "Zabeel Mile"
-    },
-    "grade": "G2",
-    "date": "2027-01-01",
-    "start_time": "2027-01-01T15:30:00.000Z",
-    "is_time_confirmed": false,
-    "is_rescheduled": false,
-    "original_date": "2027-01-01",
-    "course": {
-      "ja": "メイダン",
-      "en": "Meydan",
-      "zh": "美丹",
-      "fr": "Meydan"
-    },
-    "distance": 1600,
-    "track_type": "turf",
-    "sex_constraint": "none",
-    "age_constraint": "3yo_and_up",
-    "handicap": {
-      "code": "weight_for_age",
-      "ja": "定量",
-      "en": "Weight for Age"
-    }
-  },
-  {
     "id": "2027-ae-g3-01",
     "organization": "era",
     "country_code": "AE",
@@ -61393,8 +61361,8 @@
     },
     "grade": "G3",
     "date": "2027-01-01",
-    "start_time": "2027-01-01T16:05:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2027-01-01T14:40:00.000Z",
+    "is_time_confirmed": true,
     "is_rescheduled": false,
     "original_date": "2027-01-01",
     "course": {
@@ -61405,6 +61373,38 @@
     },
     "distance": 1200,
     "track_type": "dirt",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "weight_for_age",
+      "ja": "定量",
+      "en": "Weight for Age"
+    }
+  },
+  {
+    "id": "2027-ae-g2-01",
+    "organization": "era",
+    "country_code": "AE",
+    "name": {
+      "ja": "ザビールマイル",
+      "en": "Zabeel Mile",
+      "zh": "扎比爾一哩賽",
+      "fr": "Zabeel Mile"
+    },
+    "grade": "G2",
+    "date": "2027-01-01",
+    "start_time": "2027-01-01T15:15:00.000Z",
+    "is_time_confirmed": true,
+    "is_rescheduled": false,
+    "original_date": "2027-01-01",
+    "course": {
+      "ja": "メイダン",
+      "en": "Meydan",
+      "zh": "美丹",
+      "fr": "Meydan"
+    },
+    "distance": 1600,
+    "track_type": "turf",
     "sex_constraint": "none",
     "age_constraint": "3yo_and_up",
     "handicap": {
