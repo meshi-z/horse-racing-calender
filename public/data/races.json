@@ -61041,6 +61041,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "イーアルサンダー"
+      },
+      "jockey": {
+        "ja": "望月洵"
+      },
+      "horse_number": 11,
+      "time": "1:28.1"
     }
   },
   {
@@ -61067,6 +61077,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "モモンウールー"
+      },
+      "jockey": {
+        "ja": "本橋孝"
+      },
+      "horse_number": 6,
+      "time": "1:40.9"
     }
   },
   {
@@ -61093,6 +61113,16 @@
       "code": "special_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "キングウンカイ"
+      },
+      "jockey": {
+        "ja": "西謙一"
+      },
+      "horse_number": 9,
+      "time": "1:49.4"
     }
   },
   {
