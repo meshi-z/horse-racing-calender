@@ -75,7 +75,7 @@
     "grade": "G3",
     "date": "2027-01-01",
     "start_time": "2027-01-01T08:05:00.000Z",
-    "is_time_confirmed": false,
+    "is_time_confirmed": true,
     "is_rescheduled": false,
     "original_date": "2027-01-01",
     "course": {
