@@ -250,32 +250,6 @@
     }
   },
   {
-    "id": "2027-nar-local-01",
-    "organization": "nar",
-    "country_code": "JP",
-    "name": {
-      "ja": "帯広記念",
-      "en": "Obihiro Kinen"
-    },
-    "grade": "local_grade",
-    "date": "2027-01-02",
-    "start_time": "2027-01-02T10:30:00.000Z",
-    "is_time_confirmed": false,
-    "course": {
-      "ja": "帯広",
-      "en": "Obihiro"
-    },
-    "distance": 200,
-    "track_type": "banei",
-    "sex_constraint": "none",
-    "age_constraint": "3yo_and_up",
-    "handicap": {
-      "code": "special_weight",
-      "ja": "別定",
-      "en": "Set Weight"
-    }
-  },
-  {
     "id": "2027-nar-local-02",
     "organization": "nar",
     "country_code": "JP",
@@ -285,8 +259,8 @@
     },
     "grade": "local_grade",
     "date": "2027-01-02",
-    "start_time": "2027-01-02T11:05:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2027-01-02T07:12:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "園田",
       "en": "Sonoda"
@@ -311,8 +285,8 @@
     },
     "grade": "S3",
     "date": "2027-01-02",
-    "start_time": "2027-01-02T11:05:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2027-01-02T07:35:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "川崎",
       "en": "Kawasaki"
@@ -323,6 +297,32 @@
     "age_constraint": "3yo_and_up",
     "handicap": {
       "code": "set_weight",
+      "ja": "別定",
+      "en": "Set Weight"
+    }
+  },
+  {
+    "id": "2027-nar-local-01",
+    "organization": "nar",
+    "country_code": "JP",
+    "name": {
+      "ja": "帯広記念",
+      "en": "Obihiro Kinen"
+    },
+    "grade": "local_grade",
+    "date": "2027-01-02",
+    "start_time": "2027-01-02T07:55:00.000Z",
+    "is_time_confirmed": true,
+    "course": {
+      "ja": "帯広",
+      "en": "Obihiro"
+    },
+    "distance": 200,
+    "track_type": "banei",
+    "sex_constraint": "none",
+    "age_constraint": "3yo_and_up",
+    "handicap": {
+      "code": "special_weight",
       "ja": "別定",
       "en": "Set Weight"
     }
@@ -365,8 +365,8 @@
     },
     "grade": "local_grade",
     "date": "2027-01-03",
-    "start_time": "2027-01-03T10:30:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2027-01-03T09:20:00.000Z",
+    "is_time_confirmed": true,
     "course": {
       "ja": "帯広",
       "en": "Obihiro"
