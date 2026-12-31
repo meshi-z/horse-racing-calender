@@ -61149,6 +61149,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "タロ"
+      },
+      "jockey": {
+        "ja": "望月洵"
+      },
+      "horse_number": 4,
+      "time": "2:46.3"
     }
   },
   {
@@ -61175,6 +61185,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "マルサンダー"
+      },
+      "jockey": {
+        "ja": "田野豊"
+      },
+      "horse_number": 11,
+      "time": "1:54.5"
     }
   },
   {
@@ -61201,6 +61221,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "セルアウトクラウド"
+      },
+      "jockey": {
+        "ja": "落合玄"
+      },
+      "horse_number": 10,
+      "time": "1:42.6"
     }
   },
   {
@@ -61227,6 +61257,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "リケアカプチーノ"
+      },
+      "jockey": {
+        "ja": "吉原寛人"
+      },
+      "horse_number": 11,
+      "time": "2:06.9"
     }
   },
   {
@@ -61253,6 +61293,16 @@
       "code": "set_weight",
       "ja": "別定",
       "en": "Set Weight"
+    },
+    "winner": {
+      "name": {
+        "ja": "エイシンレオ"
+      },
+      "jockey": {
+        "ja": "廣瀬航"
+      },
+      "horse_number": 6,
+      "time": "2:41.0"
     }
   },
   {
