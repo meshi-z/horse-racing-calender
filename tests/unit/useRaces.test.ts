@@ -25,7 +25,7 @@ describe('useRaces hook', () => {
   const originalServiceWorker = (globalThis.navigator as any).serviceWorker;
 
   beforeEach(() => {
-    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2026, 0, 10, 12, 0, 0));
     useRaceStore.setState({
       races: [],

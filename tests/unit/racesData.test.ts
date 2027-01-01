@@ -147,8 +147,8 @@ describe('public/data/races.json integrity check', () => {
       expect(r.date.startsWith('2027-')).toBe(true);
       expect(typeof r.is_time_confirmed).toBe('boolean');
       if (r.winner) {
-        expect(r.winner.name).toBeDefined();
-        expect(typeof (r.winner.name.ja || r.winner.name.en)).toBe('string');
+        expect(typeof r.winner.name?.ja).toBe('string');
+        expect(r.winner.name.ja.trim().length).toBeGreaterThan(0);
       }
       expect(r.name.ja).not.toContain('キャピタルステークス');
     }
