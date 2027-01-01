@@ -355,6 +355,9 @@ describe("TimelineView", () => {
     });
 
     it("IntersectionObserver でターゲットが画面外の場合にボタンが表示クラスを持つこと", () => {
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date(2026, 0, 4, 10, 0, 0));
+
       let observerCallback: IntersectionObserverCallback = () => {};
       class MockIntersectionObserver {
         constructor(cb: IntersectionObserverCallback) {
@@ -385,6 +388,8 @@ describe("TimelineView", () => {
       // 下部固定フッターとの被りを防止する位置クラス（bottom-14 sm:bottom-16）を持つこと (Issue #140)
       expect(container).toHaveClass("bottom-14");
       expect(container).toHaveClass("sm:bottom-16");
+
+      vi.useRealTimers();
     });
   });
 

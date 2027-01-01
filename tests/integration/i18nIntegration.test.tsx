@@ -50,6 +50,7 @@ describe("i18n 全体結合テスト (Full i18n Integration Test)", () => {
     useRaceStore.setState({
       races: mockRaces,
       viewMode: "timeline",
+      selectedYear: 2026,
       currentYearMonth: { year: 2026, month: 2 },
       filters: {
         organizations: [],

@@ -25,15 +25,19 @@ describe('useRaces hook', () => {
   const originalServiceWorker = (globalThis.navigator as any).serviceWorker;
 
   beforeEach(() => {
+    vi.useFakeTimers({ shouldAdvanceTime: true });
+    vi.setSystemTime(new Date(2026, 0, 10, 12, 0, 0));
     useRaceStore.setState({
       races: [],
       loadedYears: [],
+      selectedYear: 2026,
       currentYearMonth: { year: 2026, month: 1 },
     });
     vi.restoreAllMocks();
   });
 
   afterEach(() => {
+    vi.useRealTimers();
     globalThis.fetch = originalFetch;
     if (originalServiceWorker === undefined) {
       delete (globalThis.navigator as any).serviceWorker;
