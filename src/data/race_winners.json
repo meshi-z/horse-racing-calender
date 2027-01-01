@@ -13140,5 +13140,12 @@
     },
     "horse_number": 7,
     "time": "1:20.77"
+  },
+  "2027-ae-g3-01": {
+    "name": {
+      "ja": "Cats By Five",
+      "en": "Cats By Five"
+    },
+    "time": "1m 13.6s"
   }
 }
