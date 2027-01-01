@@ -42,6 +42,7 @@ describe("CalendarView", () => {
   beforeEach(() => {
     useLanguageStore.setState({ language: "ja" });
     useRaceStore.setState({
+      selectedYear: 2026,
       currentYearMonth: { year: 2026, month: 2 },
     });
   });

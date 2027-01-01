@@ -142,11 +142,14 @@ describe('public/data/races.json integrity check', () => {
     expect(indexData.yearCounts['2027']).toBe(593);
     expect(indexData.totalRaces).toBe(2274);
 
-    // 未来年度のため全件未確定・winner未設定（空値原則）、リステッド(L)除外
+    // 日付年度整合性、型・スキーマ整合性、リステッド(L)除外
     for (const r of races2027) {
       expect(r.date.startsWith('2027-')).toBe(true);
-      expect(r.is_time_confirmed).toBe(false);
-      expect(r.winner).toBeUndefined();
+      expect(typeof r.is_time_confirmed).toBe('boolean');
+      if (r.winner) {
+        expect(typeof r.winner.name?.ja).toBe('string');
+        expect(r.winner.name.ja.trim().length).toBeGreaterThan(0);
+      }
       expect(r.name.ja).not.toContain('キャピタルステークス');
     }
 

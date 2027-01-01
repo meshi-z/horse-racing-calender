@@ -355,36 +355,42 @@ describe("TimelineView", () => {
     });
 
     it("IntersectionObserver でターゲットが画面外の場合にボタンが表示クラスを持つこと", () => {
-      let observerCallback: IntersectionObserverCallback = () => {};
-      class MockIntersectionObserver {
-        constructor(cb: IntersectionObserverCallback) {
-          observerCallback = cb;
+      vi.useFakeTimers();
+      vi.setSystemTime(new Date(2026, 0, 4, 10, 0, 0));
+      try {
+        let observerCallback: IntersectionObserverCallback = () => {};
+        class MockIntersectionObserver {
+          constructor(cb: IntersectionObserverCallback) {
+            observerCallback = cb;
+          }
+          observe = vi.fn();
+          disconnect = vi.fn();
+          unobserve = vi.fn();
         }
-        observe = vi.fn();
-        disconnect = vi.fn();
-        unobserve = vi.fn();
+        window.IntersectionObserver = MockIntersectionObserver as unknown as typeof IntersectionObserver;
+
+        render(<TimelineView races={mockRaces} />);
+
+        const container = screen.getByTestId("jump-to-today-container");
+        // 初期状態は isTargetVisible = true (非表示クラス opacity-0)
+        expect(container).toHaveClass("opacity-0");
+
+        // ターゲットが画面外に出た（isIntersecting: false）を通知
+        act(() => {
+          observerCallback(
+            [{ isIntersecting: false } as IntersectionObserverEntry],
+            {} as IntersectionObserver
+          );
+        });
+
+        // 表示クラス（opacity-100）に切り替わること
+        expect(container).toHaveClass("opacity-100");
+        // 下部固定フッターとの被りを防止する位置クラス（bottom-14 sm:bottom-16）を持つこと (Issue #140)
+        expect(container).toHaveClass("bottom-14");
+        expect(container).toHaveClass("sm:bottom-16");
+      } finally {
+        vi.useRealTimers();
       }
-      window.IntersectionObserver = MockIntersectionObserver as unknown as typeof IntersectionObserver;
-
-      render(<TimelineView races={mockRaces} />);
-
-      const container = screen.getByTestId("jump-to-today-container");
-      // 初期状態は isTargetVisible = true (非表示クラス opacity-0)
-      expect(container).toHaveClass("opacity-0");
-
-      // ターゲットが画面外に出た（isIntersecting: false）を通知
-      act(() => {
-        observerCallback(
-          [{ isIntersecting: false } as IntersectionObserverEntry],
-          {} as IntersectionObserver
-        );
-      });
-
-      // 表示クラス（opacity-100）に切り替わること
-      expect(container).toHaveClass("opacity-100");
-      // 下部固定フッターとの被りを防止する位置クラス（bottom-14 sm:bottom-16）を持つこと (Issue #140)
-      expect(container).toHaveClass("bottom-14");
-      expect(container).toHaveClass("sm:bottom-16");
     });
   });
 
