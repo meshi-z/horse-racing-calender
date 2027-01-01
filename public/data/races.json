@@ -61397,6 +61397,20 @@
       "code": "handicap",
       "ja": "ハンデ",
       "en": "Handicap"
+    },
+    "winner": {
+      "name": {
+        "ja": "SOLID STATE",
+        "en": "SOLID STATE",
+        "zh": "實力股"
+      },
+      "jockey": {
+        "ja": "A Badel",
+        "en": "A Badel",
+        "zh": "巴度"
+      },
+      "horse_number": 7,
+      "time": "1:20.77"
     }
   },
   {
