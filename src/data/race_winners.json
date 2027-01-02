@@ -13154,5 +13154,35 @@
       "en": "Quddwah"
     },
     "time": "1m 34.74s"
+  },
+  "2027-nar-local-02": {
+    "name": {
+      "ja": "マルカイグアス"
+    },
+    "jockey": {
+      "ja": "山本咲"
+    },
+    "horse_number": 6,
+    "time": "2:03.2"
+  },
+  "2027-nar-s3-01": {
+    "name": {
+      "ja": "アランバローズ"
+    },
+    "jockey": {
+      "ja": "笹川翼"
+    },
+    "horse_number": 2,
+    "time": "1:42.0"
+  },
+  "2027-nar-local-01": {
+    "name": {
+      "ja": "クリスタルコルド"
+    },
+    "jockey": {
+      "ja": "西謙一"
+    },
+    "horse_number": 4,
+    "time": "2:46.4"
   }
 }
