@@ -61716,23 +61716,23 @@
     }
   },
   {
-    "id": "2027-jra-g3-01",
+    "id": "2027-jra-g3-02",
     "organization": "jra",
     "country_code": "JP",
     "name": {
-      "ja": "日刊スポーツ賞中山金杯",
-      "en": "Nikkan Sports Sho Nakayama Kimpai"
+      "ja": "スポニチ賞京都金杯",
+      "en": "Sports Nippon Sho Kyoto Kimpai"
     },
     "grade": "G3",
     "date": "2027-01-04",
-    "start_time": "2027-01-04T06:40:00.000Z",
-    "is_time_confirmed": false,
+    "start_time": "2027-01-04T06:30:00.000Z",
+    "is_time_confirmed": true,
     "course": {
-      "ja": "中山",
-      "en": "Nakayama",
-      "fr": "Nakayama"
+      "ja": "京都",
+      "en": "Kyoto",
+      "fr": "Kyoto"
     },
-    "distance": 2000,
+    "distance": 1600,
     "track_type": "turf",
     "sex_constraint": "none",
     "age_constraint": "4yo_and_up",
@@ -61743,23 +61743,23 @@
     }
   },
   {
-    "id": "2027-jra-g3-02",
+    "id": "2027-jra-g3-01",
     "organization": "jra",
     "country_code": "JP",
     "name": {
-      "ja": "スポニチ賞京都金杯",
-      "en": "Sports Nippon Sho Kyoto Kimpai"
+      "ja": "日刊スポーツ賞中山金杯",
+      "en": "Nikkan Sports Sho Nakayama Kimpai"
     },
     "grade": "G3",
     "date": "2027-01-04",
     "start_time": "2027-01-04T06:45:00.000Z",
-    "is_time_confirmed": false,
+    "is_time_confirmed": true,
     "course": {
-      "ja": "京都",
-      "en": "Kyoto",
-      "fr": "Kyoto"
+      "ja": "中山",
+      "en": "Nakayama",
+      "fr": "Nakayama"
     },
-    "distance": 1600,
+    "distance": 2000,
     "track_type": "turf",
     "sex_constraint": "none",
     "age_constraint": "4yo_and_up",
